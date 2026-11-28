@@ -3,3 +3,8 @@
 *.mov
 *.MOV
 *.prproj
+
+# 動画制作の生成物
+tools/video/voice/
+*.wav
+*.mp4
