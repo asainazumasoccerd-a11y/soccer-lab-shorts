@@ -1,7 +1,10 @@
 """サッカーラボ 指導者向け解説動画エンジン v3（遠近ピッチ・立体コマ・カメラ・SE/BGM）"""
 import cairo, math, os, subprocess, wave
 import numpy as np
-import pyopenjtalk
+try:
+    import pyopenjtalk
+except ImportError:  # VOICEVOX の WAV を使うときは不要
+    pyopenjtalk = None
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 FB, FK = "Noto Sans CJK JP", "Noto Sans CJK JP Black"
@@ -45,9 +48,22 @@ def fade(t, t0, t1=1e9, d=0.3):
     return clamp((t - t0) / d) * clamp((t1 - t) / d)
 
 # ---------------- text ----------------
+def _has_font(fam, w=cairo.FONT_WEIGHT_NORMAL):
+    c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4))
+    c.select_font_face(fam, cairo.FONT_SLANT_NORMAL, w)
+    g = c.get_scaled_font().text_to_glyphs(0, 0, "守", False)
+    return bool(g) and g[0].index != 0
+
+# Windows で Noto Sans CJK JP が描画部品から見えないときは、同じデザインの Noto Sans JP（太字）を使う
+FK_W = cairo.FONT_WEIGHT_NORMAL
+if not _has_font(FK):
+    FK, FK_W = "Noto Sans JP", cairo.FONT_WEIGHT_BOLD
+if not _has_font(FB, cairo.FONT_WEIGHT_BOLD):
+    FB = "Noto Sans JP"
+
 def font(ctx, size, black=False):
     ctx.select_font_face(FK if black else FB, cairo.FONT_SLANT_NORMAL,
-                         cairo.FONT_WEIGHT_NORMAL if black else cairo.FONT_WEIGHT_BOLD)
+                         FK_W if black else cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(size)
 
 def tw(ctx, s, size, black=False):
@@ -507,7 +523,12 @@ class Movie:
         for st, k in fx:
             a = sfx(k); i = int(st * SR); fb[i:i + len(a)] += a[: n - i]
         # BGM with ducking
-        env = np.convolve(np.abs(vb), np.ones(int(SR * 0.25)) / (SR * 0.25), "same")
+        # 0.25秒の移動平均（累積和で計算。np.convolve だと非常に遅い）
+        m = int(SR * 0.25)
+        cs = np.concatenate([[0.0], np.cumsum(np.abs(vb), dtype=np.float64)])
+        idx = np.arange(n)
+        lo, hi = np.clip(idx - m // 2, 0, n), np.clip(idx - m // 2 + m, 0, n)
+        env = ((cs[hi] - cs[lo]) / m).astype(np.float32)
         duck = 1 - 0.65 * np.clip(env / 0.05, 0, 1)
         mb = bgm(t + 1)[:n] * duck
         fi = int(SR * 1.5)

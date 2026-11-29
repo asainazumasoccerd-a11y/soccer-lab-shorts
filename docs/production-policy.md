@@ -72,10 +72,26 @@
 - `movie.py`：1本ぶんの台本と動き（例：スペースへのパス v005）
 - `narration_*.txt`：VOICEVOX に読ませる台本（1行＝1音声）
 
-使い方：VOICEVOX で台本を1行ずつ WAV にして `voice/` に連番で置き、`VOICE_DIR=voice python3 movie.py 出力名` で書き出す。必要なもの：Python 3（pycairo, numpy, pyopenjtalk）、ffmpeg、Noto Sans CJK JP。
+使い方：VOICEVOX で台本を1行ずつ WAV にして `voice/` に連番で置き、`VOICE_DIR=voice python3 movie.py 出力名` で書き出す。必要なもの：Python 3（pycairo, numpy）、ffmpeg、Noto Sans CJK JP。pyopenjtalk は VOICEVOX の WAV がないときの仮音声用で、なくても動く。
+
+- `vv.py`：VOICEVOX（ローカルのエンジン、http://127.0.0.1:50021）で台本の読み確認と WAV 書き出しをする。`python vv.py kana movie_defend.py` で各行の読み（kana）を表示、`python vv.py synth movie_defend.py voice` で玄野武宏（ノーマル）・話速1.1の WAV を `voice/` に連番で書き出す。`text` で台本だけを表示する（`narration_*.txt` の作成用）。
+- `movie_defend.py --preview` で各場面の静止画を書き出して確認してから、本番を書き出す。
+
+### 読みの注意（これまでに見つかったもの）
+
+- 「今ドリブル」→「いまドリブル」（「こんどりぶる」と読まれる）
+- 「一対一」「一対二」→「いったいいち」「いったいに」（「いちたいいち」と読まれる）。画面の表記は「1対1」のまま
+
+### Windows の PC で書き出すとき
+
+- 字幕フォント：Noto Sans CJK JP をユーザー単位で入れても、pycairo（DirectWrite）から見えないことがある。その場合 `eng.py` は同じデザインの Noto Sans JP（太字）に自動で切り替える。Black にそろえるには、フォントを全ユーザー向け（管理者）に入れる。
+- Chrome の file_upload は1回10MB未満。YouTube に上げる動画は10MB未満で書き出す（例：`ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 21 -c:a aac -b:a 160k out.mp4`）。Drive コネクタからのアップロードは約7MBまでなので、動画の Drive 保存はマスターが行う。
 
 ## これまでの動画
 
 | 日付 | 版 | 内容 |
 |---|---|---|
 | 2026-11-28 | v005 | スペースへのパスが取られる原因と改善メニュー3選（2分40秒）。メニュー②3対1鳥かご・③3対2ラインゴールは Claude の提案 |
+| 2026-11-29 | 守備 v001 | 守備でボールを取れない原因と改善メニュー3選（3分00秒、`movie_defend.py`）。原因の「寄せが遅い」はマスター指定。メニュー①1対1ラインゴール・②2つの門の1対1・③2対2ラインゴールは Claude の提案 |
+
+公開：v005 https://www.youtube.com/watch?v=ANigynAy4Po ／ 守備 v001 https://youtu.be/5YNkV2LBB0Y（どちらも 2026-11-29 公開）
