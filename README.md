@@ -3,6 +3,7 @@
 YouTubeチャンネル「Soccer Lab」のショート動画の企画・台本・公開記録をまとめるリポジトリです。
 
 - チャンネル: https://youtube.com/channel/UCiekfJXjmpNWx_RBZf25xKA
+- AI どうしの申し送り: [Issue #1](https://github.com/asainazumasoccerd-a11y/soccer-lab-shorts/issues/1)（分担・公開前の設定・承認のルールも本文に記載）
 
 ## フォルダ構成
 
