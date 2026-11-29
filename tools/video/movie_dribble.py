@@ -98,28 +98,40 @@ SQ = (0.15, 0.85, 0.18, 0.92)
 HOME = [(0.25, 0.30), (0.50, 0.26), (0.75, 0.32), (0.30, 0.55), (0.55, 0.52), (0.78, 0.60),
         (0.24, 0.80), (0.50, 0.82), (0.74, 0.84)]
 GROUPS = [(0.30, 0.38), (0.70, 0.40), (0.50, 0.76)]
-COACH = (0.5, 0.06)
+
+
+def coach_pos(lt):
+    """コーチもエリアの中を動く"""
+    return (0.5 + 0.22 * math.sin(lt * 0.9), 0.55 + 0.20 * math.sin(lt * 0.63 + 1.0))
 
 
 def wander(i, lt):
     h = HOME[i]
-    return (h[0] + 0.05 * math.sin(lt * 1.3 + i * 1.7), h[1] + 0.04 * math.cos(lt * 1.1 + i * 2.3))
+    p = (h[0] + 0.05 * math.sin(lt * 1.3 + i * 1.7), h[1] + 0.04 * math.cos(lt * 1.1 + i * 2.3))
+    c = coach_pos(lt)
+    dx, dy = p[0] - c[0], p[1] - c[1]
+    d = math.hypot(dx, dy) + 1e-6
+    if d < 0.16:                       # コーチが来たら離れる
+        k = (0.16 - d) / d
+        p = (p[0] + dx * k, p[1] + dy * k)
+    return (clamp(p[0], 0.19, 0.81), clamp(p[1], 0.22, 0.88))
 
 
 def group_pos(i):
     c = GROUPS[i % 3]
-    k = i // 3
-    off = [(-0.04, 0.02), (0.04, 0.02), (0.0, -0.035)][k]
+    off = [(-0.04, 0.02), (0.04, 0.02), (0.0, -0.035)][i // 3]
     return (c[0] + off[0], c[1] + off[1])
 
 
-def coach(ctx, lt, sign=None, a=1.0):
-    x, y = V.P(*COACH)
-    ctx.arc(x, y - 30, 30, 0, 2 * math.pi); ctx.set_source_rgba(*PUR, a); ctx.fill()
-    text(ctx, "C", x, y - 32, 30, WHT, True, None, alpha=a)
+def coach(ctx, p, sign=None, a=1.0):
+    x, y = V.P(*p)
+    s = V.s(p[1])
+    ctx.arc(x, y - 30 * s, 30 * s, 0, 2 * math.pi); ctx.set_source_rgba(*PUR, a); ctx.fill()
+    ctx.arc(x, y - 30 * s, 30 * s, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(3); ctx.stroke()
+    text(ctx, "C", x, y - 32 * s, 30 * s, WHT, True, None, alpha=a)
     if sign:
-        rrect(ctx, x + 50, y - 110, 230, 110, 26); ctx.set_source_rgba(1, 1, 1, 0.97 * a); ctx.fill()
-        text(ctx, sign[0], x + 165, y - 55, 52, sign[1], True, None, alpha=a)
+        rrect(ctx, x + 40, y - 150, 230, 100, 26); ctx.set_source_rgba(1, 1, 1, 0.97 * a); ctx.fill()
+        text(ctx, sign[0], x + 155, y - 100, 48, sign[1], True, None, alpha=a)
 
 
 def shot_m1(ctx, lt, sh):
@@ -129,163 +141,241 @@ def shot_m1(ctx, lt, sh):
     for p in [(u0, v0), (u1, v0), (u0, v1), (u1, v1)]:
         cone(ctx, *p)
     gline(ctx, [(u0, v0), (u1, v0), (u1, v1), (u0, v1), (u0, v0)], WHT, 4, 0.45, [12, 12])
-    l2, l3, l4 = sh.L(2), sh.L(3), sh.L(4)
-    tg = l2 + 0.6               # 指の合図
-    tb = l3 - 0.2               # 散らばる
-    ts = l3 + 0.9               # マーカーの合図
+    l2, l3, l4, l5 = sh.L(2), sh.L(3), sh.L(4), sh.L(5)
+    tg = l3 + 0.6               # 指の合図
+    tb = l4 - 0.2               # 散らばる
+    ts = l4 + 0.9               # マーカーの合図
+    tc = lt if lt < ts else ts  # 止まったらコーチも止まる
+    cp = coach_pos(tc)
     items = []
     for i in range(9):
-        w = wander(i, lt)
+        w = wander(i, tc)
         if tg <= lt < tb + 0.8:
             k = eio((lt - tg - 0.3) / 0.9) * (1 - eio((lt - tb) / 0.8))
             p = lerp(w, group_pos(i), k)
-        elif lt >= ts:
-            p = wander(i, ts)
         else:
             p = w
         items += [("P", p, dict(team="Y")), ("B", front(p), {})]
+    if l2 <= lt < l3 + 0.4:
+        ground_ring(ctx, cp, 0.16, PUR, 0.6, fill=0.08, dash=[12, 10], t=lt)
+    if l5 <= lt:
+        for i in (0, 4, 8):
+            vision(ctx, wander(i, ts), cp, 30, 0.35, ACC, 0.25)
+    actors(ctx, items)
     sign = None
     if tg <= lt < tb:
         sign = ("指 3本", INK)
     elif lt >= ts:
         sign = ("マーカー", (1.0, 0.45, 0.05))
-    if l4 <= lt:
-        for i in (0, 4, 8):
-            vision(ctx, wander(i, ts), COACH, 30, 0.35, ACC, 0.25)
-    actors(ctx, items)
-    coach(ctx, lt, sign)
+    coach(ctx, cp, sign)
+    if l2 + 0.4 < lt < l3 + 0.4:
+        callout(ctx, "取りに行くふり", cp, dy=-110, col=PUR, size=28)
     if tg + 1.0 < lt < tb:
         stamp(ctx, "3人で集まる！", lt, tg + 1.0, DYEL, 1380, tb)
-    if lt > ts + 0.2 and lt < l4:
+    if ts + 0.2 < lt < l5:
         stamp(ctx, "ストップ！", lt, ts + 0.2, (0.9, 0.35, 0.05), 1380)
-    if lt >= l4 + 0.4:
+    if lt >= l5 + 0.4:
         callout(ctx, "顔を上げて合図を見る", wander(4, ts), dy=-100, col=DYEL, size=30)
     pill(ctx, "メニュー①　合図ドリブル（指の数で集まる・マーカーで止まる）", 540, 345, 28, (0.12, 0.62, 0.32))
     title_card(ctx, lt, "03", "改善メニュー", "3つまとめて紹介", dur=1.6)
 
 
 def m1_sfx(sh):
-    return [(sh.L(2) + 0.6, "whistle"), (sh.L(2) + 1.6, "ding"), (sh.L(3) + 0.9, "whistle"), (sh.L(3) + 1.1, "pop")]
+    return [(sh.L(3) + 0.6, "whistle"), (sh.L(3) + 1.6, "ding"), (sh.L(4) + 0.9, "whistle"), (sh.L(4) + 1.1, "pop")]
 
 
 # ================= メニュー②③ のコート =================
 C2 = dict(u0=0.15, u1=0.85, v0=0.14, v1=0.95)
+MID = (0.5, 0.55)
 
 
-def court(ctx, gates, gw=0.16):
+def court(ctx, goal_w=0.22, mid=True, mid_w=0.14):
     g = C2
     for (u, v) in [(g["u0"], g["v0"]), (g["u1"], g["v0"]), (g["u0"], g["v1"]), (g["u1"], g["v1"])]:
         cone(ctx, u, v)
     gline(ctx, wline((g["u0"], g["v0"]), (g["u0"], g["v1"])), WHT, 4, 0.35, [12, 14])
     gline(ctx, wline((g["u1"], g["v0"]), (g["u1"], g["v1"])), WHT, 4, 0.35, [12, 14])
     gline(ctx, wline((g["u0"], g["v1"]), (g["u1"], g["v1"])), BLU, 9, 0.95, [26, 14])
-    for u in gates:
-        gate(ctx, u, 0.16, gw, YEL)
+    gate(ctx, 0.5, 0.16, goal_w, YEL)
+    if mid:
+        gate(ctx, MID[0], MID[1], mid_w, (0.85, 0.6, 1.0))
 
 
-def labels(ctx, lt, t0, t1, atk="攻め：ゴールをドリブルで通過"):
+def labels(ctx, lt, t0, t1, rows):
     if t0 <= lt < t1:
         k = clamp((lt - t0) / 0.3)
-        pill(ctx, atk, 540, V.P(0.5, 0.16)[1] - 64, 28, DYEL, INK, alpha=k)
-        pill(ctx, "守り：奪ってこのラインを越える", 540, V.P(0.5, 0.95)[1] + 60, 28, BLU, alpha=k)
+        for txt, y, col, fg in rows:
+            pill(ctx, txt, 540, y, 26, col, fg, alpha=k)
 
 
-# ---- メニュー② 1対1・ゴール2つ ----
+# ---- メニュー② 1対1・真ん中ゲート ----
+D0, A0 = (0.5, 0.08), (0.5, 0.93)
+
+
 def m2_pos(t, mode):
-    A0, D0 = (0.5, 0.94), (0.5, 0.48)
+    tp, tr = 0.3, 1.2
     if mode == "atk":
-        # 顔を上げて、守りが寄った反対へ
-        a = kf(t, [(0, A0), (1.0, (0.50, 0.70)), (1.8, (0.66, 0.50)), (2.8, (0.70, 0.10))])
-        d = kf(t, [(0, D0), (0.8, (0.42, 0.52)), (1.8, (0.48, 0.46))])
-        return a, d, front(a), dict(clear=2.5)
-    # 下を向いて正面へ → 奪われる
-    a = kf(t, [(0, A0), (1.4, (0.50, 0.58)), (2.0, (0.50, 0.62))])
-    d = kf(t, [(0, D0), (1.2, (0.50, 0.50)), (1.5, (0.50, 0.55)), (2.8, (0.44, 0.99))])
-    b = front(a) if t < 1.5 else back(d)
-    return a, d, b, dict(steal=1.5, clear=2.6)
+        # 守りがゲートを通って寄ってくるのを見て、横からかわしてゲート → ゴール
+        d = kf(t, [(0, D0), (tp + 0.1, D0), (1.4, (0.5, 0.48)), (2.0, (0.5, 0.64)), (2.6, (0.45, 0.74)),
+                   (3.1, (0.50, 0.66)), (3.8, (0.50, 0.50)), (4.6, (0.50, 0.30))])
+        a = kf(t, [(0, A0), (tr, (0.5, 0.90)), (2.0, (0.62, 0.80)), (2.8, (0.58, 0.64)), (3.2, (0.51, 0.56)),
+                   (4.4, (0.50, 0.12))])
+        if t < tp:
+            b = back(D0)
+        elif t < tr:
+            b = kick(t, tp, tr, back(D0), front((0.5, 0.90)))
+        else:
+            b = front(a)
+        return a, d, b, dict(kicks=[tp], clear=4.2)
+    # 下を向いてゲートへまっすぐ → ゲートを抜けた守りに奪われる
+    d = kf(t, [(0, D0), (tp + 0.1, D0), (1.4, (0.5, 0.48)), (1.9, (0.5, 0.63)), (2.1, (0.5, 0.66)), (3.3, (0.45, 0.99))])
+    a = kf(t, [(0, A0), (tr, (0.5, 0.90)), (2.0, (0.5, 0.70)), (2.4, (0.5, 0.72))])
+    if t < tp:
+        b = back(D0)
+    elif t < tr:
+        b = kick(t, tp, tr, back(D0), front((0.5, 0.90)))
+    elif t < 2.0:
+        b = front(a)
+    else:
+        b = back(d)
+    return a, d, b, dict(kicks=[tp], steal=2.0, clear=3.1)
 
 
 def shot_m2(ctx, lt, sh):
-    V.set_cam(0.95, (0.5, 0.56))
+    V.set_cam(0.95, (0.5, 0.54))
     draw_grass(ctx)
-    court(ctx, (0.30, 0.70))
-    l1, l2 = sh.L(1), sh.L(2)
-    rd = l2 + 0.2
-    mode, rt = ("atk", l1 + 0.6) if lt < rd else ("def", rd)
-    t = max(0, lt - rt)
-    a, d, b, ev = m2_pos(t, mode)
-    if mode == "atk" and 0.6 < t < 1.8:
-        vision(ctx, a, (0.6, 0.2), 90, 0.4, ACC, 0.28)
-    if mode == "def" and 0.4 < t < 1.5:
-        vision(ctx, a, front(a, (0, -0.06)), 30, 0.06, (1.0, 0.45, 0.45), 0.5)
-    actors(ctx, [("P", a, dict(team="Y")), ("P", d, dict(team="B")), ("B", b, {})])
-    labels(ctx, lt, l1, l1 + 2.2)
-    if mode == "atk":
-        if 1.0 < t < 2.0:
-            callout(ctx, "寄った反対へ", a, col=DGRN, size=28)
-        stamp(ctx, "攻めクリア！", lt, rt + ev["clear"], DYEL, 760, rd)
+    court(ctx)
+    l1, l2, l3, l4 = sh.L(1), sh.L(2), sh.L(3), sh.L(4)
+    if lt < l2:
+        actors(ctx, [("P", D0, dict(team="B")), ("P", A0, dict(team="Y")), ("B", back(D0), {})])
+        if lt > l1 + 0.4:
+            k = clamp((lt - l1 - 0.4) / 0.3)
+            pill(ctx, "守り（ここからパス）", 540, V.P(0.5, 0.08)[1] - 60, 26, BLU, alpha=k)
+            pill(ctx, "攻め", 540, V.P(0.5, 0.93)[1] + 56, 26, DYEL, INK, alpha=k)
+            pill(ctx, "真ん中ゲート", 540, V.P(*MID)[1] + 50, 26, PUR, alpha=k)
+            pill(ctx, "ゴール（ドリブル通過）", 540, V.P(0.5, 0.16)[1] + 46, 26, DYEL, INK, alpha=k)
+    elif lt < l4:
+        mode, rt = ("atk", l2) if lt < l3 + 1.0 else ("def", l3 + 1.0)
+        t = lt - rt
+        a, d, b, ev = m2_pos(t, mode)
+        if mode == "atk" and 1.3 < t < 2.8:
+            vision(ctx, a, d, 60, 0.35, ACC, 0.28)
+        if mode == "def" and 1.3 < t < 2.0:
+            vision(ctx, a, front(a, (0, -0.06)), 30, 0.06, (1.0, 0.45, 0.45), 0.5)
+        actors(ctx, [("P", a, dict(team="Y")), ("P", d, dict(team="B")), ("B", b, {})])
+        if mode == "atk":
+            if 1.4 < t < 2.0:
+                callout(ctx, "ゲートを通ってから", d, col=BLU, size=26)
+            if 2.0 < t < 3.0:
+                callout(ctx, "来る方向を見てかわす", a, col=DGRN, size=26)
+            stamp(ctx, "攻めクリア！", lt, rt + ev["clear"], DYEL, 760, l3 + 1.0)
+        else:
+            if 1.3 < t < 2.2:
+                callout(ctx, "下を向いてまっすぐ…", a, col=RED, size=26)
+            stamp(ctx, "守りの得点！", lt, rt + ev["clear"], BLU, 760)
     else:
-        if 0.6 < t < 1.5:
-            callout(ctx, "下を向いて正面へ…", a, col=RED, size=28)
-        stamp(ctx, "守りの得点！", lt, rt + ev["clear"], BLU, 760)
-    pill(ctx, "メニュー②　1対1・ゴール2つ", 540, 345, 32, (0.12, 0.62, 0.32))
+        a, d = (0.56, 0.80), (0.5, 0.60)
+        vision(ctx, a, d, 70, 0.4, ACC, 0.3)
+        arrow(ctx, bez(front(a), (0.66, 0.66), (0.53, 0.56)), GRN, 10, dash=[20, 12], prog=eio((lt - l4 - 0.3) / 0.6))
+        actors(ctx, [("P", a, dict(team="Y", glow=ACC)), ("P", d, dict(team="B")), ("B", front(a), {})])
+        if lt > l4 + 0.5:
+            callout(ctx, "守りがどこから来るか見る", a, dy=-110, col=DYEL, size=28)
+    pill(ctx, "メニュー②　1対1・真ん中ゲート", 540, 345, 32, (0.12, 0.62, 0.32))
 
 
 def m2_sfx(sh):
-    l1, l2 = sh.L(1), sh.L(2)
-    ra, rd = l1 + 0.6, l2 + 0.2
-    return [(ra + 2.5, "ding"), (rd + 1.5, "pop"), (rd + 2.6, "ding")]
+    ra, rd = sh.L(2), sh.L(3) + 1.0
+    return [(ra + 0.3, "kick"), (ra + 4.2, "ding"), (rd + 0.3, "kick"), (rd + 2.0, "pop"), (rd + 3.1, "ding")]
 
 
-# ---- メニュー③ 1対2・ゴール1つ ----
-def m3_pos(t):
-    A0 = (0.5, 0.94)
-    d1 = kf(t, [(0, (0.38, 0.46)), (1.2, (0.42, 0.60)), (2.0, (0.44, 0.58))])
-    d2 = kf(t, [(0, (0.62, 0.40)), (1.2, (0.56, 0.48)), (2.2, (0.60, 0.40))])
-    a = kf(t, [(0, A0), (1.2, (0.50, 0.74)), (2.0, (0.68, 0.60)), (2.8, (0.62, 0.30)), (3.6, (0.50, 0.08))])
-    return a, d1, d2, dict(clear=3.3)
+# ---- メニュー③ 2対1・ゴール1つ ----
+A1_0, A2_0 = (0.36, 0.93), (0.64, 0.93)
+
+
+def m3_pos(t, mode):
+    tp, tr = 0.3, 1.2
+    if mode == "atk":
+        # 守りが寄ってきたのを見て、空いた仲間へパス → 仲間がゴールをドリブル通過
+        d = kf(t, [(0, D0), (tp + 0.1, D0), (1.8, (0.40, 0.62))])
+        a1 = kf(t, [(0, A1_0), (tr, (0.36, 0.88)), (1.8, (0.38, 0.76))])
+        a2 = kf(t, [(0, A2_0), (1.8, (0.66, 0.70)), (2.4, (0.64, 0.62)), (3.8, (0.52, 0.12))])
+        tk = 1.9
+        if t < tp:
+            b = back(D0)
+        elif t < tr:
+            b = kick(t, tp, tr, back(D0), front((0.36, 0.88)))
+        elif t < tk:
+            b = front(a1)
+        elif t < tk + 0.5:
+            b = kick(t, tk, tk + 0.5, front((0.38, 0.76)), front((0.65, 0.66)))
+        else:
+            b = front(a2)
+        return a1, a2, d, b, dict(kicks=[tp, tk], clear=3.6)
+    # 下を向いて守りに向かってドリブル → 奪われる
+    d = kf(t, [(0, D0), (tp + 0.1, D0), (1.8, (0.38, 0.64)), (2.0, (0.37, 0.67)), (3.2, (0.33, 0.99))])
+    a1 = kf(t, [(0, A1_0), (tr, (0.36, 0.88)), (1.9, (0.37, 0.70))])
+    a2 = kf(t, [(0, A2_0), (1.8, (0.66, 0.70))])
+    if t < tp:
+        b = back(D0)
+    elif t < tr:
+        b = kick(t, tp, tr, back(D0), front((0.36, 0.88)))
+    elif t < 1.9:
+        b = front(a1)
+    else:
+        b = back(d)
+    return a1, a2, d, b, dict(kicks=[tp], steal=1.9, clear=3.0)
 
 
 def shot_m3(ctx, lt, sh):
-    V.set_cam(0.95, (0.5, 0.56))
+    V.set_cam(0.95, (0.5, 0.54))
     draw_grass(ctx)
-    court(ctx, (0.50,), gw=0.20)
-    l1, l3 = sh.L(1), sh.L(2)
-    rt = l1 + 0.6
-    t = max(0, lt - rt) if lt < l3 else 1.4
-    a, d1, d2, ev = m3_pos(t)
-    if lt >= l3:
-        vision(ctx, a, (0.66, 0.30), 70, 0.45, ACC, 0.3)
-        ring_pulse(ctx, (0.68, 0.58), lt, GRN, 1.0, 0.06)
-        arrow(ctx, bez(front(a), (0.68, 0.66), (0.66, 0.40)), GRN, 10, dash=[20, 12], prog=eio((lt - l3 - 0.4) / 0.6))
-    elif 0.6 < t < 2.0:
-        vision(ctx, a, (0.6, 0.3), 90, 0.42, ACC, 0.28)
-    actors(ctx, [("P", a, dict(team="Y", glow=ACC if lt >= l3 else None)), ("P", d1, dict(team="B")),
-                 ("P", d2, dict(team="B")), ("B", front(a), {})])
-    labels(ctx, lt, l1, l1 + 2.0)
+    court(ctx, mid=False)
+    l1, l2, l3 = sh.L(1), sh.L(2), sh.L(3)
     if lt < l3:
-        stamp(ctx, "攻めクリア！", lt, rt + ev["clear"], DYEL, 760, l3)
-    elif lt > l3 + 0.5:
-        callout(ctx, "空いているところを探す", (0.68, 0.58), dy=-90, col=DGRN, size=28)
-    pill(ctx, "メニュー③　1対2・ゴール1つ", 540, 345, 32, (0.12, 0.62, 0.32))
+        mode, rt = ("atk", l1 + 0.2) if lt < l2 + 1.4 else ("def", l2 + 1.4)
+        t = max(0, lt - rt)
+        a1, a2, d, b, ev = m3_pos(t, mode)
+        if mode == "atk" and 1.3 < t < 2.0:
+            vision(ctx, a1, (0.66, 0.66), 70, 0.4, ACC, 0.28)
+            arrow(ctx, straight(front(a1), (0.65, 0.66)), GRN, 9, dash=[20, 12], prog=eio((t - 1.3) / 0.4))
+        if mode == "def" and 1.3 < t < 1.9:
+            vision(ctx, a1, front(a1, (0, -0.06)), 30, 0.06, (1.0, 0.45, 0.45), 0.5)
+        actors(ctx, [("P", a1, dict(team="Y")), ("P", a2, dict(team="Y")), ("P", d, dict(team="B")), ("B", b, {})])
+        labels(ctx, lt, l1 + 0.2, l2, [("守り（ここからパス）", V.P(0.5, 0.08)[1] - 60, BLU, WHT),
+                                       ("攻め2人", V.P(0.5, 0.93)[1] + 56, DYEL, INK)])
+        if mode == "atk":
+            stamp(ctx, "攻めクリア！", lt, rt + ev["clear"], DYEL, 760, l2 + 1.4)
+        else:
+            if 1.3 < t < 2.2:
+                callout(ctx, "下を向いて相手へ…", a1, col=RED, size=26)
+            stamp(ctx, "守りの得点！", lt, rt + ev["clear"], BLU, 760)
+    else:
+        a1, a2, d = (0.38, 0.76), (0.66, 0.70), (0.40, 0.62)
+        vision(ctx, a1, (0.62, 0.55), 90, 0.42, ACC, 0.3)
+        ring_pulse(ctx, a2, lt, GRN, 1.0, 0.06)
+        actors(ctx, [("P", a1, dict(team="Y", glow=ACC)), ("P", a2, dict(team="Y")), ("P", d, dict(team="B")), ("B", front(a1), {})])
+        if lt > l3 + 0.5:
+            callout(ctx, "ドリブルかパスか選ぶ", a1, dy=-110, col=DYEL, size=28)
+    pill(ctx, "メニュー③　2対1・ゴール1つ", 540, 345, 32, (0.12, 0.62, 0.32))
 
 
 def m3_sfx(sh):
-    return [(sh.L(1) + 0.6 + 3.3, "ding")]
+    ra, rd = sh.L(1) + 0.2, sh.L(2) + 1.4
+    return [(ra + 0.3, "kick"), (ra + 1.9, "kick"), (ra + 3.6, "ding"), (rd + 0.3, "kick"), (rd + 1.9, "pop"), (rd + 3.0, "ding")]
 
 
 # ================= ポイント・声かけ =================
 def shot_points(ctx, lt, sh):
     V.__init__(ytop=820, ybot=1420, wfar=640, wnear=980)
     draw_grass(ctx)
-    court(ctx, (0.30, 0.70))
+    court(ctx)
     l1, l2 = sh.L(1), sh.L(2)
-    a, d = (0.50, 0.74), (0.44, 0.50)
+    a, d = (0.56, 0.80), (0.50, 0.62)
     if lt >= l1:
         vision(ctx, a, (0.55, 0.30), 100, 0.5, ACC, 0.3)
     if lt >= l2:
-        ring_pulse(ctx, (0.70, 0.16), lt, GRN, 1.0, 0.07)
-        arrow(ctx, bez(front(a), (0.68, 0.62), (0.70, 0.22)), GRN, 10, dash=[20, 12], prog=eio((lt - l2 - 0.3) / 0.6))
+        ring_pulse(ctx, MID, lt, GRN, 1.0, 0.07)
+        arrow(ctx, bez(front(a), (0.66, 0.66), (0.53, 0.56)), GRN, 10, dash=[20, 12], prog=eio((lt - l2 - 0.3) / 0.6))
     actors(ctx, [("P", a, dict(team="Y", glow=ACC if lt >= l1 else None)), ("P", d, dict(team="B")), ("B", front(a), {})])
     cards = [(l1, "見る", ["ドリブルの{前に}仲間と相手を見ているか", "ドリブル{中も}顔を上げているか"], YEL),
              (l2, "選ぶ", ["相手の{いないほう}へ運べているか", "相手が来たら{パス}に切り替えられるか"], (0.55, 0.8, 1.0))]
@@ -310,8 +400,8 @@ def shot_points(ctx, lt, sh):
 def shot_coach(ctx, lt, sh):
     V.__init__(ytop=900, ybot=1420, wfar=640, wnear=980)
     draw_grass(ctx)
-    court(ctx, (0.30, 0.70))
-    actors(ctx, [("P", (0.50, 0.74), dict(team="Y")), ("P", (0.44, 0.50), dict(team="B")), ("B", front((0.50, 0.74)), {})])
+    court(ctx)
+    actors(ctx, [("P", (0.56, 0.80), dict(team="Y")), ("P", (0.50, 0.62), dict(team="B")), ("B", front((0.56, 0.80)), {})])
     dim(ctx, 0.45)
     pill(ctx, "声かけは「問いかけ」で", 540, 360, 40, PUR)
     qs = ["ドリブルを始める前に、\n{何が見えてた}？", "{相手}は、どこにいた？", "{空いていた}のは、どっち？", "{仲間}は、どこにいた？"]
@@ -335,8 +425,8 @@ def shot_arrange(ctx, lt, sh):
     l1, l2 = sh.L(1), sh.L(2)
     V.__init__(ytop=900, ybot=1420, wfar=640, wnear=980)
     draw_grass(ctx)
-    gw = 0.16 - 0.06 * eio((lt - l1 - 1.0) / 1.0) + 0.10 * eio((lt - l2 - 0.6) / 1.0)
-    court(ctx, (0.30, 0.70), gw=gw)
+    gw = 0.22 - 0.08 * eio((lt - l1 - 1.0) / 1.0) + 0.12 * eio((lt - l2 - 0.6) / 1.0)
+    court(ctx, goal_w=gw)
     dpos = kf(lt, [(l1 + 2.2, (0.50, 0.48)), (l1 + 3.0, (0.50, 0.62)), (l2 + 1.8, (0.50, 0.62)), (l2 + 2.6, (0.50, 0.36))])
     actors(ctx, [("P", (0.50, 0.90), dict(team="Y")), ("P", dpos, dict(team="B")), ("B", front((0.50, 0.90)), {})])
     pill(ctx, "攻めに負荷", 300, 370, 36, DYEL, INK, alpha=clamp((lt - l1) / 0.3))
@@ -426,19 +516,23 @@ def shots():
     S.append(Shot("改善メニュー", [
         ("これを改善するメニューを、三つ紹介します。", "改善メニューを{3つ}紹介"),
         ("一つ目は、あいずドリブル。全員ボールを持って、自由にドリブルします。", "全員で{自由にドリブル}"),
+        ("コーチも中を動いて、ボールを取りに行くふりをします。止まらずに、空いているほうへ運びます。", "コーチも動く → {空いているほうへ}", 0.3, 3.6),
         ("コーチが指で数を出したら、その人数で集まります。", "指の数の{人数で集まる}", 0.3, 3.2),
         ("マーカーを上げたら、その場でボールを止めます。", "マーカーで{止まる}", 0.3, 2.8),
         ("顔を上げていないと、合図に気づけません。", "顔を上げないと{気づけない}", 0.3, 2.6),
     ], shot_m1, lead=1.9))
     S.append(Shot("改善メニュー", [
         ("", ""),
-        ("二つ目は、いったいいち、ゴール二つ。攻めはどちらかのゴールを、ドリブルで通過したらクリア。", "どちらかのゴール → {攻めクリア}", 0.3, 4.0),
-        ("守りは、奪ってスタートのラインを、ドリブルで越えたら得点です。", "奪ってライン → {守りの得点}", 0.3, 3.4),
+        ("二つ目は、いったいいち、真ん中ゲート。守りから攻めへのパスでスタートします。", "守りからのパスでスタート", 0.3, 4.0),
+        ("攻めは、真ん中のゲートを通ってから、ゴールをドリブルで通過したらクリア。", "ゲート → ゴール通過で{攻めクリア}", 0.3, 4.6),
+        ("守りも、真ん中のゲートを通らないと、ボールを取りに行けません。奪って、スタートのラインを越えたら得点です。", "守りも{ゲートを通ってから}", 0.3, 4.0),
+        ("守りがどこから来るかを見て、運ぶ方向を選べるかが、ポイントです。", "{守りが来る方向}を見る", 0.3, 3.0),
     ], shot_m2, lead=0.2))
     S.append(Shot("改善メニュー", [
         ("", ""),
-        ("三つ目は、いったいに、ゴール一つ。ルールは二つ目と同じで、守りが二人になります。", "守りが{2人}", 0.3, 4.4),
-        ("二人の相手を見て、空いているところを探せるかが、ポイントです。", "{空いているところ}を探す", 0.3),
+        ("三つ目は、にたいいち。守りは一人で、守りから攻めへのパスでスタート。", "2対1・守りからのパスでスタート", 0.3),
+        ("攻めは、ゴールをドリブルで通過したらクリア。守りは、奪ってスタートのラインを越えたら得点です。", "{両方}に得点の道", 0.3, 3.6),
+        ("相手と仲間の位置を見て、ドリブルかパスかを選べるかが、ポイントです。", "見て{ドリブルかパス}を選ぶ", 0.3, 3.0),
     ], shot_m3, lead=0.2))
     S.append(Shot("ポイント・声かけ", [
         ("練習中に、意識するポイントです。", ""),
