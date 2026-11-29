@@ -86,7 +86,7 @@
 ### Windows の PC で書き出すとき
 
 - 字幕フォント：Noto Sans CJK JP をユーザー単位で入れても、pycairo（DirectWrite）から見えないことがある。その場合 `eng.py` は同じデザインの Noto Sans JP（太字）に自動で切り替える。Black にそろえるには、フォントを全ユーザー向け（管理者）に入れる。
-- Chrome の file_upload は1回10MB未満。YouTube に上げる動画は10MB未満で書き出す（例：`ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 21 -c:a aac -b:a 160k out.mp4`）。Drive コネクタからのアップロードは約7MBまでなので、動画の Drive 保存はマスターが行う。
+- Chrome の file_upload は1回10MB未満。YouTube に上げる動画は10MB未満で書き出す（例：`ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 21 -c:a aac -b:a 160k out.mp4`）。Drive コネクタからのアップロードは約7MBまで。動画の Drive 保存は Claude が Chrome で行う（2026-11-29 マスター了承）：Drive の「01_動画」を開き、ページに一時的な file input を足して file_upload で動画を入れ、一覧の上でドロップのイベントを送るとアップロードされる。
 
 ## これまでの動画
 
