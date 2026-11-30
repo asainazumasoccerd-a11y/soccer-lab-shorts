@@ -1,4 +1,6 @@
-"""サッカーラボ：ボールを持った味方に近づきすぎる② 仲間との距離がわからない（v001・ショート＝3分以内）
+"""サッカーラボ：ボールを持った味方に近づきすぎる② 仲間との距離がわからない（v002・ショート＝3分以内）
+v002：マスター指示でメニューを2つに。①を「2人でボールを運ぶパス」に変更、旧②を削除、
+旧③（同じレーン）を②にして、レーンの幅は①でちょうどよかった距離にする。
 失敗例・原因：マスター指定（原因②ボールを持っていない時の、仲間との適切な距離が理解できていない）。
 試合シーンは movie_near.py（原因①）と共通。メニュー・声かけ・アレンジ：Claude の提案。
 使い方：VOICE_DIR=voice python movie_near2.py 出力名 [--preview|--length]
@@ -48,138 +50,84 @@ def shot_why(ctx, lt, sh):
     title_card(ctx, lt, "02", "なぜ起きた？", dur=0.7, col=(0.85, 0.45, 0.08))
 
 
-# ================= メニュー① 距離の帯で受けるパス =================
-PS = (0.50, 0.90)
-BAND = (0.48, 0.62)
-
-
-def band(ctx, v0=BAND[0], v1=BAND[1], a=1.0):
-    poly(ctx, [(0.22, v0), (0.78, v0), (0.78, v1), (0.22, v1)], True)
-    ctx.set_source_rgba(*GRN, 0.16 * a); ctx.fill()
-    for v in (v0, v1):
-        cone(ctx, 0.22, v, alpha=a); cone(ctx, 0.78, v, alpha=a)
-        gline(ctx, wline((0.22, v), (0.78, v)), GRN, 5, 0.7 * a, [14, 10])
-
-
-def shot_m1(ctx, lt, sh):
-    V.set_cam(0.95, (0.5, 0.58))
-    draw_grass(ctx)
-    band(ctx)
-    l1, l2, l3 = sh.L(1), sh.L(2), sh.L(3)
-    t = lt - l2
-    rp = lambda x: kf(x, [(0.2, (0.50, 0.78)), (1.3, (0.50, 0.55))])
-    r = rp(t) if lt >= l2 else (0.50, 0.78)
-    if lt < l2 or t < 1.4:
-        b = front(PS, (0, -0.02))
-    elif t < 2.2:
-        b = kf(t, [(1.4, front(PS, (0, -0.02))), (2.2, back((0.50, 0.55)))], ease=eout)
-    else:
-        b = back((0.50, 0.55))
-    if l2 <= lt < l3 and 0.2 < t < 1.3:
-        arrow(ctx, straight(front((0.50, 0.78), (0, -0.02)), (0.50, 0.58)), GRN, 8, dash=[14, 10], prog=eio((t - 0.2) / 0.6))
-    items = [("P", PS, dict(team="Y")), ("P", r, dict(team="Y", glow=ACC if lt >= l2 else None)), ("B", b, {})]
-    if lt >= l3:
-        items += [("P", (0.50, 0.76), dict(team="Y", ghost=True)), ("P", (0.50, 0.30), dict(team="Y", ghost=True))]
-    actors(ctx, items)
-    if l1 + 0.6 <= lt < l2:
-        k = clamp((lt - l1 - 0.6) / 0.3)
-        pill(ctx, "距離の帯", 540, V.P(0.5, 0.55)[1], 30, DGRN, alpha=k)
-        callout(ctx, "出す子", PS, dy=-90, col=(0.3, 0.35, 0.42), size=24, alpha=k)
-    if l2 <= lt < l3:
-        stamp(ctx, "帯の中で受けて1点！", lt, l2 + 2.3, DGRN, 1340, l3)
-    if l3 + 0.3 <= lt:
-        callout(ctx, "近すぎ", (0.50, 0.76), dy=-80, col=RED, size=26)
-        callout(ctx, "遠すぎ", (0.50, 0.30), dy=-80, col=RED, size=26)
-        pill(ctx, "{ちょうどいい距離}を体で覚える", 540, 1340, 34, PUR, alpha=clamp((lt - l3 - 0.3) / 0.3))
-    pill(ctx, "メニュー①　距離の帯で受けるパス", 540, 345, 30, MGRN)
-    title_card(ctx, lt, "03", "改善メニュー", "3つまとめて紹介", dur=1.6)
-
-
-def m1_sfx(sh):
-    return [(sh.L(2) + 1.4, "kick"), (sh.L(2) + 2.3, "ding")]
-
-
-# ================= メニュー② くっついたら守りに1点の3対2 =================
-RR = 0.065
-
-
+# ================= メニュー① 2人でボールを運ぶパス =================
+# v002：マスター指示。2人でパスをつなぎながら前へ運び、前に運ぶのにちょうどいい距離を考える
 def court2(ctx):
     bounds(ctx, v0=0.16, v1=0.94)
     gline(ctx, wline((0.12, 0.16), (0.88, 0.16)), YEL, 9, 0.9)
     gline(ctx, wline((0.12, 0.94), (0.88, 0.94)), BLU, 9, 0.9)
 
 
-def rings(ctx, pts, lt, r=RR, bad=False):
-    for p in pts:
-        ground_ring(ctx, p, r, RED if bad else (0.85, 0.9, 1.0), 0.8, fill=0.10, dash=[10, 8], width=4, t=lt)
+def pair_state(t, half, v0=0.86, speed=0.13, per=1.0):
+    """half：2人の横の距離の半分。t 秒で前へ進みながら交互にパス"""
+    v = max(0.22, v0 - speed * t)
+    p1, p2 = (0.5 - half, v), (0.5 + half, v)
+    k = int(t / per)
+    f = clamp((t - k * per) / (per * 0.6))
+    src, dst = (p1, p2) if k % 2 == 0 else (p2, p1)
+    vb = max(0.22, v0 - speed * (k * per)) - 0.03
+    vd = max(0.22, v0 - speed * (k * per + per * 0.6)) - 0.03
+    b = lerp((src[0], vb), (dst[0], vd), eout(f))
+    return p1, p2, b
 
 
-def m2_state(lt, sh):
-    l2, l3 = sh.L(2), sh.L(3)
-    if lt < l3:
-        t = max(0.0, lt - l2)
-        a1p = lambda x: kf(x, [(0, (0.50, 0.82)), (1.2, (0.50, 0.66))])
-        a3p = lambda x: kf(x, [(0, (0.76, 0.74)), (1.2, (0.76, 0.60)), (1.8, (0.76, 0.54)), (3.2, (0.78, 0.13))])
-        a1, a3 = a1p(t), a3p(t)
-        a2 = kf(t, [(0, (0.24, 0.74)), (2.0, (0.26, 0.56))])
-        d1 = kf(t, [(0, (0.46, 0.44)), (1.2, (0.50, 0.54)), (2.2, (0.60, 0.50))])
-        d2 = kf(t, [(0, (0.60, 0.34)), (2.4, (0.70, 0.36))])
-        if t < 1.2:
-            b = lead_ball(a1p, t)
-        elif t < 1.8:
-            b = kf(t, [(1.2, front(a1)), (1.8, front((0.76, 0.54)))], ease=eout)
-        else:
-            b = lead_ball(a3p, t)
-        return a1, a2, a3, d1, d2, b, False
-    t = lt - l3            # 悪い例：近づきすぎて円が重なる
-    a1 = (0.50, 0.66)
-    a2 = kf(t, [(0.2, (0.26, 0.64)), (1.4, (0.42, 0.66))])
-    a3 = (0.76, 0.60)
-    d1, d2 = (0.48, 0.52), (0.62, 0.40)
-    return a1, a2, a3, d1, d2, front(a1), t > 1.3
-
-
-def shot_m2(ctx, lt, sh):
-    V.set_cam(0.95, (0.5, 0.55))
+def shot_m1(ctx, lt, sh):
+    V.set_cam(0.95, (0.5, 0.56))
     draw_grass(ctx)
     court2(ctx)
     l1, l2, l3, l4 = sh.L(1), sh.L(2), sh.L(3), sh.L(4)
-    a1, a2, a3, d1, d2, b, bad = m2_state(lt, sh)
-    if lt >= l1 + 0.6:
-        rings(ctx, [a1, a2, a3], lt, bad=bad)
-    actors(ctx, [("P", a1, dict(team="Y", glow=RED if bad else None)), ("P", a2, dict(team="Y", glow=RED if bad else None)),
-                 ("P", a3, dict(team="Y")), ("P", d1, dict(team="B")), ("P", d2, dict(team="B")), ("B", b, {})])
-    if l1 + 0.9 <= lt < l2:
-        callout(ctx, "手をつなげる距離", a2, dy=-100, col=(0.3, 0.35, 0.42), size=24)
-    if l2 + 0.2 <= lt < l3:
-        k = clamp((lt - l2 - 0.2) / 0.3)
-        pill(ctx, "攻め：ドリブルで越えたら1点", 540, V.P(0.5, 0.16)[1] - 50, 26, DYEL, INK, alpha=k)
-        pill(ctx, "守り：奪って越えたら1点", 540, V.P(0.5, 0.94)[1] + 46, 26, BLU, alpha=k)
-    stamp(ctx, "攻め 1点！", lt, l2 + 3.2, DYEL, 1340, l3)
-    if bad and lt < l4:
-        callout(ctx, "くっついた！", lerp(a1, a2, 0.5), dy=-120, col=RED, size=28)
-    stamp(ctx, "守り 1点！", lt, l3 + 1.6, BLU, 1340, l4)
-    if lt >= l4 + 0.2:
-        pill(ctx, "{近づきすぎない距離}をゲームで探す", 540, 1340, 34, PUR, alpha=clamp((lt - l4 - 0.2) / 0.3))
-    pill(ctx, "メニュー②　くっついたら守りに1点の3対2", 540, 345, 28, MGRN)
+    mid = (l2 + l3) / 2
+    if lt < l2:
+        p1, p2, b = pair_state(0, 0.16)
+        col, tag = None, None
+    elif lt < mid:
+        p1, p2, b = pair_state(lt - l2, 0.035, speed=0.06)
+        col, tag = RED, "近すぎ"
+    elif lt < l3:
+        p1, p2, b = pair_state(lt - mid, 0.36, speed=0.06)
+        col, tag = RED, "遠すぎ"
+    else:
+        p1, p2, b = pair_state(lt - l3, 0.16)
+        col, tag = GRN, "ちょうどいい？"
+    if col:
+        dist_bar(ctx, p1, p2, col, prog=1.0)
+    d = (0.5, 0.40) if l2 <= lt < l3 else None
+    items = [("P", p1, dict(team="Y")), ("P", p2, dict(team="Y")), ("B", b, {})]
+    if d:
+        items.append(("P", d, dict(team="B", ghost=True)))
+    actors(ctx, items)
+    if tag:
+        callout(ctx, tag, lerp(p1, p2, 0.5), dy=-120, col=DGRN if col == GRN else RED, size=28)
+    if l1 + 0.6 <= lt < l2:
+        k = clamp((lt - l1 - 0.6) / 0.3)
+        pill(ctx, "2人でパスしながらエンドラインへ", 540, V.P(0.5, 0.16)[1] - 50, 26, DYEL, INK, alpha=k)
+    if l2 <= lt < mid:
+        pill(ctx, "相手1人に{2人とも}守られる", 540, 1340, 32, RED, alpha=clamp((lt - l2 - 0.4) / 0.3))
+    if mid <= lt < l3:
+        pill(ctx, "パスが{届かない}・取られやすい", 540, 1340, 32, RED, alpha=clamp((lt - mid - 0.3) / 0.3))
+    if l4 <= lt:
+        pill(ctx, "ちょうどいい距離を{次のメニュー}で使う", 540, 1340, 32, PUR, alpha=clamp((lt - l4) / 0.3))
+    pill(ctx, "メニュー①　2人でボールを運ぶパス", 540, 345, 30, MGRN)
+    title_card(ctx, lt, "03", "改善メニュー", "2つまとめて紹介", dur=1.6)
 
 
-def m2_sfx(sh):
-    a, b = sh.L(2), sh.L(3)
-    return [(a + 1.2, "kick"), (a + 3.2, "ding"), (b + 1.4, "whistle"), (b + 1.6, "ding")]
+def m1_sfx(sh):
+    a = sh.L(3)
+    return [(a + 0.0, "kick"), (a + 1.0, "kick"), (a + 2.0, "kick"), (a + 3.0, "kick")]
 
 
-# ================= メニュー③ 同じレーンに入らない3対2 =================
+# ================= メニュー② 同じレーンに入らない3対2 =================
+# レーンの幅は、メニュー①でちょうどよかった距離にする（やりながら選手と調整）
 LU = (0.373, 0.627)
 
 
-def court3(ctx):
+def court3(ctx, w=0.0):
     court2(ctx)
-    for u in LU:
+    for u in (LU[0] - w, LU[1] + w):
         gline(ctx, wline((u, 0.16), (u, 0.94)), WHT, 5, 0.55, [16, 12])
 
 
-def m3_state(lt, sh):
+def m2_state(lt, sh):
     t = max(0.0, lt - sh.L(2))
     a1 = kf(t, [(0, (0.50, 0.82)), (1.0, (0.50, 0.66))])
     a2 = kf(t, [(0, (0.24, 0.74)), (1.6, (0.24, 0.56))])
@@ -195,12 +143,15 @@ def m3_state(lt, sh):
     return a1, a2, a3, d1, d2, b, t
 
 
-def shot_m3(ctx, lt, sh):
+def shot_m2(ctx, lt, sh):
     V.set_cam(0.95, (0.5, 0.55))
     draw_grass(ctx)
-    court3(ctx)
     l1, l2, l3, l4 = sh.L(1), sh.L(2), sh.L(3), sh.L(4)
-    a1, a2, a3, d1, d2, b, t = m3_state(lt, sh)
+    court3(ctx, 0.03 * eio((lt - l4 - 0.6) / 0.8))
+    a1, a2, a3, d1, d2, b, t = m2_state(lt, sh)
+    if l1 + 1.2 <= lt < l2:
+        dist_bar(ctx, (LU[0], 0.86), (LU[1], 0.86), GRN, prog=1.0)
+        callout(ctx, "①でちょうどよかった幅", (0.5, 0.86), dy=-80, col=DGRN, size=24)
     if l1 + 0.6 <= lt < l2:
         k = clamp((lt - l1 - 0.6) / 0.3)
         for i, u in enumerate((0.25, 0.5, 0.75)):
@@ -218,11 +169,11 @@ def shot_m3(ctx, lt, sh):
         k = clamp((lt - l3 - 0.2) / 0.3)
         pill(ctx, "守り：奪って越えたら1点", 540, V.P(0.5, 0.94)[1] + 46, 26, BLU, alpha=k)
     if l4 + 0.3 <= lt:
-        callout(ctx, "味方と離れる", a2, dy=-100, col=DGRN, size=26)
-    pill(ctx, "メニュー③　同じレーンに入らない3対2", 540, 345, 30, MGRN)
+        pill(ctx, "近すぎたら、やりながら{幅を調整}", 540, 1340, 32, PUR, alpha=clamp((lt - l4 - 0.3) / 0.3))
+    pill(ctx, "メニュー②　同じレーンに入らない3対2", 540, 345, 30, MGRN)
 
 
-def m3_sfx(sh):
+def m2_sfx(sh):
     a = sh.L(2)
     return [(a + 1.0, "kick"), (a + 3.6, "ding")]
 
@@ -282,25 +233,29 @@ def shot_coach(ctx, lt, sh):
     bubbles(ctx, lt, sh, QS)
 
 
-# ================= アレンジ（メニュー②） =================
+# ================= アレンジ（メニュー②：守りの人数） =================
 def shot_arrange(ctx, lt, sh):
     l1, l2 = sh.L(1), sh.L(2)
     V.__init__(ytop=900, ybot=1420, wfar=640, wnear=980)
     draw_grass(ctx)
-    court2(ctx)
-    r = RR + 0.035 * eio((lt - l1 - 0.8) / 1.0) - 0.06 * eio((lt - l2 - 0.8) / 1.0)
-    rings(ctx, [ST["a1"], ST["a2"], ST["a3"]], lt, r=r)
-    actors(ctx, st_items())
+    court3(ctx)
+    items = [i for i in st_items() if not (i[0] == "P" and i[2]["team"] == "B")]
+    a3 = clamp((lt - l1 - 0.6) / 0.4) * (1 - clamp((lt - l2) / 0.3))
+    a2_ = 1 - clamp((lt - l2 - 0.6) / 0.4)
+    items += [("P", ST["d1"], dict(team="B")), ("P", ST["d2"], dict(team="B", alpha=max(0.0, a2_)))]
+    if a3 > 0:
+        items.append(("P", (0.30, 0.42), dict(team="B", alpha=a3)))
+    actors(ctx, items)
     pill(ctx, "負荷を上げる", 300, 370, 36, DYEL, INK, alpha=clamp((lt - l1) / 0.3))
     pill(ctx, "負荷を下げる", 780, 370, 36, BLU, alpha=clamp((lt - l2) / 0.3))
     if lt >= l1 + 0.3:
         k = clamp((lt - l1 - 0.3) / 0.25)
         panel(ctx, 50, 430, 500, 130, 0.88 * k, 22, border=YEL)
-        text(ctx, "近すぎの円を\n{大きく}", 300, 495, 36, WHT, True, None, alpha=k, hl=YEL, maxw=460)
+        text(ctx, "守りを1人増やして\n{3対3}", 300, 495, 36, WHT, True, None, alpha=k, hl=YEL, maxw=460)
     if lt >= l2 + 0.3:
         k = clamp((lt - l2 - 0.3) / 0.25)
         panel(ctx, 590, 430, 440, 130, 0.88 * k, 22, border=(0.5, 0.7, 1))
-        text(ctx, "円を{小さく}して\n始めやすく", 810, 495, 34, WHT, True, None, alpha=k, hl=(0.55, 0.8, 1.0), maxw=410)
+        text(ctx, "守りを1人にして\n{3対1}", 810, 495, 34, WHT, True, None, alpha=k, hl=(0.55, 0.8, 1.0), maxw=410)
     if lt >= sh.L(3):
         pill(ctx, "変える条件は{1つだけ}", 540, 640, 34, PUR, alpha=clamp((lt - sh.L(3)) / 0.3))
     title_card(ctx, lt, "05", "アレンジ方法", dur=0.7, col=(0.85, 0.45, 0.08))
@@ -357,25 +312,19 @@ def shots():
         ("大事なのは、仲間との、ちょうどいい距離です。", "仲間との{ちょうどいい距離}", 0.5, 2.6),
     ], shot_why, lead=0.9, sfx=[(0.15, "freeze")]))
     S.append(Shot("改善メニュー", [
-        ("これを改善するメニューを、三つ紹介します。", "改善メニューを{3つ}紹介"),
-        ("一つ目は、距離の帯で受けるパス。出す子から、少し離れた場所に、マーカーで帯を作ります。", "マーカーで{距離の帯}", 0.3),
-        ("受ける子は、帯の中まで離れてから、パスを受けます。帯の中で受けられたら、一点。", "帯の中で受けたら{1点}", 0.3, 3.8),
-        ("近すぎても、遠すぎても、点になりません。ちょうどいい距離を、体で覚えます。", "{ちょうどいい距離}を覚える", 0.3, 3.8),
+        ("これを改善するメニューを、二つ紹介します。", "改善メニューを{2つ}紹介"),
+        ("一つ目は、二人でボールを運ぶパス。二人で、パスをつなぎながら、エンドラインまで運びます。", "2人で{パスしながら運ぶ}", 0.3),
+        ("近すぎると、相手一人に、二人とも守られます。遠すぎると、パスが届かず、取られやすくなります。", "{近すぎ}も{遠すぎ}もダメ", 0.3, 5.0),
+        ("前へ運ぶのに、ちょうどいい距離は、どのくらいか。二人で考えながら、進みます。", "ちょうどいい距離を{考えながら}", 0.3, 4.0),
+        ("ちょうどよかった距離を、次のメニューで使います。", "次のメニューで{使う}", 0.3, 2.4),
     ], shot_m1, lead=1.9))
     S.append(Shot("改善メニュー", [
         ("", ""),
-        ("二つ目は、くっついたら守りに一点の、さんたいに。攻めの周りに、手をつなげるくらいの、円をイメージします。", "{手をつなげる}くらいの円", 0.3),
-        ("攻めは、ドリブルでエンドラインを越えたら一点。守りは、奪って、スタートラインを越えれば一点。", "攻めも守りも{1点}をねらう", 0.3, 4.0),
-        ("さらに、攻めの二人が、手をつなげるほど近づいたら、守りに一点です。", "くっついたら{守りに1点}", 0.3, 3.2),
-        ("近づきすぎない距離を、ゲームの中で、探します。", "{近づきすぎない}距離を探す", 0.3, 2.6),
-    ], shot_m2, lead=0.2))
-    S.append(Shot("改善メニュー", [
-        ("", ""),
-        ("三つ目は、同じレーンに入らない、さんたいに。コートを縦に、三つのレーンに分けます。", "コートを{3つのレーン}に", 0.3),
+        ("二つ目は、同じレーンに入らない、さんたいに。コートを縦に、三つのレーンに分けます。レーンの幅は、一つ目で、ちょうどよかった距離にします。", "幅は{①でちょうどよかった距離}", 0.3),
         ("攻めは、同じレーンに、二人は、はいれません。エンドラインを、ドリブルで越えたら一点。", "同じレーンに{2人は入れない}", 0.3, 4.0),
         ("守りは、奪って、スタートラインを越えれば一点です。", "守りは奪って{越えれば}1点", 0.3, 2.8),
-        ("ルールがあるので、自然に、味方から離れる位置を、探します。", "自然に{離れる位置}を探す", 0.3, 2.8),
-    ], shot_m3, lead=0.2))
+        ("やってみて、近すぎると感じたら、やりながら、選手たちと、幅を調整します。", "やりながら{幅を調整}", 0.3, 3.0),
+    ], shot_m2, lead=0.2))
     S.append(Shot("ポイント・声かけ", [
         ("練習中に、意識するポイントです。", ""),
         ("見るのは、仲間と、近すぎず、遠すぎない距離か。", "", 0.5, 3.0),
@@ -389,8 +338,8 @@ def shots():
     ], shot_coach, lead=0.3))
     S.append(Shot("アレンジ", [
         ("慣れてきたら、アレンジで負荷を変えましょう。", "慣れてきたら{負荷}を変える"),
-        ("負荷を上げるなら、二つ目の、ちかすぎの円を、大きく。", "", 0.4, 2.8),
-        ("負荷を下げるなら、円を小さくして、始めやすくします。", "", 0.4, 3.0),
+        ("負荷を上げるなら、二つ目で、守りを一人増やして、さんたいさん。", "", 0.4, 3.0),
+        ("負荷を下げるなら、守りを一人にして、さんたいいち。", "", 0.4, 3.0),
         ("一度に変える条件は、一つだけにしましょう。", "", 0.4, 2.4),
     ], shot_arrange, lead=0.8))
     S.append(Shot("改善後", [
@@ -409,7 +358,7 @@ def shots():
     return S
 
 
-SFX = {shot_m1: m1_sfx, shot_m2: m2_sfx, shot_m3: m3_sfx}
+SFX = {shot_m1: m1_sfx, shot_m2: m2_sfx}
 WHOOSH = (shot_fail, shot_why, shot_m1, shot_points, shot_arrange, shot_after, shot_summary)
 
 if __name__ == "__main__":
