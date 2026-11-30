@@ -281,7 +281,7 @@ def shade(c, k):
 def player(ctx, u, v, team, num="", alpha=1.0, glow=None, ghost=False):
     x, y = V.P(u, v)
     s = V.s(v) * 1.05
-    col = YEL if team == "Y" else BLU
+    col = {"Y": YEL, "B": BLU}.get(team, (0.92, 0.32, 0.36))   # R＝3チーム目
     if glow:
         for r, a in ((62, 0.18), (50, 0.28)):
             ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.42); ctx.arc(0, 0, r * s, 0, 2 * math.pi); ctx.restore()
