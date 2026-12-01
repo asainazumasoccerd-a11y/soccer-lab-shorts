@@ -101,9 +101,15 @@
 | 2026-11-30 | 狙った方向 v001 | 狙った方向にドリブルできない原因と改善メニュー3選（2分38秒・ショート、`movie_aim.py`）。GPT原稿①（①選んだゲートへドリブル／②曲がって、次のゲートへ／③左右のゲートを狙う1対1）。③の守りの得点（奪ってうしろのゲート）は Claude の補足 |
 | 2026-11-30 | 取られたあと v001 | 取られたあと足が止まる原因と改善メニュー3選（2分40秒・ショート、`movie_switch.py`）。GPT原稿②（①奪ったら逆へ1対1／②ボール出しからの1対1シュート／③得点したら、すぐ守る2対2）。③の3チーム目は赤で表示 |
 | 2026-11-30 | シュート v001 | シュートが足にうまく当たらない原因と改善メニュー3選（2分41秒・ショート、`movie_shoot.py`）。GPT原稿⑥（①歩いて、横パスをゲートへ／②マーカーを回ってシュート／③横パスからシュートする1対1） |
+| 2026-12-01 | 近づきすぎ① v003 | ボールを持った味方に近づきすぎる・原因①ボールばかり見ている（2分56秒・ショート、`movie_near.py`）。失敗例・原因はマスター指定。メニュー②広めの鳥かご3対1・③空いているゲートで受ける3対1はマスター指示、①後ろを見てから受けるパスは Claude の提案 |
+| 2026-12-01 | 近づきすぎ② v002 | 同・原因②仲間との距離（2分43秒・ショート、`movie_near2.py`）。メニューは2つ（①2人でボールを運ぶパス、②同じレーンに入らない3対2：幅は①でちょうどよかった距離）。マスター指示 |
+| 2026-12-01 | 囲まれ① v003 | ドリブルで囲まれて取られる・原因①顔が上がらない・声がない（2分56秒・ショート、`movie_surround1.py`）。①のアレンジでコーチが左右に動く、②声で呼んで受けたらもう1点、③ラインを越えるまでパスなし（守りはラインを越えてよい）はマスター指示 |
+| 2026-12-01 | 囲まれ② v002 | 同・原因②仲間が押し上げない（2分52秒・ショート、`movie_surround2.py`）。③ドリブルで1点・ラインの先の仲間へパスして越えたら2点はマスター指示 |
 
-公開中（2026-11-30 時点、すべてショート）：守備 v001 https://youtube.com/shorts/mFhajZlM0xQ ／ お団子 v002 https://youtube.com/shorts/OGxj7Eo25hk ／ ドリブル v003 https://youtube.com/shorts/8KwQdEoGZNg ／ 狙った方向 v001 https://youtube.com/shorts/ynfwFLBmC_M ／ 取られたあと v001 https://youtube.com/shorts/PxKQJUfHPAU ／ シュート v001 https://youtube.com/shorts/sm2A85P-5xk（v001 は守りが安全エリアを横切っていたため差し替え）。v005（ANigynAy4Po）とお団子 v001（EFBfEYncVAk）はマスターが削除。
+公開中（2026-12-01 時点、すべてショート）：守備 v001 https://youtube.com/shorts/mFhajZlM0xQ ／ お団子 v002 https://youtube.com/shorts/OGxj7Eo25hk ／ ドリブル v003 https://youtube.com/shorts/8KwQdEoGZNg ／ 狙った方向 v001 https://youtube.com/shorts/ynfwFLBmC_M ／ 取られたあと v001 https://youtube.com/shorts/PxKQJUfHPAU ／ シュート v001 https://youtube.com/shorts/sm2A85P-5xk ／ 近づきすぎ① v003 https://youtube.com/shorts/C_wc_S_LG3k ／ 近づきすぎ② v002 https://youtube.com/shorts/XeJ-SA8aNqY ／ 囲まれ① v003 https://youtube.com/shorts/fHenx3f8Ntw ／ 囲まれ② v002 https://youtube.com/shorts/Zx6pPlAZpZs（v001 は守りが安全エリアを横切っていたため差し替え）。v005（ANigynAy4Po）とお団子 v001（EFBfEYncVAk）はマスターが削除。
 
 YouTube は1日のアップロード本数に上限がある（2026-11-29、5本目のアップロードで上限に到達。増やすにはワンタイム認証（マスター本人の操作）が必要、または24時間待つ）。差し替えで上げ直す回数も上限に数えられる。
+
+複数本を上げるときは、アップロード画面で非公開のまま保存して次を上げ、全部上げ終わったら各動画の編集画面で公開に切り替えて保存してよい（2026-12-01。チェックが終わっていれば確認中の警告は出ない）。
 
 YouTube Studio で「公開」を押したとき「コンテンツはまだ確認中です」と出たら、「OK」で閉じ、チェックが「問題は検出されませんでした」になってから公開する（確認前に公開すると制限・削除の可能性があると表示される）。
