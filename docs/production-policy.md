@@ -111,6 +111,7 @@
 | 2026-12-01 | 近づきすぎ② v002 | 同・原因②仲間との距離（2分43秒・ショート、`movie_near2.py`）。メニューは2つ（①2人でボールを運ぶパス、②同じレーンに入らない3対2：幅は①でちょうどよかった距離）。マスター指示 |
 | 2026-12-01 | 囲まれ① v003 | ドリブルで囲まれて取られる・原因①顔が上がらない・声がない（2分56秒・ショート、`movie_surround1.py`）。①のアレンジでコーチが左右に動く、②声で呼んで受けたらもう1点、③ラインを越えるまでパスなし（守りはラインを越えてよい）はマスター指示 |
 | 2026-12-01 | 囲まれ② v002 | 同・原因②仲間が押し上げない（2分52秒・ショート、`movie_surround2.py`）。③ドリブルで1点・ラインの先の仲間へパスして越えたら2点はマスター指示 |
+| 2026-12-02 | オフサイド v001 | ルール解説「オフサイドは、いつの位置を見る？」（1分02秒・ショート、`movie_offside.py`）。新シリーズ試作で好評だったため、見た目と説明欄を今の投稿フォーマットに合わせて投稿。2026-12-03 7:00 予約公開 https://youtube.com/shorts/0DJqEXMJQ1c |
 
 公開中（2026-12-01 時点、すべてショート）：守備 v001 https://youtube.com/shorts/mFhajZlM0xQ ／ お団子 v002 https://youtube.com/shorts/OGxj7Eo25hk ／ ドリブル v003 https://youtube.com/shorts/8KwQdEoGZNg ／ 狙った方向 v001 https://youtube.com/shorts/ynfwFLBmC_M ／ 取られたあと v001 https://youtube.com/shorts/PxKQJUfHPAU ／ シュート v001 https://youtube.com/shorts/sm2A85P-5xk ／ 近づきすぎ① v003 https://youtube.com/shorts/C_wc_S_LG3k ／ 近づきすぎ② v002 https://youtube.com/shorts/XeJ-SA8aNqY ／ 囲まれ① v003 https://youtube.com/shorts/fHenx3f8Ntw ／ 囲まれ② v002 https://youtube.com/shorts/Zx6pPlAZpZs（v001 は守りが安全エリアを横切っていたため差し替え）。v005（ANigynAy4Po）とお団子 v001（EFBfEYncVAk）はマスターが削除。
 
