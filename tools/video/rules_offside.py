@@ -24,7 +24,7 @@ def base(ctx, r, ball, glow=None, kick=False):
     pl(ctx, *r, "Y", "9", glow=glow)
     ball2(ctx, *ball, r=20)
     if kick:
-        ctx.arc(BALL0[0], BALL0[1], 32, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.set_line_width(5); ctx.stroke()
+        ring(ctx, *BALL0, 30, WHT, 0.9)
 
 
 def st(t, path):
@@ -63,7 +63,6 @@ def s2(ctx, lt, sh):        # 蹴る瞬間に戻す：横並び
 def s3(ctx, lt, sh):        # そのまま再開：オフサイドではない
     t = TK + min(max(0.0, lt - 0.3), TR + 0.2)
     r, b = st(t, LEVEL)
-    line2(ctx, (X0, LINE_Y), (X1, LINE_Y), ACC, 6, 0, None)
     base(ctx, r, b)
     the_line(ctx, 0.5)
     stamp2(ctx, "オフサイドではない", lt, 0.3 + TR, MGRN, size=54)

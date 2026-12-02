@@ -12,17 +12,18 @@ BENCH = [(110, MID - 150), (110, MID + 150)]
 
 
 def pitch8(ctx, zone=0.0):
+    set_view((0.95, (0.40, 0.5)), (L, R, 0.0, 1.0, T, B, -0.02, 1.02))
     grass(ctx, 140)
     rect(ctx, L, T, R, B, 5)
     wl(ctx, (L, MID), (R, MID))
-    ctx.arc((L + R) / 2, MID, 95, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.set_line_width(5); ctx.stroke()
+    ellipse_flat(ctx, ((L + R) / 2, MID), 95, 95)
     for y0, s in ((T, 1), (B, -1)):
         rect(ctx, (L + R) / 2 - 200, min(y0, y0 + s * 190), (L + R) / 2 + 200, max(y0, y0 + s * 190), 5)
         rect(ctx, (L + R) / 2 - 60, min(y0, y0 - s * 30), (L + R) / 2 + 60, max(y0, y0 - s * 30), 5)
     # ベンチ
     for bx, by in BENCH:
-        rrect(ctx, bx - 40, by - 90, 80, 180, 14); ctx.set_source_rgba(0.25, 0.27, 0.32, 0.85); ctx.fill()
-    text(ctx, "ベンチ", 110, MID - 260, 24, WHT, True, INK)
+        rect(ctx, bx - 40, by - 90, bx + 40, by + 90, 3, (0.25, 0.27, 0.32), 0.9, fill=(0.25, 0.27, 0.32, 0.85))
+    wtext(ctx, "ベンチ", 110, MID - 260, 24)
     if zone:
         wl(ctx, (L, MID - ZH), (L, MID + ZH), 16, ACC, zone)
         for y in (MID - ZH, MID + ZH):
@@ -36,7 +37,7 @@ def s1(ctx, lt, sh):
         pl(ctx, x, y, "Y" if i % 2 == 0 else "B", "")
     pl(ctx, *p, "Y", "8")
     if lt > 1.6:
-        text(ctx, "？", p[0] + 50, p[1] - 60, 64, ACC, True, INK)
+        wtext(ctx, "？", p[0] + 50, p[1] - 70, 64, ACC)
     label(ctx, "ＪＦＡ８人制｜フィールド選手の交代", lt, 0.9)
 
 
@@ -87,13 +88,13 @@ def s5(ctx, lt, sh):
     ball2(ctx, *ball_p, 18)
     pl(ctx, (L + R) / 2, B - 60, "Y", "GK")
     ref = (560, 900)
-    pl(ctx, *ref, "R", "主審", r=40)
+    pl(ctx, *ref, "K", "主審")
     if lt > 1.4:
         tag(ctx, "プレーが止まった", 800, 1250, (0.30, 0.34, 0.42), 24)
     if lt > 2.4:
         arrow2(ctx, seg((330, B - 80), (ref[0] - 40, ref[1] + 50)), ACC, 7, prog=clamp((lt - 2.4) / 0.6), dash=[14, 10])
         tag(ctx, "主審に伝える", 330, 1180, (0.55, 0.42, 0.0), 26)
-    stamp2(ctx, "承認を受けてＧＫ交代", lt, 4.0, MGRN, size=46)
+    stamp2(ctx, "承認を受けてＧＫ交代", lt, 4.0, MGRN, y=1380, size=46)
     label(ctx, "ＧＫは主審の承認を受ける")
 
 
