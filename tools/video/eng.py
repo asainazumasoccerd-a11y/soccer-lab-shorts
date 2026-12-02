@@ -499,6 +499,9 @@ class Movie:
         t = 0.0
         voice = []
         fx = []
+        # 動画の開始でホイッスルを鳴らす（2026-12-02 マスター指示：全動画で必須）。最初のショットの1秒以内に無ければ足す
+        if self.shots and not any(k == "whistle" and (sh_t if not isinstance(sh_t, str) else 0) < 1.0 for sh_t, k in self.shots[0].sfx):
+            self.shots[0].sfx = [(0.15, "whistle")] + list(self.shots[0].sfx)
         for sh in self.shots:
             sh.start = t
             lt = sh.lead
