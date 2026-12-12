@@ -1,0 +1,73 @@
+name: Video production (Claude Code)
+
+# 手動トリガーでClaude Codeに動画を制作させる。
+# 事前に必要なもの:
+#   - Claude GitHub App をこのリポジトリにインストール
+#   - リポジトリシークレット CLAUDE_CODE_OAUTH_TOKEN（claude setup-token で生成）
+#     もしくは ANTHROPIC_API_KEY（その場合は下の認証行を差し替える）
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: "台本ファイルのパス（例: scripts/2026-12-02_flat-rules-series.md）"
+        required: true
+        type: string
+        default: "scripts/2026-12-02_flat-rules-series.md"
+      theme:
+        description: "制作するテーマ（例: オフサイドは、いつ決まる？）"
+        required: true
+        type: string
+        default: "オフサイドは、いつ決まる？"
+      issue_number:
+        description: "対応する制作Issue番号（任意）"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: video-production
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Claude Codeで動画を制作
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            台本: ${{ inputs.script_path }}
+            テーマ: ${{ inputs.theme }}
+            制作Issue: ${{ inputs.issue_number }}
+
+            CLAUDE.md の制作ルールに従って、上記テーマのShorts動画を1本制作してください。
+            1. 台本ファイルから該当テーマの読み上げ原稿を抽出する（条文・制作メモ・概要欄は読み上げない）
+            2. production/ 配下に制作テンプレートを構築（既にあれば再利用）し、平面図アニメーションを実装する
+            3. VOICEVOX（玄野武宏）でナレーションを生成する。Linuxで動かない場合は代替案を output/report.md に明記する
+            4. output/video.mp4、output/thumbnail.png、output/metadata.json、output/report.md を出力する
+            5. 制作コードの変更はブランチにコミットしてPRを作成する。動画ファイルはコミットしない
+            6. 制作Issue番号が指定されていれば、結果をそのIssueにコメントする
+          claude_args: |
+            --max-turns 120
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash,WebSearch,WebFetch"
+
+      - name: 成果物をartifactとして保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-output-${{ github.run_number }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 14
