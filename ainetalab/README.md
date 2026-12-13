@@ -34,3 +34,18 @@ YouTube @ainetalab 向け縦型Shorts（1080×1920 / 30fps / 40.0秒）。実写
 - `src/Furusato.tsx` 4シーン（フック／問題／分担図／CTA）＋字幕＋サムネイル（`FurusatoThumb`）
 - 最後に ffmpeg loudnorm（2パス）で **-15 LUFS / TP -1.5 dBTP** に正規化（映像はコピー、再エンコードなし）
 - 成果物: `out2/ainetalab-furusato-shorts.mp4`, `out2/thumbnail.png`, `out2/description.txt`
+
+---
+
+# 3本目: ChatGPTを解約してGeminiに動画制作のハブを任せてみた
+
+1080×1920 / 30fps / 45.0秒。デザイン・字幕・VOICEVOX導入は1・2本目と共通。
+
+```bash
+./render3.sh
+```
+- `script3.json` 台本（文言変更禁止）・字幕分割・キュー → `voice/synth.py script3.json narration3.wav timeline3.json`
+  - 話速 1.05（約45秒に収めるため）。`reading` で合成時の読みだけ補正（ChatGPT→チャットジーピーティー、Premium Lite→プレミアムライト）。字幕の文言は台本のまま
+- `src/GeminiHub.tsx` 4シーン（フック／理由: Geminiハブ図→料金カード／役割分担3ブロック／CTA）＋字幕＋サムネイル（`GeminiHubThumb`）。サービス名は文字表記のみ（ロゴ画像なし）
+- loudnorm 2パスで -15 LUFS に正規化
+- 成果物: `out3/ainetalab-gemini-hub-shorts.mp4`, `out3/thumbnail.png`, `out3/description.txt`

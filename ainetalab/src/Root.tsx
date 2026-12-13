@@ -2,6 +2,7 @@ import {Composition, Still} from 'remotion';
 import {Main, TOTAL_FRAMES} from './Main';
 import {Thumbnail} from './Thumbnail';
 import {Furusato, FURUSATO_FRAMES, FurusatoThumb} from './Furusato';
+import {GeminiHub, GEMINI_FRAMES, GeminiHubThumb} from './GeminiHub';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -12,5 +13,8 @@ export const RemotionRoot = () => (
     {/* 2本目: ふるさと納税 */}
     <Composition id="Furusato" component={Furusato} durationInFrames={FURUSATO_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="FurusatoThumb" component={FurusatoThumb} width={W} height={H} />
+    {/* 3本目: Geminiハブ */}
+    <Composition id="GeminiHub" component={GeminiHub} durationInFrames={GEMINI_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="GeminiHubThumb" component={GeminiHubThumb} width={W} height={H} />
   </>
 );

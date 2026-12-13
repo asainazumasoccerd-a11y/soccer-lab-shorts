@@ -9,6 +9,9 @@
 
 字幕同期: 各文の AudioQuery のモーラ長（子音+母音、句読点ポーズ）を積算して
 モーラ単位の時刻表を作り、字幕チャンク/キューの「文頭からのテキスト」のモーラ数で時刻を引く。
+
+読みの補正: script の "reading"（例 {"ChatGPT": "チャットジーピーティー"}）があれば、
+合成とモーラ数計算の直前だけ置換する。台本・字幕の文言はそのまま。
 """
 import io, json, re, sys, wave
 from pathlib import Path
@@ -62,12 +65,19 @@ def main():
     tl_name = args[2] or "timeline.json"
     cfg = json.loads((ROOT / script_name).read_text(encoding="utf-8"))
     sid = cfg["speaker_id"]
+    reading = cfg.get("reading", {})
+
+    def yomi(x):
+        for k, v in reading.items():
+            x = x.replace(k, v)
+        return x
+
     syn = load_synth()
     pcm = bytearray()
     cursor = 0.0
     out = {"fps": 30, "sentences": [], "subs": [], "cues": {}}
     for s in cfg["sentences"]:
-        q = syn.create_audio_query(s["text"], sid)
+        q = syn.create_audio_query(yomi(s["text"]), sid)
         q.speed_scale = cfg["speed_scale"]
         q.pre_phoneme_length = cfg["pre_phoneme_length"]
         q.post_phoneme_length = cfg["post_phoneme_length"]
@@ -78,10 +88,10 @@ def main():
         dur = len(frames) / 2 / SR
         starts, speech_end = mora_times(q)
         total = len(starts)
-        assert mora_count(syn, s["text"], sid) == total
+        assert mora_count(syn, yomi(s["text"]), sid) == total
 
         def at(prefix):
-            n = mora_count(syn, prefix, sid)
+            n = mora_count(syn, yomi(prefix), sid)
             if n > total:
                 raise SystemExit(f"prefix too long: {prefix}")
             return cursor + (starts[n] if n < total else speech_end)
