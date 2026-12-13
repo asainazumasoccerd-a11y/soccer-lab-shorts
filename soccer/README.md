@@ -1,0 +1,18 @@
+# サッカー指導者ラボ Shorts 制作（Remotion + VOICEVOX）
+
+AIネタラボと同じ方式（Remotion でコード描画、VOICEVOX でナレーション、音声の実尺から字幕・図のタイミングを決める）で作る。
+
+## 手順
+```bash
+npm run setup                                   # 依存・フォント・VOICEVOX（Docker）
+node scripts/synth.mjs episodes/01-throwin.json # 音声合成 → public/voice/, src/timing/
+node scripts/render.mjs                         # out1/ に mp4 と thumbnail.png
+node scripts/render.mjs --frames 60,300,600     # 確認用コマ（frames/）
+```
+
+## 構成
+- `episodes/*.json` … 台本（文・字幕の分割・改行位置、話者、話速、間）。字幕を連結すると本文と一致することを合成時に検査する
+- `scripts/synth.mjs` … 文ごとに合成し、モーラ長から字幕の開始時刻を算出。-15 LUFS に正規化
+- `src/ThrowIn.tsx` … シーン（フック／条文／セーフ例／NG例／まとめ）。字幕の文言を `cue()` で引いて音声と同じ時計で動かす
+- `src/Thumbnail.tsx` … 動画と同じ図でサムネイルを描画
+- スタイル：ダークネイビー #0B132B、イエロー #FFE600、エメラルド #00D1B2、コーラル #FF5A5F、Noto Sans JP。セーフゾーン 上下250px・右160px
