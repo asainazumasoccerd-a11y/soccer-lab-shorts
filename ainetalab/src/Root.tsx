@@ -4,6 +4,7 @@ import {Thumbnail} from './Thumbnail';
 import {Furusato, FURUSATO_FRAMES, FurusatoThumb} from './Furusato';
 import {GeminiHub, GEMINI_FRAMES, GeminiHubThumb} from './GeminiHub';
 import {Reservation, RESERVATION_FRAMES, ReservationThumb} from './Reservation';
+import {Receipt, RECEIPT_FRAMES, ReceiptThumb} from './Receipt';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -20,5 +21,8 @@ export const RemotionRoot = () => (
     {/* 4本目: 予約 */}
     <Composition id="Reservation" component={Reservation} durationInFrames={RESERVATION_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="ReservationThumb" component={ReservationThumb} width={W} height={H} />
+    {/* 5本目: レシート家計簿 */}
+    <Composition id="Receipt" component={Receipt} durationInFrames={RECEIPT_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="ReceiptThumb" component={ReceiptThumb} width={W} height={H} />
   </>
 );

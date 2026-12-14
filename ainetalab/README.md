@@ -64,3 +64,19 @@ YouTube @ainetalab 向け縦型Shorts（1080×1920 / 30fps / 40.0秒）。実写
 - 店名・サービス名は出さない（A店/B店/C店の汎用表記）。チェック画面も特定サービスを模さない汎用図
 - loudnorm 2パスで -15 LUFS に正規化
 - 成果物: `out4/ainetalab-reservation-shorts.mp4`, `out4/thumbnail.png`, `out4/description.txt`
+
+---
+
+# 5本目: レシート家計簿アプリ、作ったのに止まってる理由
+
+1080×1920 / 30fps / 42.0秒。デザイン・字幕・VOICEVOX導入は1〜4本目と共通。
+
+```bash
+./render5.sh
+```
+- `script5.json` 台本（文言変更禁止）・字幕分割・キュー → `voice/synth.py script5.json narration5.wav timeline5.json`（話速 1.1、`reading` で API→エーピーアイ の読みだけ補正）
+- `src/Receipt.tsx` 4シーン（フック: 撮るだけ家計簿＋レシート→AI→表／仕組み: 写真→AI読み取り→表の3ステップ、店名・金額・品目が表の行へ→入力の手間ほぼゼロ／停止: 記録なしの行＋記録ストップ→APIキー＋期限切れ→作った仕組みのチェックリストに「鍵の更新」✕／学び: 作る＋気づく仕組み＝完成、直すかどうか→相談中、チャンネル登録）＋字幕＋サムネイル（`ReceiptThumb`）
+- レシートは架空の汎用図（文字は「レシート」「合計」のみ、店名・金額はバー表現）
+- シーン尺は音声実尺から算出（台本の分量に合わせ、仕組み≈5〜13秒、停止≈13〜26秒、学び≈26秒〜）
+- loudnorm 2パスで -15 LUFS に正規化
+- 成果物: `out5/ainetalab-receipt-shorts.mp4`, `out5/thumbnail.png`, `out5/description.txt`
