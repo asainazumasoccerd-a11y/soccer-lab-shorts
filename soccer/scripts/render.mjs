@@ -57,3 +57,13 @@ console.log(`thumbnail -> ${path.join(OUT, 'thumbnail.png')}`);
 const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', video, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
 const I = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()?.[1];
 console.log(`loudness ${I} LUFS`);
+// 冒頭ホイッスルの確認（無音・ホイッスル最大値・本編の最大値）
+const tj = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/timing', `${comp.id === 'ThrowIn' ? '01-throwin' : comp.id === 'Offside' ? '02-offside' : '03-dango'}.json`), 'utf8'));
+if (tj.whistle) {
+  const peak = (ss, t) => {
+    const o = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(ss), '-t', String(t), '-i', video, '-vn', '-af', 'astats', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    return o.split('Overall')[1]?.match(/Peak level dB:\s*(-?[\d.inf]+)/)?.[1];
+  };
+  const w = tj.whistle, sp0 = tj.sentences[0].speechStart;
+  console.log(`whistle ${w.start}-${w.end}s peak ${peak(w.start, w.end - w.start)} dB / lead silence peak ${peak(0, w.start)} dB / narration from ${sp0}s peak ${peak(sp0, tj.duration)} dB`);
+}

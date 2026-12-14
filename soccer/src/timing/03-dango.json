@@ -2,10 +2,11 @@
   "id": "03-dango",
   "title": "団子サッカーをほぐす1つのルール",
   "audio": "voice/03-dango.wav",
-  "duration": 42.479,
+  "duration": 42.499,
   "whistle": {
-    "start": 0,
-    "end": 0.5
+    "start": 0.2,
+    "end": 0.8,
+    "peakDb": -3
   },
   "sceneOrder": [
     "hook",
@@ -18,27 +19,27 @@
   "scenes": {
     "hook": {
       "start": 0,
-      "end": 6.697
+      "end": 6.717
     },
     "reason": {
-      "start": 6.697,
-      "end": 15.652
+      "start": 6.717,
+      "end": 15.672
     },
     "voice": {
-      "start": 15.652,
-      "end": 19.223
+      "start": 15.672,
+      "end": 19.243
     },
     "rule": {
-      "start": 19.223,
-      "end": 27.358
+      "start": 19.243,
+      "end": 27.378
     },
     "change": {
-      "start": 27.358,
-      "end": 33.34
+      "start": 27.378,
+      "end": 33.36
     },
     "summary": {
-      "start": 33.34,
-      "end": 42.479
+      "start": 33.36,
+      "end": 42.499
     }
   },
   "sentences": [
@@ -46,97 +47,97 @@
       "index": 0,
       "scene": "hook",
       "text": "低学年の試合で、全員がボールに集まる団子サッカー。",
-      "start": 1,
-      "speechStart": 1.071,
-      "end": 4.424
+      "start": 1.02,
+      "speechStart": 1.091,
+      "end": 4.444
     },
     {
       "index": 1,
       "scene": "hook",
       "text": "理由はシンプルです。",
-      "start": 4.974,
-      "speechStart": 5.046,
-      "end": 6.126
+      "start": 4.994,
+      "speechStart": 5.066,
+      "end": 6.146
     },
     {
       "index": 2,
       "scene": "reason",
       "text": "ボールに集まれば、蹴るチャンスがあります。",
-      "start": 6.926,
-      "speechStart": 6.997,
-      "end": 9.315
+      "start": 6.946,
+      "speechStart": 7.017,
+      "end": 9.335
     },
     {
       "index": 3,
       "scene": "reason",
       "text": "離れて待つと、ボールは来ません。",
-      "start": 9.865,
-      "speechStart": 9.936,
-      "end": 11.903
+      "start": 9.885,
+      "speechStart": 9.956,
+      "end": 11.923
     },
     {
       "index": 4,
       "scene": "reason",
       "text": "だから集まる方が、子どもには得なんです。",
-      "start": 12.553,
-      "speechStart": 12.624,
-      "end": 15.081
+      "start": 12.573,
+      "speechStart": 12.644,
+      "end": 15.101
     },
     {
       "index": 5,
       "scene": "voice",
       "text": "「離れろ」と言っても変わらないのは、このためです。",
-      "start": 15.881,
-      "speechStart": 15.952,
-      "end": 18.451
+      "start": 15.901,
+      "speechStart": 15.972,
+      "end": 18.471
     },
     {
       "index": 6,
       "scene": "rule",
       "text": "そこで練習に、1つだけルールを足します。",
-      "start": 19.451,
-      "speechStart": 19.523,
-      "end": 22.033
+      "start": 19.471,
+      "speechStart": 19.543,
+      "end": 22.053
     },
     {
       "index": 7,
       "scene": "rule",
       "text": "コートを3つに分けて、1つのエリアに入れる味方は、2人まで。",
-      "start": 22.383,
-      "speechStart": 22.455,
-      "end": 26.287
+      "start": 22.403,
+      "speechStart": 22.475,
+      "end": 26.307
     },
     {
       "index": 8,
       "scene": "change",
       "text": "離れた場所にいる理由ができると、空いたエリアで待つ子に、パスが通る場面が増えます。",
-      "start": 27.587,
-      "speechStart": 27.658,
-      "end": 32.568
+      "start": 27.607,
+      "speechStart": 27.678,
+      "end": 32.588
     },
     {
       "index": 9,
       "scene": "summary",
       "text": "声かけも変えます。",
-      "start": 33.568,
-      "speechStart": 33.64,
-      "end": 34.645
+      "start": 33.588,
+      "speechStart": 33.66,
+      "end": 34.665
     },
     {
       "index": 10,
       "scene": "summary",
       "text": "集まるな、ではなく、空いてるエリアはどこ？",
-      "start": 35.095,
-      "speechStart": 35.17,
-      "end": 37.922
+      "start": 35.115,
+      "speechStart": 35.19,
+      "end": 37.942
     },
     {
       "index": 11,
       "scene": "summary",
       "text": "それが団子をほぐす第一歩です。",
-      "start": 38.572,
-      "speechStart": 38.643,
-      "end": 40.279
+      "start": 38.592,
+      "speechStart": 38.663,
+      "end": 40.299
     }
   ],
   "subs": [
@@ -148,8 +149,8 @@
         "低学年の試合で、"
       ],
       "show": true,
-      "start": 1,
-      "end": 2.504
+      "start": 1.02,
+      "end": 2.524
     },
     {
       "sentence": 0,
@@ -160,8 +161,8 @@
         "団子サッカー。"
       ],
       "show": true,
-      "start": 2.504,
-      "end": 4.353
+      "start": 2.524,
+      "end": 4.373
     },
     {
       "sentence": 1,
@@ -171,8 +172,8 @@
         "理由はシンプルです。"
       ],
       "show": true,
-      "start": 4.974,
-      "end": 6.054
+      "start": 4.994,
+      "end": 6.074
     },
     {
       "sentence": 2,
@@ -182,8 +183,8 @@
         "ボールに集まれば、"
       ],
       "show": true,
-      "start": 6.926,
-      "end": 8.257
+      "start": 6.946,
+      "end": 8.277
     },
     {
       "sentence": 2,
@@ -193,8 +194,8 @@
         "蹴るチャンスがあります。"
       ],
       "show": true,
-      "start": 8.257,
-      "end": 9.244
+      "start": 8.277,
+      "end": 9.264
     },
     {
       "sentence": 3,
@@ -204,8 +205,8 @@
         "離れて待つと、"
       ],
       "show": true,
-      "start": 9.865,
-      "end": 11.043
+      "start": 9.885,
+      "end": 11.063
     },
     {
       "sentence": 3,
@@ -215,8 +216,8 @@
         "ボールは来ません。"
       ],
       "show": true,
-      "start": 11.043,
-      "end": 11.832
+      "start": 11.063,
+      "end": 11.852
     },
     {
       "sentence": 4,
@@ -226,8 +227,8 @@
         "だから集まる方が、"
       ],
       "show": false,
-      "start": 12.553,
-      "end": 13.964
+      "start": 12.573,
+      "end": 13.984
     },
     {
       "sentence": 4,
@@ -237,8 +238,8 @@
         "子どもには得なんです。"
       ],
       "show": false,
-      "start": 13.964,
-      "end": 15.01
+      "start": 13.984,
+      "end": 15.03
     },
     {
       "sentence": 5,
@@ -248,8 +249,8 @@
         "「離れろ」と言っても"
       ],
       "show": true,
-      "start": 15.881,
-      "end": 16.773
+      "start": 15.901,
+      "end": 16.793
     },
     {
       "sentence": 5,
@@ -260,8 +261,8 @@
         "このためです。"
       ],
       "show": true,
-      "start": 16.773,
-      "end": 18.38
+      "start": 16.793,
+      "end": 18.4
     },
     {
       "sentence": 6,
@@ -271,8 +272,8 @@
         "そこで練習に、"
       ],
       "show": true,
-      "start": 19.451,
-      "end": 20.72
+      "start": 19.471,
+      "end": 20.74
     },
     {
       "sentence": 6,
@@ -283,8 +284,8 @@
         "ルールを足します。"
       ],
       "show": true,
-      "start": 20.72,
-      "end": 21.961
+      "start": 20.74,
+      "end": 21.981
     },
     {
       "sentence": 7,
@@ -294,8 +295,8 @@
         "コートを3つに分けて、"
       ],
       "show": true,
-      "start": 22.383,
-      "end": 23.881
+      "start": 22.403,
+      "end": 23.901
     },
     {
       "sentence": 7,
@@ -305,8 +306,8 @@
         "1つのエリアに入れる味方は、"
       ],
       "show": false,
-      "start": 23.881,
-      "end": 25.707
+      "start": 23.901,
+      "end": 25.727
     },
     {
       "sentence": 7,
@@ -316,8 +317,8 @@
         "2人まで。"
       ],
       "show": false,
-      "start": 25.707,
-      "end": 26.215
+      "start": 25.727,
+      "end": 26.235
     },
     {
       "sentence": 8,
@@ -328,8 +329,8 @@
         "理由ができると、"
       ],
       "show": true,
-      "start": 27.587,
-      "end": 29.683
+      "start": 27.607,
+      "end": 29.703
     },
     {
       "sentence": 8,
@@ -340,8 +341,8 @@
         "待つ子に、"
       ],
       "show": true,
-      "start": 29.683,
-      "end": 31.081
+      "start": 29.703,
+      "end": 31.101
     },
     {
       "sentence": 8,
@@ -352,8 +353,8 @@
         "増えます。"
       ],
       "show": true,
-      "start": 31.081,
-      "end": 32.497
+      "start": 31.101,
+      "end": 32.517
     },
     {
       "sentence": 9,
@@ -363,8 +364,8 @@
         "声かけも変えます。"
       ],
       "show": true,
-      "start": 33.568,
-      "end": 34.573
+      "start": 33.588,
+      "end": 34.593
     },
     {
       "sentence": 10,
@@ -374,8 +375,8 @@
         "集まるな、ではなく、"
       ],
       "show": false,
-      "start": 35.095,
-      "end": 36.826
+      "start": 35.115,
+      "end": 36.846
     },
     {
       "sentence": 10,
@@ -385,8 +386,8 @@
         "空いてるエリアはどこ？"
       ],
       "show": false,
-      "start": 36.826,
-      "end": 37.847
+      "start": 36.846,
+      "end": 37.867
     },
     {
       "sentence": 11,
@@ -397,8 +398,8 @@
         "第一歩です。"
       ],
       "show": true,
-      "start": 38.572,
-      "end": 40.208
+      "start": 38.592,
+      "end": 40.228
     }
   ],
   "warnings": []

@@ -71,11 +71,14 @@ const pushSilence = (sec) => { const n = Math.round(sec * rate) * 2; chunks.push
 const sentences = [], subs = [];
 
 // ---- 冒頭のホイッスル（コードで合成。外部素材なし）----
-// 標準：ep.whistle が未指定なら鳴らす。false で無効。{ dur, gapAfter } で調整
+// 標準：0.2秒の無音 → ホイッスル約0.6秒 → 0.3秒の間 → 本編（ナレーションと重ねない）
+//   ep.whistle が未指定なら鳴らす。false で無効。{ lead, dur, gapAfter, peakDb } で調整
+//   音量は正規化後の音声に最大値 peakDb で書き込む。既定 -3 dBFS：Remotion の書き出しで全体が約3dB下がるため、
+//   mp4 上でホイッスル最大 約-6dB（ナレーション最大 約-4dB と同程度）になる。render.mjs の書き出し後チェックで確認
 // 約3kHzの基音に「豆」の震え（約28Hzの周波数・振幅変調）と2倍音・少量のノイズ。立ち上がり15ms・減衰80ms
-function whistlePcm(rate, dur) {
+function whistleSamples(rate, dur) {
   const n = Math.round(dur * rate);
-  const out = Buffer.alloc(n * 2);
+  const out = new Float64Array(n);
   let ph1 = 0, ph2 = 0, seed = 1;
   const noise = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff * 2 - 1; };
   for (let i = 0; i < n; i++) {
@@ -86,12 +89,12 @@ function whistlePcm(rate, dur) {
     ph2 += 2 * Math.PI * 2 * f / rate;
     const env = Math.min(1, t / 0.015) * Math.min(1, (dur - t) / 0.08);
     const am = 0.78 + 0.22 * trill;
-    const v = (Math.sin(ph1) + 0.18 * Math.sin(ph2) + 0.05 * noise()) * am * env * 0.085;
-    out.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(v * 32767))), i * 2);
+    out[i] = (Math.sin(ph1) + 0.12 * Math.sin(ph2) + 0.04 * noise()) * am * env;
   }
-  return out;
+  const peak = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  return out.map((v) => v / peak); // 最大値 1.0 に揃える
 }
-const W = ep.whistle === false ? null : { dur: 0.5, gapAfter: 0.4, ...(typeof ep.whistle === 'object' ? ep.whistle : {}) };
+const W = ep.whistle === false ? null : { lead: 0.2, dur: 0.6, gapAfter: 0.3, peakDb: -3, ...(typeof ep.whistle === 'object' ? ep.whistle : {}) };
 let whistle = null;
 const warnings = [];
 
@@ -107,10 +110,11 @@ for (let i = 0; i < ep.sentences.length; i++) {
   if (!rate) {
     rate = wav.rate;
     if (W) {
-      chunks.push(whistlePcm(rate, W.dur));
-      cursor += W.dur;
-      whistle = { start: 0, end: W.dur };
-      pushSilence(W.gapAfter); // ナレーションと重ねない
+      // ホイッスルの区間は無音で確保し、正規化後に書き込む
+      pushSilence(W.lead + W.dur);
+      whistle = { start: W.lead, end: +(W.lead + W.dur).toFixed(3), peakDb: W.peakDb };
+      // ナレーションと重ねない。間はホイッスル終了から発話開始まで（音声先頭の無音 prePhoneme 分を差し引く）
+      pushSilence(Math.max(0, W.gapAfter - q.prePhonemeLength));
     }
   }
 
@@ -156,14 +160,25 @@ const measureI = (f) => {
   const mm = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)];
   return parseFloat(mm[mm.length - 1][1]);
 };
+// ホイッスルを最終音声（48kHz）に最大 peakDb で書き込む
+const putWhistle = (file) => {
+  if (!whistle) return;
+  const w = parseWav(fs.readFileSync(file));
+  const smp = whistleSamples(w.rate, W.dur);
+  const amp = Math.pow(10, W.peakDb / 20) * 32767;
+  const off = Math.round(W.lead * w.rate);
+  smp.forEach((v, i) => w.pcm.writeInt16LE(Math.round(v * amp), (off + i) * 2));
+  writeWav(file, w.rate, w.pcm);
+};
 let gain = 0;
-for (let pass = 0; pass < 3; pass++) {
+for (let pass = 0; pass < 4; pass++) {
   const inI = measureI(pass === 0 ? rawPath : finalPath);
   if (pass > 0 && Math.abs(inI - TARGET_LUFS) < 0.2) break;
   gain += TARGET_LUFS - inI;
   spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', rawPath, '-af',
     `aresample=48000,volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=false`,
     '-ar', '48000', '-ac', '1', finalPath], { stdio: 'inherit' });
+  putWhistle(finalPath); // 全体（ホイッスル込み）で測り直す
 }
 console.log(`loudness ${measureI(finalPath).toFixed(1)} LUFS (gain ${gain.toFixed(2)} dB)`);
 fs.unlinkSync(rawPath);
