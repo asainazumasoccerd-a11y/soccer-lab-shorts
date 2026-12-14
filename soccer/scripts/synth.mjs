@@ -69,6 +69,30 @@ const chunks = [];
 let cursor = 0;
 const pushSilence = (sec) => { const n = Math.round(sec * rate) * 2; chunks.push(Buffer.alloc(n)); cursor += sec; };
 const sentences = [], subs = [];
+
+// ---- 冒頭のホイッスル（コードで合成。外部素材なし）----
+// 標準：ep.whistle が未指定なら鳴らす。false で無効。{ dur, gapAfter } で調整
+// 約3kHzの基音に「豆」の震え（約28Hzの周波数・振幅変調）と2倍音・少量のノイズ。立ち上がり15ms・減衰80ms
+function whistlePcm(rate, dur) {
+  const n = Math.round(dur * rate);
+  const out = Buffer.alloc(n * 2);
+  let ph1 = 0, ph2 = 0, seed = 1;
+  const noise = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff * 2 - 1; };
+  for (let i = 0; i < n; i++) {
+    const t = i / rate;
+    const trill = Math.sin(2 * Math.PI * 28 * t);
+    const f = 2950 + 160 * trill;
+    ph1 += 2 * Math.PI * f / rate;
+    ph2 += 2 * Math.PI * 2 * f / rate;
+    const env = Math.min(1, t / 0.015) * Math.min(1, (dur - t) / 0.08);
+    const am = 0.78 + 0.22 * trill;
+    const v = (Math.sin(ph1) + 0.18 * Math.sin(ph2) + 0.05 * noise()) * am * env * 0.085;
+    out.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(v * 32767))), i * 2);
+  }
+  return out;
+}
+const W = ep.whistle === false ? null : { dur: 0.5, gapAfter: 0.4, ...(typeof ep.whistle === 'object' ? ep.whistle : {}) };
+let whistle = null;
 const warnings = [];
 
 for (let i = 0; i < ep.sentences.length; i++) {
@@ -80,7 +104,15 @@ for (let i = 0; i < ep.sentences.length; i++) {
   q.prePhonemeLength = 0.08;
   q.postPhonemeLength = 0.08;
   const wav = parseWav(await synth(q));
-  if (!rate) { rate = wav.rate; }
+  if (!rate) {
+    rate = wav.rate;
+    if (W) {
+      chunks.push(whistlePcm(rate, W.dur));
+      cursor += W.dur;
+      whistle = { start: 0, end: W.dur };
+      pushSilence(W.gapAfter); // ナレーションと重ねない
+    }
+  }
 
   // 文の前の間
   let gap = i === 0 ? ep.leadIn : (ep.sentences[i - 1].scene === s.scene ? ep.gapInScene : ep.gapBetweenScenes);
@@ -96,7 +128,7 @@ for (let i = 0; i < ep.sentences.length; i++) {
   // 字幕ごとのモーラ数を求め、文中のモーラ位置から開始時刻を決める
   const total = moraCount(q);
   const counts = [];
-  for (const sub of s.subs) counts.push(moraCount(await query((sub.text).replace(/^…/, ''))));
+  for (const sub of s.subs) counts.push(moraCount(await query((sub.say || sub.text).replace(/^…/, '').replace(/[「」]/g, ''))));
   const sum = counts.reduce((a, b) => a + b, 0);
   if (sum !== total) warnings.push(`モーラ数の不一致（比例配分）: ${s.text} 文=${total} 字幕計=${sum}`);
   let acc = 0;
@@ -147,7 +179,7 @@ sceneOrder.forEach((id, n) => {
 });
 sceneOrder.forEach((id, n) => { scenes[id].end = n === sceneOrder.length - 1 ? +totalSec.toFixed(3) : scenes[sceneOrder[n + 1]].start; });
 
-const timing = { id: ep.id, title: ep.title, audio: `voice/${ep.id}.wav`, duration: +totalSec.toFixed(3), sceneOrder, scenes, sentences, subs, warnings };
+const timing = { id: ep.id, title: ep.title, audio: `voice/${ep.id}.wav`, duration: +totalSec.toFixed(3), whistle, sceneOrder, scenes, sentences, subs, warnings };
 fs.writeFileSync(path.join(outTiming, `${ep.id}.json`), JSON.stringify(timing, null, 2) + '\n');
 console.log(`total ${totalSec.toFixed(2)}s`);
 if (warnings.length) console.warn(warnings.join('\n'));

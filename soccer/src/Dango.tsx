@@ -15,6 +15,8 @@ const subs = T.subs as Sub[];
 
 const MARKS: Marks = [
   [/団子サッカー/g, C.yellow],
+  [/蹴るチャンス/g, C.yellow],
+  [/ボールは来ません/g, C.coral],
   [/空いたエリア/g, C.emerald],
   [/パスが通る/g, C.emerald],
 ];
@@ -48,15 +50,23 @@ const ZONES_AT = cue('コートを3つに');           // エリア分け
 const SCATTER = cue('1つのエリアに', 0.3);        // 黄色・青が各エリア2人以内へ散る
 const SCATTER_DUR = 1.6;
 const COUNT_AT = SCATTER + SCATTER_DUR - 0.1;     // エリアごとの人数表示
-const AWAY_AT = cue('ボールから離れた');          // ボールから離れた子
+const AWAY_AT = cue('離れた場所にいる');          // ボールから離れた子
 const OPEN_AT = cue('空いたエリアで');            // 空いたエリアで待つ子
 const PASS_AT = cue('パスが通る', 0.05);          // パス
 const PASS_DUR = 0.75;
 const GAME = scene('summary').start;              // 試合（エリアなし）へ
 const GAME_DUR = 1.3;
-const END_AT = cue('その声かけが', -0.1);          // チャンネル登録の表示
+const END_AT = cue('それが団子', -0.1);            // チャンネル登録の表示
+// 理由のシーン
+const TOUCH = cue('ボールに集まれば', 0.2);        // 密集の中でボールに触れる子（7番）
+const OUT = cue('離れて待つと');                   // 10番が離れて待つ
+const NO_BALL = cue('ボールは来ません', -0.1);      // ボールは来ない
+const BACK = cue('だから集まる方が', 0.2);          // 10番は団子へ戻る
+const REASON_END = scene('voice').start;
+const WAIT: Pos = { x: 705, y: 745 };
 
 const passTarget = MEN.find((m) => m.id === PASS_TO)!;
+const TOUCHER = MEN.find((m) => m.id === 'y7')!;
 const footOf = (p: Pos): Pos => ({ x: p.x - 30, y: p.y + 30 });
 
 // 時刻 → 各選手の位置
@@ -64,7 +74,11 @@ const manPos = (m: (typeof MEN)[number], t: number, i: number): Pos => {
   if (t < SCATTER) {
     // 団子：その場で小刻みに揺れる（移動はしない）
     const a = 2.5;
-    return { x: m.dango.x + a * Math.sin(t * 9 + i * 1.7), y: m.dango.y + a * Math.cos(t * 8 + i * 2.3) };
+    // 理由のシーンだけ、10番が離れて待ってから戻る
+    const base = m.id === PASS_TO
+      ? mixPos(m.dango, WAIT, easeInOut(lin(t, OUT, OUT + 0.8)) * (1 - easeInOut(lin(t, BACK, BACK + 0.8))))
+      : m.dango;
+    return { x: base.x + a * Math.sin(t * 9 + i * 1.7), y: base.y + a * Math.cos(t * 8 + i * 2.3) };
   }
   if (t < GAME) {
     // 散る順番を少しずらす
@@ -74,7 +88,13 @@ const manPos = (m: (typeof MEN)[number], t: number, i: number): Pos => {
   return mixPos(m.spread, m.game, easeInOut(lin(t, GAME + 0.1, GAME + GAME_DUR)));
 };
 const ballPos = (t: number): Pos => {
-  if (t < SCATTER) return BALL_DANGO;
+  if (t < SCATTER) {
+    // 7番がボールに触れている（密集の中で小さく動く）
+    const toward = { x: TOUCHER.dango.x + 26, y: TOUCHER.dango.y + 4 };
+    const k = lin(t, TOUCH, TOUCH + 0.3) * lin(t, REASON_END, REASON_END + 0.3, 1, 0);
+    const b = mixPos(BALL_DANGO, toward, k * (0.55 + 0.45 * Math.sin((t - TOUCH) * 6)));
+    return b;
+  }
   if (t < PASS_AT) return mixPos(BALL_DANGO, BALL_SPREAD, easeInOut(lin(t, SCATTER, SCATTER + SCATTER_DUR)));
   const recv = footOf(passTarget.spread);
   if (t < GAME) return mixPos(BALL_SPREAD, recv, lin(t, PASS_AT, PASS_AT + PASS_DUR));
@@ -95,7 +115,12 @@ const Board: React.FC = () => {
   const recv = pos[MEN.indexOf(passTarget)];
 
   // 団子を囲む点線（フック）
-  const clump = sp(cue('団子サッカー')) * lin(t, scene('voice').start, scene('voice').start + 0.4, 1, 0);
+  const clump = sp(cue('団子サッカー', 0.9)) * lin(t, scene('reason').start, scene('reason').start + 0.4, 1, 0);
+  // 理由：ボールに触れる子の強調・離れた子へボールは来ない
+  const touchRing = sp(TOUCH) * lin(t, REASON_END - 0.2, REASON_END + 0.2, 1, 0);
+  const noLine = lin(t, NO_BALL, NO_BALL + 0.45) * lin(t, BACK - 0.1, BACK + 0.2, 1, 0);
+  const noX = sp(NO_BALL + 0.45, 'thud') * lin(t, BACK - 0.1, BACK + 0.2, 1, 0);
+  const waitRing = sp(OUT + 0.6) * lin(t, BACK - 0.1, BACK + 0.2, 1, 0);
   // 人数表示（●●）
   const countP = t < GAME ? [0, 1, 2].map((z) => sp(COUNT_AT + z * 0.15)) : [0, 0, 0].map(() => lin(t, GAME, GAME + 0.4, 1, 0));
   // ボールのあるエリア（中央）は定員いっぱい → 「離れた場所にいる理由」で点滅
@@ -130,6 +155,12 @@ const Board: React.FC = () => {
             <text y={24} textAnchor="middle" fontFamily="NotoSansJP" fontWeight={900} fontSize={68} fill={C.emerald}>？</text>
           </g>
         ))}
+        {noLine > 0 && (() => {
+          // ボールから待つ子へ向かう点線は途中で止まる（届かない）
+          const a = BALL_DANGO, w = WAIT, f = 0.5 * noLine;
+          return <line x1={a.x} y1={a.y} x2={a.x + (w.x - a.x) * f} y2={a.y + (w.y - a.y) * f}
+            stroke={C.white} strokeWidth={6} strokeDasharray="14 12" strokeLinecap="round" opacity={0.7} />;
+        })()}
         {trail > 0 && (
           <line x1={b0.x} y1={b0.y} x2={b0.x + (r.x - b0.x) * trail} y2={b0.y + (r.y - b0.y) * trail}
             stroke={C.white} strokeWidth={6} strokeDasharray="16 14" strokeLinecap="round" opacity={0.6} />
@@ -139,14 +170,27 @@ const Board: React.FC = () => {
           return (
             <g key={m.id}>
               {isAway && away > 0 && <circle cx={pos[i].x} cy={pos[i].y} r={48 + 6 * away} fill="none" stroke={C.emerald} strokeWidth={7} opacity={away} />}
+              {m.id === PASS_TO && waitRing > 0 && <circle cx={pos[i].x} cy={pos[i].y} r={50} fill="none" stroke={C.white} strokeWidth={6} strokeDasharray="10 8" opacity={waitRing} />}
               {m.id === PASS_TO && open > 0 && <circle cx={pos[i].x} cy={pos[i].y} r={50} fill="none" stroke={C.emerald} strokeWidth={7} opacity={open} />}
-              <Dot p={pos[i]} team={m.team} label={m.label} />
+              <Dot p={pos[i]} team={m.team} label={m.label} opacity={m.id === 'y7' || m.id === PASS_TO ? 1 : 1 - 0.5 * touchRing} />
             </g>
           );
         })}
+        {touchRing > 0 && (() => {
+          // ボールに触れる7番を前面に出して白い輪で強調
+          const p = pos[MEN.indexOf(TOUCHER)];
+          return (
+            <g>
+              <circle cx={p.x} cy={p.y} r={50 + 3 * Math.sin(t * 10)} fill={C.navy} opacity={0.35 * touchRing} />
+              <circle cx={p.x} cy={p.y} r={50 + 3 * Math.sin(t * 10)} fill="none" stroke={C.white} strokeWidth={8} opacity={touchRing} />
+              <Dot p={p} team="yellow" label={TOUCHER.label} />
+            </g>
+          );
+        })()}
         <Ball x={ball.x} y={ball.y} />
         {[0, 1, 2].map((z) => <ZoneCount key={z} zone={z} n={yellowCount[z]} p={countP[z]} pulse={z === 1 ? fullPulse : 0} />)}
         <Stamp ok x={recv.x + 60} y={recv.y - 120} r={64} p={ok} />
+        <Stamp ok={false} x={BALL_DANGO.x + (WAIT.x - BALL_DANGO.x) * 0.58} y={BALL_DANGO.y + (WAIT.y - BALL_DANGO.y) * 0.58} r={44} p={noX} />
       </g>
     </Svg>
   );
@@ -156,24 +200,50 @@ const Board: React.FC = () => {
 const Hook: React.FC = () => {
   const sp = useSpring();
   const op = useSceneOpacity('hook');
-  const a = sp(cue('全員がボールに'), 'thud');
-  const b = sp(cue('実は', 0.25), 'thud');
+  const a = sp(cue('低学年の試合で', -0.1), 'thud');
+  const b = sp(cue('全員がボールに', 0.1), 'thud');
   return (
     <AbsoluteFill style={{ opacity: op }}>
       <Abs y={SAFE.top + 10}><Chip bg={C.emerald} size={36} style={{ transform: `scale(${sp(0.1)})`, transformOrigin: 'left center' }}>少年サッカー</Chip></Abs>
       <Abs y={SAFE.top + 78}>
-        <div style={{ transform: `translateY(${(1 - a) * 30}px)`, opacity: a }}>
-          <Txt size={62} stroke={8}>全員がボールに集まるのは、</Txt>
-        </div>
-        <div style={{ transform: `scale(${b})`, transformOrigin: 'left center' }}>
-          <Txt size={140} color={C.yellow} stroke={12}>普通です</Txt>
-        </div>
+        <GainHead a={a} b={b} />
       </Abs>
     </AbsoluteFill>
   );
 };
 
-// ---------------- 2. 声かけだけでは変わらない ----------------
+// 大文字「集まる方が、子どもには得」（フックと理由のシーンで共通）
+const GainHead: React.FC<{ a: number; b: number }> = ({ a, b }) => (
+  <>
+    <div style={{ transform: `translateY(${(1 - a) * 30}px)`, opacity: a }}>
+      <Txt size={70} stroke={8}>集まる方が、</Txt>
+    </div>
+    <div style={{ transform: `scale(${b})`, transformOrigin: 'left center' }}>
+      <Txt size={132} color={C.yellow} stroke={12}>子どもには得</Txt>
+    </div>
+  </>
+);
+
+// ---------------- 2. 理由 ----------------
+const Reason: React.FC = () => {
+  const { t } = useT();
+  const sp = useSpring();
+  const op = useSceneOpacity('reason');
+  const s0 = scene('reason').start;
+  const chip = sp(s0 + 0.15) * lin(t, cue('だから集まる方が', -0.2), cue('だから集まる方が', 0.1), 1, 0);
+  const a = sp(cue('だから集まる方が', -0.05), 'thud');
+  const b = sp(cue('子どもには得', -0.05), 'thud');
+  return (
+    <AbsoluteFill style={{ opacity: op }}>
+      <Abs y={SAFE.top + 10} style={{ opacity: chip }}>
+        <Chip bg={C.emerald} size={40}>理由</Chip>
+      </Abs>
+      <Abs y={SAFE.top + 78}><GainHead a={a} b={b} /></Abs>
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- 3. 声かけだけでは変わらない ----------------
 const Bubble: React.FC<{ x: number; y: number; w: number; size: number; p: number; shake: number; tail: Pos }> = ({ x, y, w, size, p, shake, tail }) => {
   const h = size * 1.6;
   return (
@@ -191,7 +261,7 @@ const Voice: React.FC = () => {
   const { t } = useT();
   const sp = useSpring();
   const op = useSceneOpacity('voice');
-  const at = cue('離れろと', -0.15);
+  const at = cue('「離れろ」', -0.1);
   const p1 = sp(at, 'thud');
   const p2 = sp(at + 0.9, 'thud');
   const shake = (s: number) => Math.sin((t - s) * 40) * 8 * lin(t, s, s + 0.5, 1, 0) * (t > s ? 1 : 0);
@@ -265,11 +335,11 @@ const Summary: React.FC = () => {
   const no = sp(cue('集まるな'), 'thud');
   const strike = lin(t, cue('集まるな', 0.75), cue('集まるな', 1.1));
   const main = sp(cue('空いてるエリア', -0.05), 'thud');
-  const subBtn = sp(cue('その声かけが', 0.4), 'thud');
+  const subBtn = sp(cue('それが団子', 0.4), 'thud');
   return (
     <AbsoluteFill style={{ opacity: op }}>
       <Abs y={SAFE.top + 10} style={{ opacity: game }}>
-        <Chip bg={C.navy2} color={C.white} size={44} style={{ border: `3px solid ${C.navy3}` }}>試合</Chip>
+        <Chip bg={C.emerald} size={40}>声かけ</Chip>
       </Abs>
       <Abs y={SAFE.top + 14}>
         <div style={{ position: 'relative', opacity: no * (1 - 0.5 * main), transform: `translateY(${(1 - no) * 24}px)` }}>
@@ -300,6 +370,7 @@ export const Dango: React.FC = () => {
     <AbsoluteFill style={{ background: C.navy }}>
       <Board />
       {vis('hook') && <Hook />}
+      {vis('reason') && <Reason />}
       {vis('voice') && <Voice />}
       {vis('rule') && <Rule />}
       {vis('change') && <Change />}
