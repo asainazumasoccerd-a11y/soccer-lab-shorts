@@ -1,0 +1,5 @@
+node_modules/
+.voicevox/
+public/*.wav
+__pycache__/
+out1/.raw.mp4
