@@ -1,0 +1,153 @@
+// VOICEVOX でナレーションを合成し、字幕・シーンのタイミングを書き出す。
+// 使い方: node scripts/synth.mjs episodes/01-throwin.json
+//   VOICEVOX エンジン（既定 http://localhost:50021）が起動している必要がある。
+// 出力:
+//   public/voice/<id>.wav      … 文ごとの音声を間（ま）を入れて連結し、-15 LUFS に正規化
+//   src/timing/<id>.json       … 文・字幕・シーンの開始/終了（秒）
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ENGINE = process.env.VOICEVOX_URL || 'http://localhost:50021';
+const TARGET_LUFS = -15;
+const epPath = path.resolve(process.argv[2] || 'episodes/01-throwin.json');
+const ep = JSON.parse(fs.readFileSync(epPath, 'utf8'));
+
+async function query(text) {
+  const u = `${ENGINE}/audio_query?speaker=${ep.speaker}&text=${encodeURIComponent(text)}`;
+  const r = await fetch(u, { method: 'POST' });
+  if (!r.ok) throw new Error(`audio_query ${r.status}: ${text}`);
+  return r.json();
+}
+async function synth(q) {
+  const r = await fetch(`${ENGINE}/synthesis?speaker=${ep.speaker}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q),
+  });
+  if (!r.ok) throw new Error(`synthesis ${r.status}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+function parseWav(buf) {
+  let p = 12, fmt, data;
+  while (p < buf.length) {
+    const id = buf.toString('ascii', p, p + 4), size = buf.readUInt32LE(p + 4);
+    if (id === 'fmt ') fmt = { ch: buf.readUInt16LE(p + 10), rate: buf.readUInt32LE(p + 12), bits: buf.readUInt16LE(p + 22) };
+    if (id === 'data') data = buf.subarray(p + 8, p + 8 + size);
+    p += 8 + size + (size % 2);
+  }
+  if (fmt.ch !== 1 || fmt.bits !== 16) throw new Error('unexpected wav format');
+  return { rate: fmt.rate, pcm: data };
+}
+function writeWav(file, rate, pcm) {
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8);
+  h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+  h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  fs.writeFileSync(file, Buffer.concat([h, pcm]));
+}
+const moraCount = (q) => q.accent_phrases.reduce((n, a) => n + a.moras.length, 0);
+
+// 発話中の各モーラ開始時刻（無音・ポーズを含む予測値。後で実尺に合わせて伸縮）
+function moraStarts(q) {
+  const starts = [];
+  let t = q.prePhonemeLength;
+  for (const a of q.accent_phrases) {
+    for (const m of a.moras) { starts.push(t); t += (m.consonant_length || 0) + m.vowel_length; }
+    if (a.pause_mora) t += a.pause_mora.vowel_length;
+  }
+  return { starts, speechEnd: t, total: t + q.postPhonemeLength };
+}
+
+const outVoice = path.join(ROOT, 'public/voice');
+const outTiming = path.join(ROOT, 'src/timing');
+fs.mkdirSync(outVoice, { recursive: true });
+fs.mkdirSync(outTiming, { recursive: true });
+
+let rate = 0;
+const chunks = [];
+let cursor = 0;
+const pushSilence = (sec) => { const n = Math.round(sec * rate) * 2; chunks.push(Buffer.alloc(n)); cursor += sec; };
+const sentences = [], subs = [];
+const warnings = [];
+
+for (let i = 0; i < ep.sentences.length; i++) {
+  const s = ep.sentences[i];
+  const joined = s.subs.map((x) => x.text).join('');
+  if (joined !== s.text) throw new Error(`字幕の連結が本文と一致しない: ${s.text}`);
+  const q = await query(s.say || s.text);
+  q.speedScale = ep.speedScale;
+  q.prePhonemeLength = 0.08;
+  q.postPhonemeLength = 0.08;
+  const wav = parseWav(await synth(q));
+  if (!rate) { rate = wav.rate; }
+
+  // 文の前の間
+  let gap = i === 0 ? ep.leadIn : (ep.sentences[i - 1].scene === s.scene ? ep.gapInScene : ep.gapBetweenScenes);
+  gap += s.preGap || 0;
+  if (i > 0 || gap > 0) pushSilence(gap);
+
+  const actual = wav.pcm.length / 2 / rate;
+  const pred = moraStarts(q);
+  const k = actual / pred.total;
+  const start = cursor;
+  chunks.push(wav.pcm);
+
+  // 字幕ごとのモーラ数を求め、文中のモーラ位置から開始時刻を決める
+  const total = moraCount(q);
+  const counts = [];
+  for (const sub of s.subs) counts.push(moraCount(await query((sub.text).replace(/^…/, ''))));
+  const sum = counts.reduce((a, b) => a + b, 0);
+  if (sum !== total) warnings.push(`モーラ数の不一致（比例配分）: ${s.text} 文=${total} 字幕計=${sum}`);
+  let acc = 0;
+  const subStarts = counts.map((c) => { const idx = Math.min(total - 1, Math.round(acc * total / sum)); acc += c; return idx; });
+  s.subs.forEach((sub, j) => {
+    const st = start + (j === 0 ? 0 : pred.starts[subStarts[j]] * k);
+    const en = j === s.subs.length - 1 ? start + pred.speechEnd * k : start + pred.starts[subStarts[j + 1]] * k;
+    subs.push({ sentence: i, scene: s.scene, text: sub.text, lines: sub.lines || [sub.text], show: sub.show !== false, start: +st.toFixed(3), end: +en.toFixed(3) });
+  });
+  sentences.push({ index: i, scene: s.scene, text: s.text,
+    start: +start.toFixed(3), speechStart: +(start + q.prePhonemeLength * k).toFixed(3),
+    end: +(start + actual).toFixed(3) });
+  cursor += actual;
+  console.log(`${(start).toFixed(2)}s–${(start + actual).toFixed(2)}s  ${s.text}`);
+}
+pushSilence(ep.tail);
+
+const rawPath = path.join(outVoice, `${ep.id}.raw.wav`);
+writeWav(rawPath, rate, Buffer.concat(chunks));
+
+const finalPath = path.join(outVoice, `${ep.id}.wav`);
+// 音量正規化：EBU R128 で測り、ゲイン＋リミッターで -15 LUFS に合わせる（2回まで補正）
+const measureI = (f) => {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
+  const mm = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)];
+  return parseFloat(mm[mm.length - 1][1]);
+};
+let gain = 0;
+for (let pass = 0; pass < 3; pass++) {
+  const inI = measureI(pass === 0 ? rawPath : finalPath);
+  if (pass > 0 && Math.abs(inI - TARGET_LUFS) < 0.2) break;
+  gain += TARGET_LUFS - inI;
+  spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', rawPath, '-af',
+    `aresample=48000,volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=false`,
+    '-ar', '48000', '-ac', '1', finalPath], { stdio: 'inherit' });
+}
+console.log(`loudness ${measureI(finalPath).toFixed(1)} LUFS (gain ${gain.toFixed(2)} dB)`);
+fs.unlinkSync(rawPath);
+
+// シーンの区切り：シーン最初の文の音声開始より少し前から
+const sceneOrder = [...new Set(ep.sentences.map((s) => s.scene))];
+const scenes = {};
+const totalSec = cursor;
+sceneOrder.forEach((id, n) => {
+  const first = sentences.find((s) => s.scene === id);
+  const start = n === 0 ? 0 : Math.max(0, first.speechStart - 0.3);
+  scenes[id] = { start: +start.toFixed(3) };
+});
+sceneOrder.forEach((id, n) => { scenes[id].end = n === sceneOrder.length - 1 ? +totalSec.toFixed(3) : scenes[sceneOrder[n + 1]].start; });
+
+const timing = { id: ep.id, title: ep.title, audio: `voice/${ep.id}.wav`, duration: +totalSec.toFixed(3), sceneOrder, scenes, sentences, subs, warnings };
+fs.writeFileSync(path.join(outTiming, `${ep.id}.json`), JSON.stringify(timing, null, 2) + '\n');
+console.log(`total ${totalSec.toFixed(2)}s`);
+if (warnings.length) console.warn(warnings.join('\n'));

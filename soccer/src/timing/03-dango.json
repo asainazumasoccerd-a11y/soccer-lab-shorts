@@ -1,0 +1,368 @@
+{
+  "id": "03-dango",
+  "title": "団子サッカーをほぐす1つのルール",
+  "audio": "voice/03-dango.wav",
+  "duration": 39.407,
+  "sceneOrder": [
+    "hook",
+    "voice",
+    "rule",
+    "change",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 6.978
+    },
+    "voice": {
+      "start": 6.978,
+      "end": 12.704
+    },
+    "rule": {
+      "start": 12.704,
+      "end": 21.186
+    },
+    "change": {
+      "start": 21.186,
+      "end": 29.145
+    },
+    "summary": {
+      "start": 29.145,
+      "end": 39.407
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "低学年の試合、全員がボールに集まる団子サッカー。",
+      "start": 0.4,
+      "speechStart": 0.473,
+      "end": 3.909
+    },
+    {
+      "index": 1,
+      "scene": "hook",
+      "text": "実は、普通のことです。",
+      "start": 4.609,
+      "speechStart": 4.683,
+      "end": 6.305
+    },
+    {
+      "index": 2,
+      "scene": "voice",
+      "text": "ボールしか見えていない時期に、離れろと声をかけても、なかなか変わりません。",
+      "start": 7.205,
+      "speechStart": 7.278,
+      "end": 11.632
+    },
+    {
+      "index": 3,
+      "scene": "rule",
+      "text": "そこで練習に、1つだけルールを足します。",
+      "start": 12.932,
+      "speechStart": 13.004,
+      "end": 15.545
+    },
+    {
+      "index": 4,
+      "scene": "rule",
+      "text": "コートを3つに分けて、1つのエリアに入れる味方は、2人まで。",
+      "start": 15.945,
+      "speechStart": 16.018,
+      "end": 19.913
+    },
+    {
+      "index": 5,
+      "scene": "change",
+      "text": "すると、ボールから離れた場所にいる理由ができます。",
+      "start": 21.413,
+      "speechStart": 21.486,
+      "end": 24.453
+    },
+    {
+      "index": 6,
+      "scene": "change",
+      "text": "空いたエリアで待つ子に、パスが通る場面が増えます。",
+      "start": 25.053,
+      "speechStart": 25.126,
+      "end": 28.072
+    },
+    {
+      "index": 7,
+      "scene": "summary",
+      "text": "試合でも同じです。",
+      "start": 29.372,
+      "speechStart": 29.445,
+      "end": 30.513
+    },
+    {
+      "index": 8,
+      "scene": "summary",
+      "text": "集まるな、ではなく、空いてるエリアはどこ？",
+      "start": 31.013,
+      "speechStart": 31.089,
+      "end": 33.883
+    },
+    {
+      "index": 9,
+      "scene": "summary",
+      "text": "その声かけが、団子をほぐす第一歩です。",
+      "start": 34.583,
+      "speechStart": 34.655,
+      "end": 37.207
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "低学年の試合、",
+      "lines": [
+        "低学年の試合、"
+      ],
+      "show": true,
+      "start": 0.4,
+      "end": 1.939
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "全員がボールに集まる",
+      "lines": [
+        "全員がボールに集まる"
+      ],
+      "show": false,
+      "start": 1.939,
+      "end": 3.133
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "団子サッカー。",
+      "lines": [
+        "団子サッカー。"
+      ],
+      "show": true,
+      "start": 3.133,
+      "end": 3.836
+    },
+    {
+      "sentence": 1,
+      "scene": "hook",
+      "text": "実は、普通のことです。",
+      "lines": [
+        "実は、普通のことです。"
+      ],
+      "show": false,
+      "start": 4.609,
+      "end": 6.232
+    },
+    {
+      "sentence": 2,
+      "scene": "voice",
+      "text": "ボールしか見えていない時期に、",
+      "lines": [
+        "ボールしか",
+        "見えていない時期に、"
+      ],
+      "show": true,
+      "start": 7.205,
+      "end": 9
+    },
+    {
+      "sentence": 2,
+      "scene": "voice",
+      "text": "離れろと声をかけても、",
+      "lines": [
+        "離れろと声をかけても、"
+      ],
+      "show": true,
+      "start": 9,
+      "end": 10.56
+    },
+    {
+      "sentence": 2,
+      "scene": "voice",
+      "text": "なかなか変わりません。",
+      "lines": [
+        "なかなか変わりません。"
+      ],
+      "show": true,
+      "start": 10.56,
+      "end": 11.559
+    },
+    {
+      "sentence": 3,
+      "scene": "rule",
+      "text": "そこで練習に、",
+      "lines": [
+        "そこで練習に、"
+      ],
+      "show": true,
+      "start": 12.932,
+      "end": 14.217
+    },
+    {
+      "sentence": 3,
+      "scene": "rule",
+      "text": "1つだけルールを足します。",
+      "lines": [
+        "1つだけ",
+        "ルールを足します。"
+      ],
+      "show": true,
+      "start": 14.217,
+      "end": 15.473
+    },
+    {
+      "sentence": 4,
+      "scene": "rule",
+      "text": "コートを3つに分けて、",
+      "lines": [
+        "コートを3つに分けて、"
+      ],
+      "show": true,
+      "start": 15.945,
+      "end": 17.468
+    },
+    {
+      "sentence": 4,
+      "scene": "rule",
+      "text": "1つのエリアに入れる味方は、",
+      "lines": [
+        "1つのエリアに入れる味方は、"
+      ],
+      "show": false,
+      "start": 17.468,
+      "end": 19.324
+    },
+    {
+      "sentence": 4,
+      "scene": "rule",
+      "text": "2人まで。",
+      "lines": [
+        "2人まで。"
+      ],
+      "show": false,
+      "start": 19.324,
+      "end": 19.84
+    },
+    {
+      "sentence": 5,
+      "scene": "change",
+      "text": "すると、",
+      "lines": [
+        "すると、"
+      ],
+      "show": true,
+      "start": 21.413,
+      "end": 22.282
+    },
+    {
+      "sentence": 5,
+      "scene": "change",
+      "text": "ボールから離れた場所に",
+      "lines": [
+        "ボールから",
+        "離れた場所に"
+      ],
+      "show": true,
+      "start": 22.282,
+      "end": 23.451
+    },
+    {
+      "sentence": 5,
+      "scene": "change",
+      "text": "いる理由ができます。",
+      "lines": [
+        "いる理由ができます。"
+      ],
+      "show": true,
+      "start": 23.451,
+      "end": 24.381
+    },
+    {
+      "sentence": 6,
+      "scene": "change",
+      "text": "空いたエリアで待つ子に、",
+      "lines": [
+        "空いたエリアで",
+        "待つ子に、"
+      ],
+      "show": true,
+      "start": 25.053,
+      "end": 26.561
+    },
+    {
+      "sentence": 6,
+      "scene": "change",
+      "text": "パスが通る場面が増えます。",
+      "lines": [
+        "パスが通る場面が",
+        "増えます。"
+      ],
+      "show": true,
+      "start": 26.561,
+      "end": 27.999
+    },
+    {
+      "sentence": 7,
+      "scene": "summary",
+      "text": "試合でも同じです。",
+      "lines": [
+        "試合でも同じです。"
+      ],
+      "show": true,
+      "start": 29.372,
+      "end": 30.441
+    },
+    {
+      "sentence": 8,
+      "scene": "summary",
+      "text": "集まるな、ではなく、",
+      "lines": [
+        "集まるな、ではなく、"
+      ],
+      "show": false,
+      "start": 31.013,
+      "end": 32.77
+    },
+    {
+      "sentence": 8,
+      "scene": "summary",
+      "text": "空いてるエリアはどこ？",
+      "lines": [
+        "空いてるエリアはどこ？"
+      ],
+      "show": false,
+      "start": 32.77,
+      "end": 33.807
+    },
+    {
+      "sentence": 9,
+      "scene": "summary",
+      "text": "その声かけが、",
+      "lines": [
+        "その声かけが、"
+      ],
+      "show": true,
+      "start": 34.583,
+      "end": 35.84
+    },
+    {
+      "sentence": 9,
+      "scene": "summary",
+      "text": "団子をほぐす第一歩です。",
+      "lines": [
+        "団子をほぐす",
+        "第一歩です。"
+      ],
+      "show": true,
+      "start": 35.84,
+      "end": 37.134
+    }
+  ],
+  "warnings": []
+}
