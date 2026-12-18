@@ -38,14 +38,14 @@ const ALL_TEXT =
 
 /* ---------------- 共通部品 ---------------- */
 
-const Check: React.FC<{p: number; size?: number; color?: string}> = ({p, size = 52, color = C.emerald}) => (
+export const Check: React.FC<{p: number; size?: number; color?: string}> = ({p, size = 52, color = C.emerald}) => (
   <svg width={size} height={size} viewBox="0 0 64 64" style={{flexShrink: 0}}>
     <circle cx={32} cy={32} r={30} fill={p > 0.4 ? color : 'rgba(255,255,255,0.15)'} />
     <path d="M18 33 L28 43 L47 22" fill="none" stroke={C.navy} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={50} strokeDashoffset={50 * (1 - p)} />
   </svg>
 );
 
-const Cross: React.FC<{p: number; size?: number}> = ({p, size = 52}) => (
+export const Cross: React.FC<{p: number; size?: number}> = ({p, size = 52}) => (
   <svg width={size} height={size} viewBox="0 0 64 64" style={{flexShrink: 0, transform: `scale(${p})`}}>
     <circle cx={32} cy={32} r={30} fill={C.coral} />
     <path d="M21 21 L43 43 M43 21 L21 43" stroke={C.white} strokeWidth={8} strokeLinecap="round" />
@@ -53,7 +53,7 @@ const Cross: React.FC<{p: number; size?: number}> = ({p, size = 52}) => (
 );
 
 /** 架空のレシート（文字は「レシート」「合計」のみ。品目・金額はバー表現） */
-const ReceiptPaper: React.FC<{x: number; y: number; w: number; h: number; scan?: number; style?: React.CSSProperties}> = ({x, y, w, h, scan = -1, style}) => {
+export const ReceiptPaper: React.FC<{x: number; y: number; w: number; h: number; scan?: number; style?: React.CSSProperties}> = ({x, y, w, h, scan = -1, style}) => {
   const z = 18; // ギザギザの幅
   const n = Math.ceil(w / z);
   const zig = Array.from({length: n + 1}, (_, k) => {
@@ -101,11 +101,11 @@ const ReceiptPaper: React.FC<{x: number; y: number; w: number; h: number; scan?:
 };
 
 /** 家計簿の表（店名・金額・品目。セルはバー表現） */
-type Row = {p: number; miss?: number; ok?: number};
+export type Row = {p: number; miss?: number; ok?: number};
 const COLS = ['店名', '金額', '品目'];
 const COL_W = [0.36, 0.26, 0.38];
 const BAR_W = [[0.7, 0.55, 0.8, 0.6, 0.66], [0.6, 0.75, 0.5, 0.68, 0.58], [0.8, 0.6, 0.7, 0.55, 0.74]];
-const Sheet: React.FC<{x: number; y: number; w: number; rows: Row[]; rowH?: number; head?: number; colors?: string[]; opacity?: number; scale?: number}> = ({
+export const Sheet: React.FC<{x: number; y: number; w: number; rows: Row[]; rowH?: number; head?: number; colors?: string[]; opacity?: number; scale?: number}> = ({
   x,
   y,
   w,
@@ -201,7 +201,7 @@ const Sheet: React.FC<{x: number; y: number; w: number; rows: Row[]; rowH?: numb
 };
 
 /** 鍵アイコン */
-const KeyIcon: React.FC<{size: number; color: string}> = ({size, color}) => (
+export const KeyIcon: React.FC<{size: number; color: string}> = ({size, color}) => (
   <svg width={size} height={size * 0.5} viewBox="0 0 200 100">
     <g fill={color} stroke="#000" strokeWidth={6} strokeLinejoin="round">
       <path d="M 50 8 A 42 42 0 1 1 50 92 A 42 42 0 1 1 50 8 Z M 38 50 A 12 12 0 1 0 38 49.9 Z" fillRule="evenodd" />

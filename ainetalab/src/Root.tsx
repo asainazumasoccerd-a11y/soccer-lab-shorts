@@ -5,6 +5,7 @@ import {Furusato, FURUSATO_FRAMES, FurusatoThumb} from './Furusato';
 import {GeminiHub, GEMINI_FRAMES, GeminiHubThumb} from './GeminiHub';
 import {Reservation, RESERVATION_FRAMES, ReservationThumb} from './Reservation';
 import {Receipt, RECEIPT_FRAMES, ReceiptThumb} from './Receipt';
+import {ReceiptRemake, REMAKE_FRAMES, ReceiptRemakeThumb} from './ReceiptRemake';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -24,5 +25,8 @@ export const RemotionRoot = () => (
     {/* 5本目: レシート家計簿 */}
     <Composition id="Receipt" component={Receipt} durationInFrames={RECEIPT_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="ReceiptThumb" component={ReceiptThumb} width={W} height={H} />
+    {/* 5本目 作り直し（完成品版） */}
+    <Composition id="ReceiptRemake" component={ReceiptRemake} durationInFrames={REMAKE_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="ReceiptRemakeThumb" component={ReceiptRemakeThumb} width={W} height={H} />
   </>
 );

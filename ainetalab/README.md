@@ -80,3 +80,19 @@ YouTube @ainetalab 向け縦型Shorts（1080×1920 / 30fps / 40.0秒）。実写
 - シーン尺は音声実尺から算出（台本の分量に合わせ、仕組み≈5〜13秒、停止≈13〜26秒、学び≈26秒〜）
 - loudnorm 2パスで -15 LUFS に正規化
 - 成果物: `out5/ainetalab-receipt-shorts.mp4`, `out5/thumbnail.png`, `out5/description.txt`
+
+---
+
+# 5本目 作り直し（完成品版）: レシート家計簿、止まってたけど直しました
+
+1080×1920 / 30fps / 44.8秒。旧5本目（`out5/`、失敗談のみ・非公開）を「失敗 → 直し方 → 完成品はこちら」の構成で作り直した版。デザイン・字幕・VOICEVOX導入は1〜5本目と共通。
+
+```bash
+./render5b.sh
+```
+- `script5b.json` 台本（文言変更禁止）・字幕分割・キュー → `voice/synth.py script5b.json narration5b.wav timeline5b.json`（話速 1.1、`reading` で Gemini→ジェミニ、API→エーピーアイ の読みだけ補正）
+- `src/ReceiptRemake.tsx` 6シーン（フック「止まってました」＋レシート→表（途中から記録なし）／金額・カロリー・純アルコール量の3項目カード／APIキー期限切れで記録停止＋気づく仕組みなし／Claude API→Gemini API乗り換え＋無料枠、複数項目でもGeminiの結果をそのまま採用するルーティング図／完成品: スマホで撮る→通知「¥1,944を登録」→家計簿の行（店名は●●●●の伏せ字）＋飲食ログのカロリー・純アルコール列／締め「気づく仕組みまで含めて完成」）＋字幕＋サムネイル（`ReceiptRemakeThumb`）
+- レシート・表・スマホは架空の汎用図（`Receipt.tsx` の部品を export して流用）。サービス名は文字表記のみ（ロゴなし）。飲食ログの数値は説明用の例
+- 尺は音声実尺（39.1秒）＋締め約5.6秒
+- loudnorm 2パスで -15 LUFS に正規化
+- 成果物: `out5b/ainetalab-receipt-remake-shorts.mp4`, `out5b/thumbnail.png`, `out5b/description.txt`
