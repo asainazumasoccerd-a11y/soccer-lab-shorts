@@ -31,3 +31,16 @@
 - Remotion: `BoundaryThumb`（サムネイル）, `Boundary`（動画）… `src/Boundary.tsx`
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 「これもお願い」「また同じ仕事が来た」「優先順位を決めるのは相手になります」、返しの一言、「今の優先業務／対応できる時期」（カード表示）、「これが境界線です」（境界線チップ）、まとめの一文
 - 成果物: `out2/commulabo-boundary-shorts.mp4`, `out2/thumbnail.png`, `out2/description.txt`, `out2/brief.md`
+
+## 3本目: 雑談が止まる質問
+
+1080×1920 / 30fps / 42.9秒 / -15.2 LUFS
+
+```bash
+./render3.sh
+```
+- 台本 `script3.json`（文言変更禁止。「2人」は読みだけ「ふたり」に補正）→ `public/narration3.wav`, `src/timeline3.json`
+- Remotion: `SmallTalkThumb`（サムネイル）, `SmallTalk`（動画）… `src/SmallTalk.tsx`
+- 字幕を出さない箇所（同じ文言を吹き出しで大きく出すため）: 「最近どうですか？」「まあ、普通です」「昨日、何時に帰れました？」「昨日は早かったです。今日は残業ですけど」、まとめの「質問を小さくすることです」
+- 人物は頭＋胴の図形ピクトのみ（顔・身体動作なし）
+- 成果物: `out3/commulabo-smalltalk-shorts.mp4`, `out3/thumbnail.png`, `out3/description.txt`, `out3/brief.md`
