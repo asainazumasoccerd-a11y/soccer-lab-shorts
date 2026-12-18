@@ -310,6 +310,33 @@ const Hook: React.FC = () => {
   );
 };
 
+// 出典表記（小さく）
+const SOURCE_LINES = ['出典：JFAサッカー競技規則2026/27', '第12条「ボールを手や腕で扱う」'];
+const Source: React.FC<{ center?: boolean; color?: string }> = ({ center, color = C.mute }) => (
+  <div style={{ textAlign: center ? 'center' : 'left' }}>
+    {SOURCE_LINES.map((l) => <Txt key={l} size={30} weight={700} color={color} style={{ lineHeight: 1.35 }}>{l}</Txt>)}
+  </div>
+);
+// 条文の引用（軸のシーンの冒頭、ナレーション「見るのは、当たったかどうかだけじゃありません」の間）
+const QUOTE_LINES = ['「競技者の手や腕にボールが', '触れることのすべてが、', '反則になるわけではない」'];
+const QUOTE_IN = scene('axis').start + 0.3; // フックの見出しが消えてから
+const QUOTE_OUT = AX_HAND - 0.35;
+const Quote: React.FC = () => {
+  const { t } = useT();
+  const sp = useSpring();
+  const p = sp(QUOTE_IN, 'soft');
+  const out = lin(t, QUOTE_OUT, QUOTE_OUT + 0.3, 1, 0);
+  if (out <= 0) return null;
+  return (
+    <Abs y={SAFE.top + 12} style={{ opacity: Math.min(1, p) * out, transform: `translateY(${(1 - Math.min(1, p)) * 24}px)` }}>
+      <div style={{ background: 'rgba(28,37,65,0.94)', border: `3px solid ${C.navy3}`, borderLeft: `14px solid ${C.emerald}`, borderRadius: 22, padding: '20px 30px 18px 30px' }}>
+        {QUOTE_LINES.map((l) => <Txt key={l} size={56} weight={900} style={{ lineHeight: 1.36 }}>{l}</Txt>)}
+        <div style={{ marginTop: 12 }}><Source /></div>
+      </div>
+    </Abs>
+  );
+};
+
 // 2. 軸
 const AxisRow: React.FC<{ n: string; label: string; p: number; active: boolean }> = ({ n, label, p, active }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 20, transform: `scale(${p})`, transformOrigin: 'left center', opacity: Math.min(1, p) * (active ? 1 : 0.55), marginTop: 6 }}>
@@ -325,7 +352,8 @@ const Axis: React.FC = () => {
   const op = useSceneOpacity('axis');
   return (
     <AbsoluteFill style={{ opacity: op }}>
-      <SceneChip bg={C.emerald} p={sp(scene('axis').start + 0.15)}>判定で見るのは</SceneChip>
+      <Quote />
+      <SceneChip bg={C.emerald} p={sp(QUOTE_OUT + 0.3)}>判定で見るのは</SceneChip>
       <Abs y={SAFE.top + 84}>
         <AxisRow n="1" label="手の動き" p={sp(AX_HAND - 0.1, 'thud')} active={t < AX_ARM} />
         <AxisRow n="2" label="腕の位置" p={sp(AX_ARM - 0.05, 'thud')} active={t >= AX_ARM} />
@@ -436,6 +464,9 @@ const Summary: React.FC = () => {
           <Txt size={58} color={C.white}>チャンネル登録</Txt>
         </div>
         <Txt size={34} weight={700} color={C.white} style={{ marginTop: 16 }}>サッカー指導者ラボ</Txt>
+      </Abs>
+      <Abs y={1310} center style={{ opacity: lin(useT().t, scene('summary').start + 0.3, scene('summary').start + 0.7) }}>
+        <Source center color="#C9D4E5" />
       </Abs>
     </AbsoluteFill>
   );

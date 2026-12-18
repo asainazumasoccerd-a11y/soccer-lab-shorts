@@ -2,7 +2,7 @@
   "id": "04-handball",
   "title": "ハンドは「当たった」だけじゃ反則じゃない",
   "audio": "voice/04-handball.wav",
-  "duration": 44.023,
+  "duration": 45.023,
   "whistle": {
     "start": 0.2,
     "end": 0.7,
@@ -29,31 +29,31 @@
     },
     "axis": {
       "start": 4.284,
-      "end": 9.171
+      "end": 10.171
     },
     "foul1": {
-      "start": 9.171,
-      "end": 14.026
+      "start": 10.171,
+      "end": 15.026
     },
     "foul2": {
-      "start": 14.026,
-      "end": 21.097
+      "start": 15.026,
+      "end": 22.097
     },
     "safe": {
-      "start": 21.097,
-      "end": 25.91
+      "start": 22.097,
+      "end": 26.91
     },
     "shoulder": {
-      "start": 25.91,
-      "end": 29.646
+      "start": 26.91,
+      "end": 30.646
     },
     "goal": {
-      "start": 29.646,
-      "end": 37.209
+      "start": 30.646,
+      "end": 38.209
     },
     "summary": {
-      "start": 37.209,
-      "end": 44.023
+      "start": 38.209,
+      "end": 45.023
     }
   },
   "sentences": [
@@ -85,97 +85,97 @@
       "index": 3,
       "scene": "axis",
       "text": "手の動きと、腕の位置です。",
-      "start": 7.039,
-      "speechStart": 7.111,
-      "end": 8.949
+      "start": 8.039,
+      "speechStart": 8.111,
+      "end": 9.949
     },
     {
       "index": 4,
       "scene": "foul1",
       "text": "1つ目。",
-      "start": 9.399,
-      "speechStart": 9.471,
-      "end": 9.985
+      "start": 10.399,
+      "speechStart": 10.471,
+      "end": 10.985
     },
     {
       "index": 5,
       "scene": "foul1",
       "text": "ボールの方向に手を動かして触れたら、意図的なハンドで反則です。",
-      "start": 10.135,
-      "speechStart": 10.205,
-      "end": 13.805
+      "start": 11.135,
+      "speechStart": 11.205,
+      "end": 14.805
     },
     {
       "index": 6,
       "scene": "foul2",
       "text": "2つ目。",
-      "start": 14.255,
-      "speechStart": 14.326,
-      "end": 14.852
+      "start": 15.255,
+      "speechStart": 15.326,
+      "end": 15.852
     },
     {
       "index": 7,
       "scene": "foul2",
       "text": "体の動きで説明できない位置に腕を広げて、そこに当たったら反則です。",
-      "start": 15.002,
-      "speechStart": 15.072,
-      "end": 19.173
+      "start": 16.002,
+      "speechStart": 16.072,
+      "end": 20.173
     },
     {
       "index": 8,
       "scene": "foul2",
       "text": "意図がなくても、です。",
-      "start": 19.373,
-      "speechStart": 19.445,
-      "end": 20.877
+      "start": 20.373,
+      "speechStart": 20.445,
+      "end": 21.877
     },
     {
       "index": 9,
       "scene": "safe",
       "text": "逆に、走る動きに合った位置の腕に当たっただけなら、反則にはなりません。",
-      "start": 21.327,
-      "speechStart": 21.397,
-      "end": 25.689
+      "start": 22.327,
+      "speechStart": 22.397,
+      "end": 26.689
     },
     {
       "index": 10,
       "scene": "shoulder",
       "text": "肩に当たった場合も、腕ではないのでハンドではありません。",
-      "start": 26.139,
-      "speechStart": 26.21,
-      "end": 29.425
+      "start": 27.139,
+      "speechStart": 27.21,
+      "end": 30.425
     },
     {
       "index": 11,
       "scene": "goal",
       "text": "例外は得点です。",
-      "start": 29.875,
-      "speechStart": 29.946,
-      "end": 31.08
+      "start": 30.875,
+      "speechStart": 30.946,
+      "end": 32.08
     },
     {
       "index": 12,
       "scene": "goal",
       "text": "偶然でも、手に当たって直接、または当たった直後にゴールしたら、得点は認められません。",
-      "start": 31.28,
-      "speechStart": 31.351,
-      "end": 36.987
+      "start": 32.28,
+      "speechStart": 32.351,
+      "end": 37.987
     },
     {
       "index": 13,
       "scene": "summary",
       "text": "声かけはこれです。",
-      "start": 37.437,
-      "speechStart": 37.509,
-      "end": 38.503
+      "start": 38.437,
+      "speechStart": 38.509,
+      "end": 39.503
     },
     {
       "index": 14,
       "scene": "summary",
       "text": "当たった？より、手を動かした？広げてた？",
-      "start": 38.703,
-      "speechStart": 38.782,
-      "end": 42.223
+      "start": 39.703,
+      "speechStart": 39.782,
+      "end": 43.223
     }
   ],
   "subs": [
@@ -243,8 +243,8 @@
         "手の動きと、"
       ],
       "show": false,
-      "start": 7.039,
-      "end": 8.179
+      "start": 8.039,
+      "end": 9.179
     },
     {
       "sentence": 3,
@@ -254,8 +254,8 @@
         "腕の位置です。"
       ],
       "show": false,
-      "start": 8.179,
-      "end": 8.877
+      "start": 9.179,
+      "end": 9.877
     },
     {
       "sentence": 4,
@@ -265,8 +265,8 @@
         "1つ目。"
       ],
       "show": false,
-      "start": 9.399,
-      "end": 9.913
+      "start": 10.399,
+      "end": 10.913
     },
     {
       "sentence": 5,
@@ -277,8 +277,8 @@
         "手を動かして触れたら、"
       ],
       "show": true,
-      "start": 10.135,
-      "end": 12.364
+      "start": 11.135,
+      "end": 13.364
     },
     {
       "sentence": 5,
@@ -289,8 +289,8 @@
         "反則です。"
       ],
       "show": true,
-      "start": 12.364,
-      "end": 13.735
+      "start": 13.364,
+      "end": 14.735
     },
     {
       "sentence": 6,
@@ -300,8 +300,8 @@
         "2つ目。"
       ],
       "show": false,
-      "start": 14.255,
-      "end": 14.781
+      "start": 15.255,
+      "end": 15.781
     },
     {
       "sentence": 7,
@@ -312,8 +312,8 @@
         "説明できない位置に"
       ],
       "show": true,
-      "start": 15.002,
-      "end": 16.843
+      "start": 16.002,
+      "end": 17.843
     },
     {
       "sentence": 7,
@@ -323,8 +323,8 @@
         "腕を広げて、"
       ],
       "show": true,
-      "start": 16.843,
-      "end": 17.815
+      "start": 17.843,
+      "end": 18.815
     },
     {
       "sentence": 7,
@@ -335,8 +335,8 @@
         "反則です。"
       ],
       "show": true,
-      "start": 17.815,
-      "end": 19.102
+      "start": 18.815,
+      "end": 20.102
     },
     {
       "sentence": 8,
@@ -346,8 +346,8 @@
         "意図がなくても、です。"
       ],
       "show": true,
-      "start": 19.373,
-      "end": 20.805
+      "start": 20.373,
+      "end": 21.805
     },
     {
       "sentence": 9,
@@ -357,8 +357,8 @@
         "逆に、"
       ],
       "show": true,
-      "start": 21.327,
-      "end": 22.099
+      "start": 22.327,
+      "end": 23.099
     },
     {
       "sentence": 9,
@@ -369,8 +369,8 @@
         "位置の腕に"
       ],
       "show": true,
-      "start": 22.099,
-      "end": 23.563
+      "start": 23.099,
+      "end": 24.563
     },
     {
       "sentence": 9,
@@ -380,8 +380,8 @@
         "当たっただけなら、"
       ],
       "show": true,
-      "start": 23.563,
-      "end": 24.59
+      "start": 24.563,
+      "end": 25.59
     },
     {
       "sentence": 9,
@@ -391,8 +391,8 @@
         "反則にはなりません。"
       ],
       "show": true,
-      "start": 24.59,
-      "end": 25.619
+      "start": 25.59,
+      "end": 26.619
     },
     {
       "sentence": 10,
@@ -402,8 +402,8 @@
         "肩に当たった場合も、"
       ],
       "show": true,
-      "start": 26.139,
-      "end": 27.66
+      "start": 27.139,
+      "end": 28.66
     },
     {
       "sentence": 10,
@@ -413,8 +413,8 @@
         "腕ではないので"
       ],
       "show": true,
-      "start": 27.66,
-      "end": 28.409
+      "start": 28.66,
+      "end": 29.409
     },
     {
       "sentence": 10,
@@ -424,8 +424,8 @@
         "ハンドではありません。"
       ],
       "show": true,
-      "start": 28.409,
-      "end": 29.354
+      "start": 29.409,
+      "end": 30.354
     },
     {
       "sentence": 11,
@@ -435,8 +435,8 @@
         "例外は得点です。"
       ],
       "show": true,
-      "start": 29.875,
-      "end": 31.008
+      "start": 30.875,
+      "end": 32.008
     },
     {
       "sentence": 12,
@@ -446,8 +446,8 @@
         "偶然でも、"
       ],
       "show": false,
-      "start": 31.28,
-      "end": 32.35
+      "start": 32.28,
+      "end": 33.35
     },
     {
       "sentence": 12,
@@ -457,8 +457,8 @@
         "手に当たって直接、"
       ],
       "show": true,
-      "start": 32.35,
-      "end": 33.736
+      "start": 33.35,
+      "end": 34.736
     },
     {
       "sentence": 12,
@@ -468,8 +468,8 @@
         "または当たった直後に"
       ],
       "show": true,
-      "start": 33.736,
-      "end": 34.797
+      "start": 34.736,
+      "end": 35.797
     },
     {
       "sentence": 12,
@@ -479,8 +479,8 @@
         "ゴールしたら、"
       ],
       "show": true,
-      "start": 34.797,
-      "end": 35.652
+      "start": 35.797,
+      "end": 36.652
     },
     {
       "sentence": 12,
@@ -490,8 +490,8 @@
         "得点は認められません。"
       ],
       "show": false,
-      "start": 35.652,
-      "end": 36.916
+      "start": 36.652,
+      "end": 37.916
     },
     {
       "sentence": 13,
@@ -501,8 +501,8 @@
         "声かけはこれです。"
       ],
       "show": true,
-      "start": 37.437,
-      "end": 38.431
+      "start": 38.437,
+      "end": 39.431
     },
     {
       "sentence": 14,
@@ -512,8 +512,8 @@
         "当たった？より、"
       ],
       "show": false,
-      "start": 38.703,
-      "end": 40.418
+      "start": 39.703,
+      "end": 41.418
     },
     {
       "sentence": 14,
@@ -523,8 +523,8 @@
         "手を動かした？"
       ],
       "show": false,
-      "start": 40.418,
-      "end": 41.544
+      "start": 41.418,
+      "end": 42.544
     },
     {
       "sentence": 14,
@@ -534,8 +534,8 @@
         "広げてた？"
       ],
       "show": false,
-      "start": 41.544,
-      "end": 42.145
+      "start": 42.544,
+      "end": 43.145
     }
   ],
   "warnings": []

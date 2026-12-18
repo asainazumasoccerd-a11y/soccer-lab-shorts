@@ -39,6 +39,7 @@
     {
       "scene": "axis",
       "text": "手の動きと、腕の位置です。",
+      "preGap": 1.0,
       "subs": [
         { "text": "手の動きと、", "show": false },
         { "text": "腕の位置です。", "show": false }
