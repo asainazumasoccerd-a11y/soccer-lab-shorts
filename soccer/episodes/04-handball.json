@@ -1,0 +1,141 @@
+{
+  "id": "04-handball",
+  "title": "ハンドは「当たった」だけじゃ反則じゃない",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.13,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2, "dur": 0.5, "gapAfter": 0.3, "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.2,
+  "gapBetweenScenes": 0.45,
+  "tail": 1.8,
+  "sentences": [
+    {
+      "scene": "hook",
+      "text": "手に当たったのに、笛が鳴らない。",
+      "subs": [
+        { "text": "手に当たったのに、", "show": false },
+        { "text": "笛が鳴らない。", "show": false }
+      ]
+    },
+    {
+      "scene": "hook",
+      "text": "ハンドじゃないの？",
+      "subs": [
+        { "text": "ハンドじゃないの？" }
+      ]
+    },
+    {
+      "scene": "axis",
+      "text": "見るのは、当たったかどうかだけじゃありません。",
+      "subs": [
+        { "text": "見るのは、" },
+        { "text": "当たったかどうかだけじゃありません。", "lines": ["当たったかどうか", "だけじゃありません。"] }
+      ]
+    },
+    {
+      "scene": "axis",
+      "text": "手の動きと、腕の位置です。",
+      "subs": [
+        { "text": "手の動きと、", "show": false },
+        { "text": "腕の位置です。", "show": false }
+      ]
+    },
+    {
+      "scene": "foul1",
+      "text": "1つ目。",
+      "subs": [
+        { "text": "1つ目。", "show": false }
+      ]
+    },
+    {
+      "scene": "foul1",
+      "text": "ボールの方向に手を動かして触れたら、意図的なハンドで反則です。",
+      "preGap": -0.05,
+      "subs": [
+        { "text": "ボールの方向に手を動かして触れたら、", "lines": ["ボールの方向に", "手を動かして触れたら、"] },
+        { "text": "意図的なハンドで反則です。", "lines": ["意図的なハンドで", "反則です。"] }
+      ]
+    },
+    {
+      "scene": "foul2",
+      "text": "2つ目。",
+      "subs": [
+        { "text": "2つ目。", "show": false }
+      ]
+    },
+    {
+      "scene": "foul2",
+      "text": "体の動きで説明できない位置に腕を広げて、そこに当たったら反則です。",
+      "preGap": -0.05,
+      "subs": [
+        { "text": "体の動きで説明できない位置に", "lines": ["体の動きで", "説明できない位置に"] },
+        { "text": "腕を広げて、" },
+        { "text": "そこに当たったら反則です。", "lines": ["そこに当たったら", "反則です。"] }
+      ]
+    },
+    {
+      "scene": "foul2",
+      "text": "意図がなくても、です。",
+      "subs": [
+        { "text": "意図がなくても、です。" }
+      ]
+    },
+    {
+      "scene": "safe",
+      "text": "逆に、走る動きに合った位置の腕に当たっただけなら、反則にはなりません。",
+      "subs": [
+        { "text": "逆に、" },
+        { "text": "走る動きに合った位置の腕に", "lines": ["走る動きに合った", "位置の腕に"] },
+        { "text": "当たっただけなら、" },
+        { "text": "反則にはなりません。" }
+      ]
+    },
+    {
+      "scene": "shoulder",
+      "text": "肩に当たった場合も、腕ではないのでハンドではありません。",
+      "subs": [
+        { "text": "肩に当たった場合も、" },
+        { "text": "腕ではないので" },
+        { "text": "ハンドではありません。" }
+      ]
+    },
+    {
+      "scene": "goal",
+      "text": "例外は得点です。",
+      "subs": [
+        { "text": "例外は得点です。" }
+      ]
+    },
+    {
+      "scene": "goal",
+      "text": "偶然でも、手に当たって直接、または当たった直後にゴールしたら、得点は認められません。",
+      "subs": [
+        { "text": "偶然でも、", "show": false },
+        { "text": "手に当たって直接、" },
+        { "text": "または当たった直後に" },
+        { "text": "ゴールしたら、" },
+        { "text": "得点は認められません。", "show": false }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "声かけはこれです。",
+      "subs": [
+        { "text": "声かけはこれです。" }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "当たった？より、手を動かした？広げてた？",
+      "subs": [
+        { "text": "当たった？より、", "show": false },
+        { "text": "手を動かした？", "show": false },
+        { "text": "広げてた？", "show": false }
+      ]
+    }
+  ]
+}
