@@ -1,0 +1,494 @@
+{
+  "id": "05-parent-voice",
+  "title": "試合中の親の声かけ、NGとOK",
+  "audio": "voice/05-parent-voice.wav",
+  "duration": 41.95,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sceneOrder": [
+    "hook",
+    "reason",
+    "ng",
+    "ok",
+    "roles",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 4.428
+    },
+    "reason": {
+      "start": 4.428,
+      "end": 14.843
+    },
+    "ng": {
+      "start": 14.843,
+      "end": 24.07
+    },
+    "ok": {
+      "start": 24.07,
+      "end": 32.593
+    },
+    "roles": {
+      "start": 32.593,
+      "end": 37.332
+    },
+    "summary": {
+      "start": 37.332,
+      "end": 41.95
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "「シュート！」その声で、子どもの足が止まることがあります。",
+      "start": 0.92,
+      "speechStart": 0.989,
+      "end": 4.259
+    },
+    {
+      "index": 1,
+      "scene": "reason",
+      "text": "ボールを持った瞬間、子どもが見ているのは、相手と、味方と、ゴールです。",
+      "start": 4.659,
+      "speechStart": 4.728,
+      "end": 9.629
+    },
+    {
+      "index": 2,
+      "scene": "reason",
+      "text": "そこに大人の指示が重なると、自分の判断より、声の指示が先に来てしまいます。",
+      "start": 9.829,
+      "speechStart": 9.899,
+      "end": 14.672
+    },
+    {
+      "index": 3,
+      "scene": "ng",
+      "text": "NGは、判断の答えを言う声かけです。",
+      "start": 15.072,
+      "speechStart": 15.143,
+      "end": 17.653
+    },
+    {
+      "index": 4,
+      "scene": "ng",
+      "text": "「シュート！」「パス！」「下がれ！」。",
+      "start": 17.853,
+      "speechStart": 17.924,
+      "end": 19.933
+    },
+    {
+      "index": 5,
+      "scene": "ng",
+      "text": "子どもが選ぶ前に、大人が答えを決める形になります。",
+      "start": 20.133,
+      "speechStart": 20.204,
+      "end": 23.451
+    },
+    {
+      "index": 6,
+      "scene": "ok",
+      "text": "OKは、終わったプレーへの声かけです。",
+      "start": 24.301,
+      "speechStart": 24.37,
+      "end": 26.711
+    },
+    {
+      "index": 7,
+      "scene": "ok",
+      "text": "「ナイスチャレンジ！」「次、切り替えよう」。",
+      "start": 26.911,
+      "speechStart": 26.982,
+      "end": 29.471
+    },
+    {
+      "index": 8,
+      "scene": "ok",
+      "text": "選んだことを認めて、次のプレーに向かわせます。",
+      "start": 29.671,
+      "speechStart": 29.741,
+      "end": 32.423
+    },
+    {
+      "index": 9,
+      "scene": "roles",
+      "text": "役割は3つです。",
+      "start": 32.823,
+      "speechStart": 32.893,
+      "end": 33.954
+    },
+    {
+      "index": 10,
+      "scene": "roles",
+      "text": "判断は子ども、指示はコーチ、応援は親。",
+      "start": 34.154,
+      "speechStart": 34.224,
+      "end": 37.162
+    },
+    {
+      "index": 11,
+      "scene": "summary",
+      "text": "声かけは、「シュート！」より「ナイスチャレンジ！」。",
+      "start": 37.562,
+      "speechStart": 37.632,
+      "end": 40.25
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "「シュート！」",
+      "lines": [
+        "「シュート！」"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 1.749
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "その声で、",
+      "lines": [
+        "その声で、"
+      ],
+      "show": false,
+      "start": 1.749,
+      "end": 2.616
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "子どもの足が止まることがあります。",
+      "lines": [
+        "子どもの足が止まることがあります。"
+      ],
+      "show": false,
+      "start": 2.616,
+      "end": 4.189
+    },
+    {
+      "sentence": 1,
+      "scene": "reason",
+      "text": "ボールを持った瞬間、",
+      "lines": [
+        "ボールを持った瞬間、"
+      ],
+      "show": true,
+      "start": 4.659,
+      "end": 6.166
+    },
+    {
+      "sentence": 1,
+      "scene": "reason",
+      "text": "子どもが見ているのは、",
+      "lines": [
+        "子どもが見ているのは、"
+      ],
+      "show": true,
+      "start": 6.166,
+      "end": 7.451
+    },
+    {
+      "sentence": 1,
+      "scene": "reason",
+      "text": "相手と、",
+      "lines": [
+        "相手と、味方と、ゴールです。"
+      ],
+      "show": true,
+      "start": 7.451,
+      "end": 8.215
+    },
+    {
+      "sentence": 1,
+      "scene": "reason",
+      "text": "味方と、",
+      "lines": [
+        "相手と、味方と、ゴールです。"
+      ],
+      "show": true,
+      "start": 8.215,
+      "end": 9.076
+    },
+    {
+      "sentence": 1,
+      "scene": "reason",
+      "text": "ゴールです。",
+      "lines": [
+        "相手と、味方と、ゴールです。"
+      ],
+      "show": true,
+      "start": 9.076,
+      "end": 9.56
+    },
+    {
+      "sentence": 2,
+      "scene": "reason",
+      "text": "そこに大人の指示が重なると、",
+      "lines": [
+        "そこに大人の指示が",
+        "重なると、"
+      ],
+      "show": true,
+      "start": 9.829,
+      "end": 11.758
+    },
+    {
+      "sentence": 2,
+      "scene": "reason",
+      "text": "自分の判断より、",
+      "lines": [
+        "自分の判断より、"
+      ],
+      "show": true,
+      "start": 11.758,
+      "end": 13.089
+    },
+    {
+      "sentence": 2,
+      "scene": "reason",
+      "text": "声の指示が先に来てしまいます。",
+      "lines": [
+        "声の指示が",
+        "先に来てしまいます。"
+      ],
+      "show": true,
+      "start": 13.089,
+      "end": 14.602
+    },
+    {
+      "sentence": 3,
+      "scene": "ng",
+      "text": "NGは、",
+      "lines": [
+        "NGは、"
+      ],
+      "show": false,
+      "start": 15.072,
+      "end": 15.974
+    },
+    {
+      "sentence": 3,
+      "scene": "ng",
+      "text": "判断の答えを言う声かけです。",
+      "lines": [
+        "判断の答えを言う声かけです。"
+      ],
+      "show": false,
+      "start": 15.974,
+      "end": 17.583
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "「シュート！」",
+      "lines": [
+        "「シュート！」"
+      ],
+      "show": false,
+      "start": 17.853,
+      "end": 18.794
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "「パス！」",
+      "lines": [
+        "「パス！」"
+      ],
+      "show": false,
+      "start": 18.794,
+      "end": 19.51
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "「下がれ！」。",
+      "lines": [
+        "「下がれ！」。"
+      ],
+      "show": false,
+      "start": 19.51,
+      "end": 19.863
+    },
+    {
+      "sentence": 5,
+      "scene": "ng",
+      "text": "子どもが選ぶ前に、",
+      "lines": [
+        "子どもが選ぶ前に、"
+      ],
+      "show": true,
+      "start": 20.133,
+      "end": 21.581
+    },
+    {
+      "sentence": 5,
+      "scene": "ng",
+      "text": "大人が答えを決める形になります。",
+      "lines": [
+        "大人が答えを決める",
+        "形になります。"
+      ],
+      "show": true,
+      "start": 21.581,
+      "end": 23.38
+    },
+    {
+      "sentence": 6,
+      "scene": "ok",
+      "text": "OKは、",
+      "lines": [
+        "OKは、"
+      ],
+      "show": false,
+      "start": 24.301,
+      "end": 25.231
+    },
+    {
+      "sentence": 6,
+      "scene": "ok",
+      "text": "終わったプレーへの声かけです。",
+      "lines": [
+        "終わったプレーへの声かけです。"
+      ],
+      "show": false,
+      "start": 25.231,
+      "end": 26.642
+    },
+    {
+      "sentence": 7,
+      "scene": "ok",
+      "text": "「ナイスチャレンジ！」",
+      "lines": [
+        "「ナイスチャレンジ！」"
+      ],
+      "show": false,
+      "start": 26.911,
+      "end": 28.047
+    },
+    {
+      "sentence": 7,
+      "scene": "ok",
+      "text": "「次、切り替えよう」。",
+      "lines": [
+        "「次、切り替えよう」。"
+      ],
+      "show": false,
+      "start": 28.047,
+      "end": 29.401
+    },
+    {
+      "sentence": 8,
+      "scene": "ok",
+      "text": "選んだことを認めて、",
+      "lines": [
+        "選んだことを認めて、"
+      ],
+      "show": true,
+      "start": 29.671,
+      "end": 31.063
+    },
+    {
+      "sentence": 8,
+      "scene": "ok",
+      "text": "次のプレーに向かわせます。",
+      "lines": [
+        "次のプレーに向かわせます。"
+      ],
+      "show": true,
+      "start": 31.063,
+      "end": 32.353
+    },
+    {
+      "sentence": 9,
+      "scene": "roles",
+      "text": "役割は3つです。",
+      "lines": [
+        "役割は3つです。"
+      ],
+      "show": false,
+      "start": 32.823,
+      "end": 33.884
+    },
+    {
+      "sentence": 10,
+      "scene": "roles",
+      "text": "判断は子ども、",
+      "lines": [
+        "判断は子ども、"
+      ],
+      "show": false,
+      "start": 34.154,
+      "end": 35.313
+    },
+    {
+      "sentence": 10,
+      "scene": "roles",
+      "text": "指示はコーチ、",
+      "lines": [
+        "指示はコーチ、"
+      ],
+      "show": false,
+      "start": 35.313,
+      "end": 36.402
+    },
+    {
+      "sentence": 10,
+      "scene": "roles",
+      "text": "応援は親。",
+      "lines": [
+        "応援は親。"
+      ],
+      "show": false,
+      "start": 36.402,
+      "end": 37.092
+    },
+    {
+      "sentence": 11,
+      "scene": "summary",
+      "text": "声かけは、",
+      "lines": [
+        "声かけは、"
+      ],
+      "show": false,
+      "start": 37.562,
+      "end": 38.511
+    },
+    {
+      "sentence": 11,
+      "scene": "summary",
+      "text": "「シュート！」より",
+      "lines": [
+        "「シュート！」より"
+      ],
+      "show": false,
+      "start": 38.511,
+      "end": 39.495
+    },
+    {
+      "sentence": 11,
+      "scene": "summary",
+      "text": "「ナイスチャレンジ！」。",
+      "lines": [
+        "「ナイスチャレンジ！」。"
+      ],
+      "show": false,
+      "start": 39.495,
+      "end": 40.18
+    }
+  ],
+  "warnings": []
+}
