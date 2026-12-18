@@ -44,3 +44,16 @@
 - 字幕を出さない箇所（同じ文言を吹き出しで大きく出すため）: 「最近どうですか？」「まあ、普通です」「昨日、何時に帰れました？」「昨日は早かったです。今日は残業ですけど」、まとめの「質問を小さくすることです」
 - 人物は頭＋胴の図形ピクトのみ（顔・身体動作なし）
 - 成果物: `out3/commulabo-smalltalk-shorts.mp4`, `out3/thumbnail.png`, `out3/description.txt`, `out3/brief.md`
+
+## 4本目: 返信を急かさない返し
+
+1080×1920 / 30fps / 40.0秒 / -15.4 LUFS
+
+```bash
+./render4.sh
+```
+- 台本 `script4.json`（文言変更禁止。読みだけ「LINE」→ライン、「明日の昼」→あしたのひる、「「今すぐ答える」という」は括弧の間を詰めて合成）→ `public/narration4.wav`, `src/timeline4.json`
+- Remotion: `ReplyThumb`（サムネイル）, `Reply`（動画）… `src/Reply.tsx`
+- チャット画面は汎用の枠のみ（特定アプリのロゴ・配色・画面は再現しない）
+- 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 「相手に「今すぐ答える」という」（重りの表示）、「内容が重いか」「答える材料が揃っていないことが多いからです」（理由カード）、返しの一言、まとめの一文
+- 成果物: `out4/commulabo-distance-shorts.mp4`, `out4/thumbnail.png`, `out4/description.txt`, `out4/brief.md`

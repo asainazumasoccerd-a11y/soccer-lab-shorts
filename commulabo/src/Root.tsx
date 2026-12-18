@@ -2,6 +2,7 @@ import {Composition, Still} from 'remotion';
 import {Boundary, BOUNDARY_FRAMES, BoundaryThumb} from './Boundary';
 import {SmallTalk, SMALLTALK_FRAMES, SmallTalkThumb} from './SmallTalk';
 import {Decline, DECLINE_FRAMES, DeclineThumb} from './Decline';
+import {Reply, REPLY_FRAMES, ReplyThumb} from './Reply';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -15,5 +16,8 @@ export const RemotionRoot = () => (
     {/* 3本目: 雑談が止まる質問 */}
     <Composition id="SmallTalk" component={SmallTalk} durationInFrames={SMALLTALK_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="SmallTalkThumb" component={SmallTalkThumb} width={W} height={H} />
+    {/* 4本目: 返信を急かさない返し */}
+    <Composition id="Reply" component={Reply} durationInFrames={REPLY_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="ReplyThumb" component={ReplyThumb} width={W} height={H} />
   </>
 );
