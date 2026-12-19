@@ -57,3 +57,16 @@
 - チャット画面は汎用の枠のみ（特定アプリのロゴ・配色・画面は再現しない）
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 「相手に「今すぐ答える」という」（重りの表示）、「内容が重いか」「答える材料が揃っていないことが多いからです」（理由カード）、返しの一言、まとめの一文
 - 成果物: `out4/commulabo-distance-shorts.mp4`, `out4/thumbnail.png`, `out4/description.txt`, `out4/brief.md`
+
+## 5本目: 説明が長い人の返し
+
+1080×1920 / 30fps / 40.0秒 / -15.2 LUFS（TP -1.2 dBFS）
+
+```bash
+./render5.sh
+```
+- 台本 `script5.json`（文言変更禁止。読みだけ「A」→エー、「2つ」→ふたつ。話速0.95）→ `public/narration5.wav`, `src/timeline5.json`
+- Remotion: `ExplainThumb`（サムネイル）, `Explain`（動画）… `src/Explain.tsx`
+- 箱（経緯／結論／理由）の並びを1つの図で動かし、経緯→結論 → 結論→理由 → 経緯を後ろに小さく、と並び替える
+- 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 「で、結論は？」（割り込み吹き出し）、返しの一言、まとめの一文
+- 成果物: `out5/commulabo-explain-shorts.mp4`, `out5/thumbnail.png`, `out5/description.txt`, `out5/brief.md`
