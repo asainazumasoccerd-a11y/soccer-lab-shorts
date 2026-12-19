@@ -1,0 +1,56 @@
+import React from 'react';
+import { Composition, Still } from 'remotion';
+import { ThrowIn } from './ThrowIn';
+import { Thumbnail } from './Thumbnail';
+import { Offside } from './Offside';
+import { ThumbnailOffside } from './ThumbnailOffside';
+import timing01 from './timing/01-throwin.json';
+import timing02 from './timing/02-offside.json';
+import { Dango } from './Dango';
+import { ThumbnailDango } from './ThumbnailDango';
+import timing03 from './timing/03-dango.json';
+import { Handball } from './Handball';
+import { ThumbnailHandball } from './ThumbnailHandball';
+import timing04 from './timing/04-handball.json';
+import { ParentVoice } from './ParentVoice';
+import { ThumbnailParentVoice } from './ThumbnailParentVoice';
+import timing05 from './timing/05-parent-voice.json';
+import { Mirror } from './Mirror';
+import { ThumbnailMirror } from './ThumbnailMirror';
+import timing06 from './timing/06-mirror.json';
+import { Backpass } from './Backpass';
+import { ThumbnailBackpass } from './ThumbnailBackpass';
+import timing07 from './timing/07-backpass.json';
+import { SideGate } from './SideGate';
+import { ThumbnailSideGate } from './ThumbnailSideGate';
+import timing08 from './timing/08-sidegate.json';
+
+const FPS = 30;
+export const Root: React.FC = () => (
+  <>
+    <Composition id="ThrowIn" component={ThrowIn} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing01.duration * FPS)} />
+    <Still id="ThrowInThumb" component={Thumbnail} width={1080} height={1920} />
+    <Composition id="Offside" component={Offside} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing02.duration * FPS)} />
+    <Still id="OffsideThumb" component={ThumbnailOffside} width={1080} height={1920} />
+    <Composition id="Dango" component={Dango} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing03.duration * FPS)} />
+    <Still id="DangoThumb" component={ThumbnailDango} width={1080} height={1920} />
+    <Composition id="Handball" component={Handball} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing04.duration * FPS)} />
+    <Still id="HandballThumb" component={ThumbnailHandball} width={1080} height={1920} />
+    <Composition id="ParentVoice" component={ParentVoice} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing05.duration * FPS)} />
+    <Still id="ParentVoiceThumb" component={ThumbnailParentVoice} width={1080} height={1920} />
+    <Composition id="Mirror" component={Mirror} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing06.duration * FPS)} />
+    <Still id="MirrorThumb" component={ThumbnailMirror} width={1080} height={1920} />
+    <Composition id="Backpass" component={Backpass} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing07.duration * FPS)} />
+    <Still id="BackpassThumb" component={ThumbnailBackpass} width={1080} height={1920} />
+    <Composition id="SideGate" component={SideGate} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing08.duration * FPS)} />
+    <Still id="SideGateThumb" component={ThumbnailSideGate} width={1080} height={1920} />
+  </>
+);
