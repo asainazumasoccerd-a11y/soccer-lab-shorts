@@ -1,4 +1,4 @@
-// コミュラボ Shorts 5本目「説明が長い人の返し」
+// コミュラボ Shorts 5本目「説明が長い人の返し」（改訂: 答え先出し構成）
 // 実写・外部画像・AI人物なし。人型ピクト・吹き出し・箱の並び・括弧はすべてコード描画。
 // タイムライン（文・字幕・キューの時刻）は voice/synth.py が書き出す timeline5.json から読む。
 import React from 'react';
@@ -18,22 +18,25 @@ const T = timeline as TL;
 const S = Object.fromEntries(T.sentences.map((s) => [s.id, s]));
 const Q = T.cues;
 
-// 尺は音声実尺から決める: ナレーション終了後にCTAを約4.3秒以上残す（40〜48秒に収める）
-export const EXPLAIN_FRAMES = Math.max(40 * FPS, Math.min(48 * FPS, Math.ceil((T.audio_duration + 4.3) * FPS)));
+// 尺は音声実尺から決める: 次回予告の後に約1秒残す（40〜48秒に収める）
+export const EXPLAIN_FRAMES = Math.max(40 * FPS, Math.min(48 * FPS, Math.ceil((T.audio_duration + 1.0) * FPS)));
 const END = EXPLAIN_FRAMES / FPS;
 
 // シーン境界（すべて音声タイムラインから算出）
+// 構成: 答え先出し(s1-s3) → 場面と理由(s4-s7) → 並び替え(s8-s9) → まとめ・CTA(s10-s11) → シリーズ表記・次回予告(s12-s13)
 const B = {
-  hookEnd: S.s3.start - 0.05,
-  flowStart: S.s3.start - 0.3,
+  openEnd: S.s4.start - 0.1,
+  flowStart: S.s4.start - 0.35,
   flowEnd: S.s10.start - 0.1,
   sumStart: S.s10.start - 0.35,
-  cta: S.s10.end + 0.3,
+  sumEnd: S.s12.start - 0.1,
+  endStart: S.s12.start - 0.35,
+  cta: S.s11.start - 0.1,
 };
 
 const ALL_TEXT =
   T.subs.map((s) => s.text).join('') +
-  '上司で、結論は？経緯結論理由12先説明は結論を先に置く短チャンネル登録説明が長い人の返し結論はAです。理由は2つあります？';
+  '上司で、結論は？経緯結論理由12先説明は結論を先に置く登録すると次の返しも見逃さない迷う瞬間の返し#5次回断る前に言う一言説明が長い人の返し結論はAです。理由は2つあります？';
 
 /* ---------------- 部品 ---------------- */
 
@@ -215,114 +218,112 @@ const Box: React.FC<{
   );
 };
 
-/* ---------------- シーン1: 説明の吹き出しが長く伸びる → 「で、結論は？」の割り込み ---------------- */
-const Hook: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, -1, B.hookEnd, 0.2);
+/** 自分の返しの吹き出し（冒頭で提示、並び替えの場面で再提示） */
+const ReplyBubble: React.FC<{p: number; hlA: number; hlB: number}> = ({p, hlA, hlB}) => (
+  <div style={{position: 'absolute', right: 1080 - SAFE.right + 24, top: 300}}>
+    <Bubble side="right" size={66} p={p} pad={[36, 46]}>
+      <div>
+        <span style={{background: `rgba(255,230,0,${hlA})`, borderRadius: 10, padding: '0 6px', margin: '0 -6px'}}>結論はAです</span>。
+      </div>
+      <div>
+        理由は<span style={{boxShadow: `inset 0 -26px 0 rgba(255,255,255,${0.75 * hlB})`, borderRadius: 6}}>2つ</span>あります
+      </div>
+    </Bubble>
+  </div>
+);
+
+/** 理由は数で: 括弧＋「2」 */
+const Count2: React.FC<{p: number}> = ({p}) => (
+  <>
+    <div style={{position: 'absolute', left: slotX(1), width: BOX.w * 2 + BOX.gap, top: BOX.top + BOX.h + 26, opacity: clamp01(p * 2), transform: `scaleX(${0.4 + 0.6 * p})`}}>
+      <svg width={BOX.w * 2 + BOX.gap} height={50} viewBox={`0 0 ${BOX.w * 2 + BOX.gap} 50`}>
+        <path d={`M8 4 V20 H${BOX.w * 2 + BOX.gap - 8} V4 M${(BOX.w * 2 + BOX.gap) / 2} 20 V46`} fill="none" stroke={C.emerald} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+    <div style={{position: 'absolute', left: slotX(1) + BOX.w + BOX.gap / 2 - 43, top: BOX.top + BOX.h + 76, width: 86, height: 86, borderRadius: 43, background: C.emerald, color: C.navy, fontSize: 60, fontWeight: 900, lineHeight: '86px', textAlign: 'center', opacity: clamp01(p * 2), transform: `scale(${0.4 + 0.6 * p})`}}>
+      2
+    </div>
+  </>
+);
+
+const SakiChip: React.FC<{p: number}> = ({p}) => (
+  <div style={{position: 'absolute', left: slotX(0) + BOX.w / 2 - 60, top: BOX.top - 100, opacity: clamp01(p * 2), transform: `scale(${0.5 + 0.5 * p})`}}>
+    <Chip bg={C.yellow} size={56} style={{width: 120, textAlign: 'center', padding: '10px 0', boxSizing: 'border-box'}}>
+      先
+    </Chip>
+  </div>
+);
+
+/* ---------------- シーン1: 答えを先に出す（0フレーム目から返しの一言を表示） ---------------- */
+const Open: React.FC<{t: number}> = ({t}) => {
+  const v = sceneVis(t, -1, B.openEnd, 0.2);
   if (v <= 0) return null;
-  const cut = Q.kikare + 0.2; // 割り込みの瞬間（「聞かれます」の手前）
-  // 吹き出しが伸びる（1フレーム目から2行見せる）
-  const g = interpolate(t, [0, cut], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 1.4)});
-  const bw = 430 + 390 * g;
-  const bh = 190 + 270 * g;
-  const rows = Math.max(2, Math.floor((bh - 70) / 42));
-  const hit = ease(t, cut, 0.2);
-  const shake = t > cut ? Math.sin((t - cut) * 60) * 14 * Math.max(0, 1 - (t - cut) / 0.4) : 0;
-  const ip = pop(t, cut, 10);
-  const boss = Math.max(0.6, pop(t, 0, 13));
-  const right = 1080 - SAFE.right;
+  const hlA = Math.max(0.35, ease(t, 0.15, 0.4));
+  const hlB = ease(t, Q.futatsu, 0.3);
+  const r1 = pop(t, Q.futatsu - 0.15, 12);
+  const r2 = pop(t, Q.futatsu + 0.15, 12);
+  const cnt = pop(t, Q.futatsu + 0.4, 10);
+  const saki = pop(t, S.s3.start, 11);
+  const arrow = ease(t, Q.junban - 0.1, 0.6);
+  const keii = pop(t, Q.junban + 0.2, 12);
+  const ok = pop(t, Q.mijikaku + 0.3, 11);
+  const ax1 = slotX(2) + BOX.w;
   return (
     <Fill style={{opacity: v}}>
-      {/* 上司 */}
-      <div style={{position: 'absolute', left: 80, top: 300, opacity: clamp01(boss * 2), transform: `scale(${0.8 + 0.2 * boss})`, transformOrigin: '50% 100%'}}>
-        <Person color="rgba(255,255,255,0.92)" size={0.72} squash={0.4 * hit} />
-        <div style={{position: 'absolute', left: 0, width: 173, top: 290, display: 'flex', justifyContent: 'center'}}>
-          <Chip bg={C.navy3} color={C.white} size={34}>
-            上司
-          </Chip>
-        </div>
+      <ReplyBubble p={1} hlA={hlA} hlB={hlB} />
+      <Box kind="ketsu" x={slotX(0)} y={BOX.top} p={1} glow={saki} />
+      <Box kind="riyu" x={slotX(1)} y={BOX.top} p={r1} num={1} />
+      <Box kind="riyu" x={slotX(2)} y={BOX.top} p={r2} num={2} />
+      <Count2 p={cnt} />
+      <SakiChip p={saki} />
+      {/* この順番: 短い矢印＋経緯は後ろに小さく */}
+      <div style={{position: 'absolute', left: slotX(3) + 20, top: BOX.top + 50}}>
+        <Box kind="keii" x={0} y={0} p={keii} scale={0.55} dim={0.5} />
       </div>
-      {/* 割り込みの吹き出し（字幕は出さない） */}
-      <div style={{position: 'absolute', left: 300, top: 330}}>
-        <Bubble side="left" size={80} p={ip} border={C.coral}>
-          で、結論は？
-        </Bubble>
-      </div>
-      {/* 自分 */}
-      <div style={{position: 'absolute', left: SAFE.right - 175, top: 1170}}>
-        <Person color={C.emerald} size={0.72} />
-      </div>
-      {/* 長く伸びる説明の吹き出し */}
-      <div
-        style={{
-          position: 'absolute',
-          right: right + 10,
-          top: 1130 - bh,
-          width: bw,
-          height: bh,
-          transform: `translateX(${shake}px)`,
-          opacity: 1 - 0.5 * hit,
-        }}
-      >
-        <div style={{position: 'absolute', inset: 0, borderRadius: 50, borderBottomRightRadius: 10, background: C.emerald, boxShadow: '0 16px 40px rgba(0,0,0,0.4)', overflow: 'hidden', padding: '40px 46px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 24}}>
-          {Array.from({length: rows}).map((_, k) => {
-            // 最後の行は伸びている途中
-            const last = k === rows - 1 && hit < 1;
-            const grow = last ? clamp01(((bh - 70) / 42) % 1 + 0.2) : 1;
-            return <div key={k} style={{height: 18, borderRadius: 9, flexShrink: 0, background: 'rgba(11,19,43,0.38)', width: `${ROW_W[k % ROW_W.length] * 100 * grow}%`}} />;
-          })}
-        </div>
-        <svg width={36} height={30} viewBox="0 0 30 25" style={{position: 'absolute', bottom: 0, right: -17}}>
-          <path d="M0 0 V25 H30 C18 22 8 14 0 0 Z" fill={C.emerald} />
-        </svg>
-        {/* 止められた印 */}
-        <div style={{position: 'absolute', left: -30, top: -30, opacity: hit}}>
-          <svg width={90} height={90} viewBox="0 0 64 64">
-            <circle cx={32} cy={32} r={30} fill={C.coral} />
-            <rect x={18} y={28} width={28} height={8} rx={4} fill={C.white} />
-          </svg>
-        </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: clamp01(arrow * 3)}}>
+        <path d={`M${SAFE.left + 10} 1160 H${SAFE.left + 10 + (ax1 - SAFE.left - 10) * arrow}`} stroke={C.emerald} strokeWidth={12} strokeLinecap="round" />
+        {arrow > 0.95 && <path d={`M${ax1 - 28} 1138 L${ax1} 1160 L${ax1 - 28} 1182`} fill="none" stroke={C.emerald} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />}
+      </svg>
+      <div style={{position: 'absolute', left: ax1 + 30, top: 1118}}>
+        <Check size={84} p={ok} />
       </div>
     </Fill>
   );
 };
 
-/* ---------------- シーン2〜4: 箱の並び（経緯→結論 / 結論→理由 / 経緯は後ろに小さく） ---------------- */
+/* ---------------- シーン2〜3: 経緯→結論の並び（聞き手が迷う・割り込まれる）→ 結論→理由へ並び替え ---------------- */
 const Flow: React.FC<{t: number}> = ({t}) => {
   const v = sceneVis(t, B.flowStart, B.flowEnd, 0.25);
   if (v <= 0) return null;
-  // --- s3: 経緯×3 → 結論（最後）
+  // --- s4: 経緯×3 → 結論（最後）
   const kp = [0, 1, 2].map((i) => pop(t, Q.keii - 0.35 + i * 0.28, 13));
   const kp3 = pop(t, Q.saigo - 0.05, 10);
-  const arrow = ease(t, S.s3.start - 0.1, Q.saigo - S.s3.start + 0.3);
-  // --- s4: 聞き手から結論が見えない、経緯のどこが大事か分からない
-  const lp = pop(t, S.s4.start - 0.15, 13);
-  const hide = ease(t, Q.shiranai - 0.15, 0.3) * (1 - ease(t, S.s6.start - 0.2, 0.3));
+  const arrow = ease(t, S.s4.start - 0.1, Q.saigo - S.s4.start + 0.3);
+  // --- s5: 聞き手から結論が見えない、経緯のどこが大事か分からない
+  const lp = pop(t, S.s5.start - 0.15, 13);
+  const hide = ease(t, Q.shiranai - 0.15, 0.3) * (1 - ease(t, S.s8.start - 0.3, 0.3));
   const qs = [0, 1, 2].map((i) => pop(t, Q.doko - 0.05 + i * 0.18, 11));
   const confuse = ease(t, Q.handan, 0.3);
-  // --- s5: 長く感じる
-  const long = ease(t, Q.nagaku - 0.1, 0.5);
-  const offB = 1 - ease(t, S.s6.start - 0.35, 0.3); // s4〜s5 の要素を消す
-  // --- s6〜s7: 並び替え
-  const ph = ease(t, Q.kou - 0.1, 0.3);
-  const bub = pop(t, S.s7.start - 0.1, 13);
-  const l1 = ease(t, S.s7.start - 0.05, 0.25);
-  const l2 = ease(t, Q.riyu - 0.05, 0.25);
-  const re = interpolate(t, [S.s7.start - 0.05, S.s7.start + 0.7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)});
-  const r1 = pop(t, Q.futatsu - 0.05, 12);
-  const r2 = pop(t, Q.futatsu + 0.25, 12);
-  const ok = pop(t, S.s7.end + 0.05, 11);
-  // --- s8: 結論が先、理由は数で
-  const saki = pop(t, Q.saki - 0.1, 11);
-  const kazu = pop(t, Q.kazu - 0.05, 10);
+  // --- s6〜s7: 長く感じて、途中で聞かれる
+  const long = ease(t, Q.nagaku - 0.1, 0.5) * (1 - ease(t, Q.kikare, 0.25));
+  const boss = ease(t, Q.kikare - 0.2, 0.3);
+  const ip = pop(t, Q.kikare + 0.25, 10);
+  const offB = 1 - ease(t, S.s8.start - 0.35, 0.3); // s5〜s7 の要素を消す
+  // --- s8: 並び替え（結論を先に、理由を数で）
+  const re = interpolate(t, [S.s8.start - 0.1, S.s8.start + 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)});
+  const bub = pop(t, S.s8.start - 0.1, 13);
+  const saki = pop(t, S.s8.start + 0.6, 11);
+  const r1 = pop(t, Q.kazu - 0.15, 12);
+  const r2 = pop(t, Q.kazu + 0.15, 12);
+  const kazu = pop(t, Q.kazu + 0.45, 10);
+  const ok = pop(t, S.s8.end + 0.05, 11);
   // --- s9: 経緯は後ろに小さく、聞かれたら話す
   const small = ease(t, S.s9.start - 0.15, 0.5);
   const ask = pop(t, Q.hanaseba - 0.15, 11);
   const talk = ease(t, Q.hanaseba + 0.35, 0.3);
 
-  // 結論の箱: slot3 → slot0（弧を描いて手前へ）
   const kx = interpolate(re, [0, 1], [slotX(3), slotX(0)]);
   const ky = BOX.top - 150 * Math.sin(Math.PI * re);
-  // 経緯の箱: 並び → slot3 に重ねる → 後ろに小さく
   const pileX = slotX(3) + 40 * small;
   const pileY = BOX.top + 60 * small;
   const keiiPos = (i: number) => ({
@@ -330,44 +331,22 @@ const Flow: React.FC<{t: number}> = ({t}) => {
     y: interpolate(re, [0, 1], [BOX.top, pileY + (i - 1) * -14]),
   });
   const pileScale = 1 - 0.12 * re - 0.33 * small;
-  const LX = CX - 86; // 聞き手ピクトの左端
+  const LX = SAFE.left + 60; // 聞き手（上司）ピクトの左端
   const LY = 1165;
+  const lineCol = long > 0.05 ? C.coral : 'rgba(255,255,255,0.5)';
   return (
     <Fill style={{opacity: v}}>
-      {/* 自分の返し（字幕は出さない） */}
-      <div style={{position: 'absolute', right: 1080 - SAFE.right + 24, top: 300, width: 800, height: 250, borderRadius: 50, border: '6px dashed rgba(255,255,255,0.5)', boxSizing: 'border-box', opacity: ph * (1 - clamp01(bub * 3))}} />
-      <div style={{position: 'absolute', right: 1080 - SAFE.right + 24, top: 300}}>
-        <Bubble side="right" size={66} p={bub} pad={[36, 46]}>
-          <div style={{opacity: 0.2 + 0.8 * l1}}>
-            <span style={{background: `rgba(255,230,0,${saki})`, borderRadius: 10, padding: '0 6px', margin: '0 -6px'}}>結論はAです</span>。
-          </div>
-          <div style={{opacity: 0.2 + 0.8 * l2}}>
-            理由は<span style={{boxShadow: `inset 0 -26px 0 rgba(255,255,255,${0.75 * kazu})`, borderRadius: 6}}>2つ</span>あります
-          </div>
-        </Bubble>
-      </div>
-
+      {/* 返しの一言（再提示。字幕は出さない） */}
+      <ReplyBubble p={bub} hlA={saki} hlB={kazu} />
       {/* 話す順の矢印 */}
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: (1 - 0.6 * small) * clamp01(arrow * 3)}}>
-        <path d={`M${SAFE.left + 10} 1020 H${SAFE.left + 10 + (CW - 20) * arrow}`} stroke={long > 0 && offB > 0 ? C.coral : 'rgba(255,255,255,0.5)'} strokeWidth={8 + 6 * long * offB} strokeLinecap="round" />
-        {arrow > 0.95 && <path d={`M${SAFE.right - 36} 1000 L${SAFE.right - 10} 1020 L${SAFE.right - 36} 1040`} fill="none" stroke={long > 0 && offB > 0 ? C.coral : 'rgba(255,255,255,0.5)'} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
+        <path d={`M${SAFE.left + 10} 1020 H${SAFE.left + 10 + (CW - 20) * arrow}`} stroke={lineCol} strokeWidth={8 + 6 * long} strokeLinecap="round" />
+        {arrow > 0.95 && <path d={`M${SAFE.right - 36} 1000 L${SAFE.right - 10} 1020 L${SAFE.right - 36} 1040`} fill="none" stroke={lineCol} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />}
       </svg>
-
       {/* 経緯の箱 */}
       {[0, 1, 2].map((i) => {
         const pos = keiiPos(i);
-        return (
-          <Box
-            key={i}
-            kind="keii"
-            x={pos.x}
-            y={pos.y}
-            p={kp[i]}
-            scale={pileScale}
-            dim={0.5 * small * (1 - talk)}
-            border={talk > 0.5 ? C.emerald : undefined}
-          />
-        );
+        return <Box key={i} kind="keii" x={pos.x} y={pos.y} p={kp[i]} scale={pileScale} dim={0.5 * small * (1 - talk)} border={talk > 0.5 ? C.emerald : undefined} />;
       })}
       {/* 経緯の上の「？」（どこが大事か分からない） */}
       {[0, 1, 2].map((i) => (
@@ -375,49 +354,42 @@ const Flow: React.FC<{t: number}> = ({t}) => {
           <QMark size={76} p={qs[i]} />
         </div>
       ))}
-      {/* 理由の箱 */}
       <Box kind="riyu" x={slotX(1)} y={BOX.top} p={r1} num={1} />
       <Box kind="riyu" x={slotX(2)} y={BOX.top} p={r2} num={2} />
-      {/* 結論の箱 */}
       <Box kind="ketsu" x={kx} y={ky} p={kp3} hidden={hide} glow={saki * (1 - small * 0.6)} />
-      {/* 「先」 */}
-      <div style={{position: 'absolute', left: slotX(0) + BOX.w / 2 - 60, top: BOX.top - 100, opacity: clamp01(saki * 2), transform: `scale(${0.5 + 0.5 * saki})`}}>
-        <Chip bg={C.yellow} size={56} style={{width: 120, textAlign: 'center', padding: '10px 0', boxSizing: 'border-box'}}>
-          先
-        </Chip>
-      </div>
-      {/* 理由は数で: 括弧＋「2」 */}
-      <div style={{position: 'absolute', left: slotX(1), width: BOX.w * 2 + BOX.gap, top: BOX.top + BOX.h + 26, opacity: clamp01(kazu * 2), transform: `scaleX(${0.4 + 0.6 * kazu})`}}>
-        <svg width={BOX.w * 2 + BOX.gap} height={50} viewBox={`0 0 ${BOX.w * 2 + BOX.gap} 50`}>
-          <path d={`M8 4 V20 H${BOX.w * 2 + BOX.gap - 8} V4 M${(BOX.w * 2 + BOX.gap) / 2} 20 V46`} fill="none" stroke={C.emerald} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-      <div style={{position: 'absolute', left: slotX(1) + BOX.w + BOX.gap / 2 - 43, top: BOX.top + BOX.h + 76, width: 86, height: 86, borderRadius: 43, background: C.emerald, color: C.navy, fontSize: 60, fontWeight: 900, lineHeight: '86px', textAlign: 'center', opacity: clamp01(kazu * 2), transform: `scale(${0.4 + 0.6 * kazu})`}}>
-        2
-      </div>
-
+      <SakiChip p={saki} />
+      <Count2 p={kazu} />
       {/* 「長い」: 矢印に沿った括弧（文字なし） */}
       <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 1046, opacity: long * offB}}>
         <svg width={CW} height={40} viewBox={`0 0 ${CW} 40`}>
           <path d={`M10 4 V30 H${CW - 10} V4`} fill="none" stroke={C.coral} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
-
-      {/* 聞き手 */}
+      {/* 聞き手（上司） */}
       <div style={{position: 'absolute', left: LX, top: LY + (1 - lp) * 60, opacity: clamp01(lp * 2)}}>
         <Person color="rgba(255,255,255,0.92)" size={0.72} tilt={-7 * confuse * offB} squash={0.6 * long * offB} />
-        <div style={{position: 'absolute', left: 150, top: -40, opacity: offB}}>
+        <div style={{position: 'absolute', left: 0, width: 173, top: 290, display: 'flex', justifyContent: 'center', opacity: boss * offB}}>
+          <Chip bg={C.navy3} color={C.white} size={30}>
+            上司
+          </Chip>
+        </div>
+        <div style={{position: 'absolute', left: 150, top: -40, opacity: offB * (1 - boss)}}>
           <QMark size={80} p={pop(t, Q.handan, 10)} bg={C.coral} color={C.white} />
         </div>
         <div style={{position: 'absolute', left: 150, top: -40}}>
           <Check size={84} p={ok * (1 - ask)} />
         </div>
-        {/* 経緯を聞く（s9） */}
         <div style={{position: 'absolute', left: 180, top: -70}}>
           <Bubble side="left" size={58} p={ask}>
             ？
           </Bubble>
         </div>
+      </div>
+      {/* 割り込み「で、結論は？」（字幕は出さない） */}
+      <div style={{position: 'absolute', left: LX + 200, top: LY - 95, opacity: offB}}>
+        <Bubble side="left" size={76} p={ip} border={C.coral}>
+          で、結論は？
+        </Bubble>
       </div>
       {/* 聞かれた → 経緯を話す線 */}
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: talk}}>
@@ -427,7 +399,7 @@ const Flow: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-/* ---------------- シーン5: まとめ＋チャンネル登録 ---------------- */
+/* ---------------- シーン4: まとめ ---------------- */
 const Mini: React.FC<{kind: BoxKind; w: number; p: number; dashed?: boolean}> = ({kind, w, p, dashed}) => {
   const bg = kind === 'ketsu' ? C.yellow : kind === 'riyu' ? C.emerald : C.navy2;
   return (
@@ -456,18 +428,16 @@ const Mini: React.FC<{kind: BoxKind; w: number; p: number; dashed?: boolean}> = 
 };
 
 const Summary: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, B.sumStart, END + 1, 0.3);
+  const v = sceneVis(t, B.sumStart, B.sumEnd, 0.3);
   if (v <= 0) return null;
   const m0 = pop(t, S.s10.start - 0.1, 12);
   const m1 = pop(t, Q.m_ketsu + 0.05, 12);
   const m2 = pop(t, Q.m_saki + 0.05, 10);
   const rowA = ease(t, Q.m_saki, 0.4);
-  const rowB = (k: number) => pop(t, Q.mijikaku + k * 0.15, 12);
-  const barB = ease(t, Q.mijikaku + 0.3, 0.5);
-  const cta = pop(t, B.cta, 12);
-  const tap = t > B.cta + 1.0 ? Math.max(0, Math.sin((t - B.cta - 1.0) * 5)) : 0;
+  const rowB = (k: number) => pop(t, Q.m_mijikaku + k * 0.15, 12);
+  const barB = ease(t, Q.m_mijikaku + 0.3, 0.5);
   const x0 = SAFE.left + 60;
-  const WA = 4 * 150 + 3 * 16; // 648
+  const WA = 4 * 150 + 3 * 16;
   return (
     <Fill style={{opacity: v}}>
       {/* まとめの一文（字幕は出さない） */}
@@ -508,11 +478,77 @@ const Summary: React.FC<{t: number}> = ({t}) => {
       <div style={{position: 'absolute', left: x0 + 3 * 150 + 2 * 16 + 24, top: 1086, opacity: barB}}>
         <Check size={44} p={barB} />
       </div>
-      {/* チャンネル登録 */}
-      <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 1240, display: 'flex', justifyContent: 'center', opacity: clamp01(cta * 2), transform: `scale(${(0.6 + 0.4 * cta) * (1 - 0.05 * tap)})`}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 22, background: C.coral, borderRadius: 70, padding: '28px 56px', boxShadow: '0 16px 44px rgba(255,90,95,0.45)'}}>
-          <Bell size={78} />
-          <div style={{fontSize: 74, fontWeight: 900, color: C.white, whiteSpace: 'nowrap'}}>チャンネル登録</div>
+    </Fill>
+  );
+};
+
+/* ---------------- CTA（利益で書く。s11 から最後まで表示） ---------------- */
+const Cta: React.FC<{t: number}> = ({t}) => {
+  const cta = pop(t, B.cta, 12);
+  if (t < B.cta - 0.05) return null;
+  const tap = t > B.cta + 1.0 ? Math.max(0, Math.sin((t - B.cta - 1.0) * 5)) * (t < S.s12.start ? 1 : 0) : 0;
+  return (
+    <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 1230, display: 'flex', justifyContent: 'center', opacity: clamp01(cta * 2), transform: `scale(${(0.6 + 0.4 * cta) * (1 - 0.05 * tap)})`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 26, background: C.coral, borderRadius: 60, padding: '22px 50px', boxShadow: '0 16px 44px rgba(255,90,95,0.45)'}}>
+        <Bell size={84} />
+        <div style={{color: C.white, fontWeight: 900, lineHeight: 1.15, whiteSpace: 'nowrap'}}>
+          <div style={{fontSize: 40}}>登録すると</div>
+          <div style={{fontSize: 60}}>次の返しも見逃さない</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ---------------- シーン5: シリーズ表記＋次回予告（末尾） ---------------- */
+const EndCard: React.FC<{t: number}> = ({t}) => {
+  const v = sceneVis(t, B.endStart, END + 1, 0.3);
+  if (v <= 0) return null;
+  const sr = pop(t, S.s12.start - 0.1, 12);
+  const no = pop(t, S.s12.start + 0.9, 9);
+  const nx = pop(t, S.s13.start - 0.1, 12);
+  const nt = pop(t, Q.kotowaru - 0.05, 11);
+  return (
+    <Fill style={{opacity: v}}>
+      {/* シリーズ表記（字幕は出さない） */}
+      <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30}}>
+        <div style={{opacity: clamp01(sr * 2), transform: `translateY(${(1 - sr) * 30}px)`}}>
+          <Stroked size={82} color={C.white} stroke={C.navy} sw={14}>
+            迷う瞬間の返し
+          </Stroked>
+        </div>
+        <div style={{opacity: clamp01(no * 2), transform: `scale(${0.5 + 0.5 * no})`}}>
+          <Chip bg={C.yellow} size={88}>
+            #5
+          </Chip>
+        </div>
+      </div>
+      {/* 次回予告（字幕は出さない） */}
+      <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
+        <div style={{opacity: clamp01(nx * 2), transform: `scale(${0.5 + 0.5 * nx})`}}>
+          <Chip bg={C.emerald} size={58}>
+            次回
+          </Chip>
+        </div>
+        <div style={{opacity: clamp01(nt * 2), transform: `translateY(${(1 - nt) * 40}px)`}}>
+          <Stroked size={104} color={C.white} stroke={C.navy} sw={20}>
+            断る前に言う
+          </Stroked>
+        </div>
+        <div style={{opacity: clamp01(nt * 2), transform: `scale(${0.6 + 0.4 * nt})`}}>
+          <Stroked size={150} color={C.yellow} stroke={C.navy} sw={28} style={{filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))'}}>
+            一言
+          </Stroked>
+        </div>
+        {/* 次回のモチーフ: 白い吹き出し（中身は伏せる） */}
+        <div style={{opacity: clamp01(nt * 2), marginTop: -10}}>
+          <Bubble side="left" size={50} p={nt} pad={[24, 40]}>
+            <div style={{display: 'flex', gap: 18, padding: '8px 0'}}>
+              {[0, 1, 2].map((k) => (
+                <div key={k} style={{width: 22, height: 22, borderRadius: 11, background: C.navy3}} />
+              ))}
+            </div>
+          </Bubble>
         </div>
       </div>
     </Fill>
@@ -561,9 +597,11 @@ export const Explain: React.FC = () => {
   return (
     <AbsoluteFill style={{fontFamily: FONT}}>
       <Background t={t} />
-      <Hook t={t} />
+      <Open t={t} />
       <Flow t={t} />
       <Summary t={t} />
+      <EndCard t={t} />
+      <Cta t={t} />
       <Subtitles t={t} />
       <Audio src={staticFile('narration5.wav')} />
       <Fill style={{background: C.navy, opacity: interpolate(t, [END - 0.35, END], [0, 0.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
