@@ -2,7 +2,7 @@
   "id": "08-sidegate",
   "title": "1対1サイドゲート突破：逆を取る声かけ",
   "audio": "voice/08-sidegate.wav",
-  "duration": 42.504,
+  "duration": 49.912,
   "whistle": {
     "start": 0.2,
     "end": 0.7,
@@ -14,6 +14,7 @@
   },
   "sceneOrder": [
     "hook",
+    "why",
     "setup",
     "how",
     "how2",
@@ -24,31 +25,35 @@
   "scenes": {
     "hook": {
       "start": 0,
-      "end": 2.739
+      "end": 2.638
+    },
+    "why": {
+      "start": 2.638,
+      "end": 10.847
     },
     "setup": {
-      "start": 2.739,
-      "end": 8.507
+      "start": 10.847,
+      "end": 16.615
     },
     "how": {
-      "start": 8.507,
-      "end": 15.024
+      "start": 16.615,
+      "end": 23.132
     },
     "how2": {
-      "start": 15.024,
-      "end": 23.76
+      "start": 23.132,
+      "end": 31.868
     },
     "win": {
-      "start": 23.76,
-      "end": 27.18
+      "start": 31.868,
+      "end": 34.888
     },
     "talk": {
-      "start": 27.18,
-      "end": 36.71
+      "start": 34.888,
+      "end": 44.418
     },
     "level": {
-      "start": 36.71,
-      "end": 42.504
+      "start": 44.418,
+      "end": 49.912
     }
   },
   "sentences": [
@@ -62,99 +67,115 @@
     },
     {
       "index": 1,
-      "scene": "setup",
-      "text": "攻撃側の正面に左右2つの門、スタート側の中央に守備のカウンター用の門を置く。",
-      "start": 2.966,
-      "speechStart": 3.039,
-      "end": 8.385
+      "scene": "why",
+      "text": "試合で、正面に来た相手にまっすぐ進んで、ボールを取られる。",
+      "start": 2.866,
+      "speechStart": 2.938,
+      "end": 6.706
     },
     {
       "index": 2,
-      "scene": "how",
-      "text": "攻撃の1点。",
-      "start": 8.735,
-      "speechStart": 8.807,
-      "end": 9.716
+      "scene": "why",
+      "text": "この練習のねらいは、相手を見て、空いた逆へ運ぶ判断です。",
+      "start": 6.856,
+      "speechStart": 6.929,
+      "end": 10.824
     },
     {
       "index": 3,
-      "scene": "how",
-      "text": "守備が右に寄ったら、空いた左へ。",
-      "start": 9.866,
-      "speechStart": 9.94,
-      "end": 12.085
+      "scene": "setup",
+      "text": "攻撃側の正面に左右2つの門、スタート側の中央に守備のカウンター用の門を置く。",
+      "start": 11.074,
+      "speechStart": 11.147,
+      "end": 16.493
     },
     {
       "index": 4,
       "scene": "how",
-      "text": "ボールと一緒に左右どちらかの門を通れば1点。",
-      "start": 12.235,
-      "speechStart": 12.307,
-      "end": 14.901
+      "text": "攻撃の1点。",
+      "start": 16.843,
+      "speechStart": 16.915,
+      "end": 17.824
     },
     {
       "index": 5,
-      "scene": "how2",
-      "text": "守備の1点。",
-      "start": 15.251,
-      "speechStart": 15.324,
-      "end": 16.105
+      "scene": "how",
+      "text": "守備が右に寄ったら、空いた左へ。",
+      "start": 17.974,
+      "speechStart": 18.048,
+      "end": 20.193
     },
     {
       "index": 6,
-      "scene": "how2",
-      "text": "攻撃の進路を読んで奪う。",
-      "start": 16.255,
-      "speechStart": 16.327,
-      "end": 17.833
+      "scene": "how",
+      "text": "ボールと一緒に左右どちらかの門を通れば1点。",
+      "start": 20.343,
+      "speechStart": 20.415,
+      "end": 23.009
     },
     {
       "index": 7,
       "scene": "how2",
-      "text": "奪ったらプレーを続け、逆方向へ運び、カウンター用の門をボールと一緒に通れば1点。",
-      "start": 17.983,
-      "speechStart": 18.056,
-      "end": 23.637
+      "text": "守備の1点。",
+      "start": 23.359,
+      "speechStart": 23.432,
+      "end": 24.213
     },
     {
       "index": 8,
-      "scene": "win",
-      "text": "30秒で得点が多い方の勝ち。",
-      "start": 23.987,
-      "speechStart": 24.06,
-      "end": 26.152
+      "scene": "how2",
+      "text": "攻撃の進路を読んで奪う。",
+      "start": 24.363,
+      "speechStart": 24.435,
+      "end": 25.941
     },
     {
       "index": 9,
-      "scene": "talk",
-      "text": "「相手が寄ったとき、どっちが空いた？」",
-      "start": 27.402,
-      "speechStart": 27.48,
-      "end": 29.781
+      "scene": "how2",
+      "text": "奪ったらプレーを続け、逆方向へ運び、カウンター用の門をボールと一緒に通れば1点。",
+      "start": 26.091,
+      "speechStart": 26.164,
+      "end": 31.745
     },
     {
       "index": 10,
-      "scene": "talk",
-      "text": "返答のあと、方向転換の前に相手を見たかを聞く。",
-      "start": 29.931,
-      "speechStart": 30.003,
-      "end": 33.205
+      "scene": "win",
+      "text": "30秒で得点が多い方の勝ち。",
+      "start": 32.095,
+      "speechStart": 32.168,
+      "end": 34.26
     },
     {
       "index": 11,
       "scene": "talk",
-      "text": "守備で奪った子には「奪ったあと、どこが空いた？」",
-      "start": 33.355,
-      "speechStart": 33.431,
-      "end": 36.587
+      "text": "「相手が寄ったとき、どっちが空いた？」",
+      "start": 35.11,
+      "speechStart": 35.188,
+      "end": 37.489
     },
     {
       "index": 12,
+      "scene": "talk",
+      "text": "返答のあと、方向転換の前に相手を見たかを聞く。",
+      "start": 37.639,
+      "speechStart": 37.711,
+      "end": 40.913
+    },
+    {
+      "index": 13,
+      "scene": "talk",
+      "text": "守備で奪った子には「奪ったあと、どこが空いた？」",
+      "start": 41.063,
+      "speechStart": 41.139,
+      "end": 44.295
+    },
+    {
+      "index": 14,
       "scene": "level",
       "text": "門が安定して通れるようになったら、攻撃用の門の幅を少し狭くする。",
-      "start": 36.937,
-      "speechStart": 37.01,
-      "end": 41.204
+      "start": 44.645,
+      "speechStart": 44.718,
+      "end": 48.912
     }
   ],
   "subs": [
@@ -182,6 +203,74 @@
     },
     {
       "sentence": 1,
+      "scene": "why",
+      "text": "試合で、",
+      "lines": [
+        "試合で、"
+      ],
+      "show": true,
+      "start": 2.866,
+      "end": 3.737
+    },
+    {
+      "sentence": 1,
+      "scene": "why",
+      "text": "正面に来た相手にまっすぐ進んで、",
+      "lines": [
+        "正面に来た相手に",
+        "まっすぐ進んで、"
+      ],
+      "show": true,
+      "start": 3.737,
+      "end": 5.874
+    },
+    {
+      "sentence": 1,
+      "scene": "why",
+      "text": "ボールを取られる。",
+      "lines": [
+        "ボールを取られる。"
+      ],
+      "show": true,
+      "start": 5.874,
+      "end": 6.634
+    },
+    {
+      "sentence": 2,
+      "scene": "why",
+      "text": "この練習のねらいは、",
+      "lines": [
+        "この練習のねらいは、"
+      ],
+      "show": true,
+      "start": 6.856,
+      "end": 8.363
+    },
+    {
+      "sentence": 2,
+      "scene": "why",
+      "text": "相手を見て、",
+      "lines": [
+        "相手を見て、"
+      ],
+      "show": true,
+      "start": 8.363,
+      "end": 9.312
+    },
+    {
+      "sentence": 2,
+      "scene": "why",
+      "text": "空いた逆へ運ぶ判断です。",
+      "lines": [
+        "空いた逆へ運ぶ",
+        "判断です。"
+      ],
+      "show": true,
+      "start": 9.312,
+      "end": 10.751
+    },
+    {
+      "sentence": 3,
       "scene": "setup",
       "text": "攻撃側の正面に左右2つの門、",
       "lines": [
@@ -189,22 +278,22 @@
         "左右2つの門、"
       ],
       "show": true,
-      "start": 2.966,
-      "end": 5.575
+      "start": 11.074,
+      "end": 13.683
     },
     {
-      "sentence": 1,
+      "sentence": 3,
       "scene": "setup",
       "text": "スタート側の中央に",
       "lines": [
         "スタート側の中央に"
       ],
       "show": true,
-      "start": 5.575,
-      "end": 6.763
+      "start": 13.683,
+      "end": 14.871
     },
     {
-      "sentence": 1,
+      "sentence": 3,
       "scene": "setup",
       "text": "守備のカウンター用の門を置く。",
       "lines": [
@@ -212,55 +301,55 @@
         "門を置く。"
       ],
       "show": true,
-      "start": 6.763,
-      "end": 8.311
+      "start": 14.871,
+      "end": 16.419
     },
     {
-      "sentence": 2,
+      "sentence": 4,
       "scene": "how",
       "text": "攻撃の1点。",
       "lines": [
         "攻撃の1点。"
       ],
       "show": false,
-      "start": 8.735,
-      "end": 9.644
+      "start": 16.843,
+      "end": 17.752
     },
     {
-      "sentence": 3,
+      "sentence": 5,
       "scene": "how",
       "text": "守備が右に寄ったら、",
       "lines": [
         "守備が右に寄ったら、"
       ],
       "show": true,
-      "start": 9.866,
-      "end": 11.321
+      "start": 17.974,
+      "end": 19.429
     },
     {
-      "sentence": 3,
+      "sentence": 5,
       "scene": "how",
       "text": "空いた左へ。",
       "lines": [
         "空いた左へ。"
       ],
       "show": true,
-      "start": 11.321,
-      "end": 12.011
+      "start": 19.429,
+      "end": 20.119
     },
     {
-      "sentence": 4,
+      "sentence": 6,
       "scene": "how",
       "text": "ボールと一緒に",
       "lines": [
         "ボールと一緒に"
       ],
       "show": true,
-      "start": 12.235,
-      "end": 13.039
+      "start": 20.343,
+      "end": 21.147
     },
     {
-      "sentence": 4,
+      "sentence": 6,
       "scene": "how",
       "text": "左右どちらかの門を通れば1点。",
       "lines": [
@@ -268,22 +357,22 @@
         "通れば1点。"
       ],
       "show": true,
-      "start": 13.039,
-      "end": 14.829
+      "start": 21.147,
+      "end": 22.937
     },
     {
-      "sentence": 5,
+      "sentence": 7,
       "scene": "how2",
       "text": "守備の1点。",
       "lines": [
         "守備の1点。"
       ],
       "show": false,
-      "start": 15.251,
-      "end": 16.032
+      "start": 23.359,
+      "end": 24.14
     },
     {
-      "sentence": 6,
+      "sentence": 8,
       "scene": "how2",
       "text": "攻撃の進路を読んで奪う。",
       "lines": [
@@ -291,33 +380,33 @@
         "読んで奪う。"
       ],
       "show": true,
-      "start": 16.255,
-      "end": 17.761
+      "start": 24.363,
+      "end": 25.869
     },
     {
-      "sentence": 7,
+      "sentence": 9,
       "scene": "how2",
       "text": "奪ったらプレーを続け、",
       "lines": [
         "奪ったらプレーを続け、"
       ],
       "show": true,
-      "start": 17.983,
-      "end": 19.608
+      "start": 26.091,
+      "end": 27.716
     },
     {
-      "sentence": 7,
+      "sentence": 9,
       "scene": "how2",
       "text": "逆方向へ運び、",
       "lines": [
         "逆方向へ運び、"
       ],
       "show": true,
-      "start": 19.608,
-      "end": 21.079
+      "start": 27.716,
+      "end": 29.187
     },
     {
-      "sentence": 7,
+      "sentence": 9,
       "scene": "how2",
       "text": "カウンター用の門を",
       "lines": [
@@ -325,11 +414,11 @@
         "ボールと一緒に通れば1点。"
       ],
       "show": true,
-      "start": 21.079,
-      "end": 22.107
+      "start": 29.187,
+      "end": 30.215
     },
     {
-      "sentence": 7,
+      "sentence": 9,
       "scene": "how2",
       "text": "ボールと一緒に通れば1点。",
       "lines": [
@@ -337,66 +426,66 @@
         "ボールと一緒に通れば1点。"
       ],
       "show": true,
-      "start": 22.107,
-      "end": 23.564
+      "start": 30.215,
+      "end": 31.672
     },
     {
-      "sentence": 8,
+      "sentence": 10,
       "scene": "win",
       "text": "30秒で",
       "lines": [
         "30秒で"
       ],
       "show": false,
-      "start": 23.987,
-      "end": 24.761
+      "start": 32.095,
+      "end": 32.869
     },
     {
-      "sentence": 8,
+      "sentence": 10,
       "scene": "win",
       "text": "得点が多い方の勝ち。",
       "lines": [
         "得点が多い方の勝ち。"
       ],
       "show": false,
-      "start": 24.761,
-      "end": 26.079
+      "start": 32.869,
+      "end": 34.187
     },
     {
-      "sentence": 9,
+      "sentence": 11,
       "scene": "talk",
       "text": "「相手が寄ったとき、",
       "lines": [
         "「相手が寄ったとき、"
       ],
       "show": false,
-      "start": 27.402,
-      "end": 28.934
+      "start": 35.11,
+      "end": 36.642
     },
     {
-      "sentence": 9,
+      "sentence": 11,
       "scene": "talk",
       "text": "どっちが空いた？」",
       "lines": [
         "どっちが空いた？」"
       ],
       "show": false,
-      "start": 28.934,
-      "end": 29.702
+      "start": 36.642,
+      "end": 37.41
     },
     {
-      "sentence": 10,
+      "sentence": 12,
       "scene": "talk",
       "text": "返答のあと、",
       "lines": [
         "返答のあと、"
       ],
       "show": true,
-      "start": 29.931,
-      "end": 31.04
+      "start": 37.639,
+      "end": 38.748
     },
     {
-      "sentence": 10,
+      "sentence": 12,
       "scene": "talk",
       "text": "方向転換の前に相手を見たかを聞く。",
       "lines": [
@@ -404,44 +493,44 @@
         "相手を見たかを聞く。"
       ],
       "show": true,
-      "start": 31.04,
-      "end": 33.133
+      "start": 38.748,
+      "end": 40.841
     },
     {
-      "sentence": 11,
+      "sentence": 13,
       "scene": "talk",
       "text": "守備で奪った子には",
       "lines": [
         "守備で奪った子には"
       ],
       "show": true,
-      "start": 33.355,
-      "end": 34.864
+      "start": 41.063,
+      "end": 42.572
     },
     {
-      "sentence": 11,
+      "sentence": 13,
       "scene": "talk",
       "text": "「奪ったあと、",
       "lines": [
         "「奪ったあと、"
       ],
       "show": false,
-      "start": 34.864,
-      "end": 35.872
+      "start": 42.572,
+      "end": 43.58
     },
     {
-      "sentence": 11,
+      "sentence": 13,
       "scene": "talk",
       "text": "どこが空いた？」",
       "lines": [
         "どこが空いた？」"
       ],
       "show": false,
-      "start": 35.872,
-      "end": 36.512
+      "start": 43.58,
+      "end": 44.22
     },
     {
-      "sentence": 12,
+      "sentence": 14,
       "scene": "level",
       "text": "門が安定して通れるようになったら、",
       "lines": [
@@ -449,30 +538,30 @@
         "通れるようになったら、"
       ],
       "show": true,
-      "start": 36.937,
-      "end": 39.155
+      "start": 44.645,
+      "end": 46.863
     },
     {
-      "sentence": 12,
+      "sentence": 14,
       "scene": "level",
       "text": "攻撃用の門の幅を",
       "lines": [
         "攻撃用の門の幅を"
       ],
       "show": false,
-      "start": 39.155,
-      "end": 40.376
+      "start": 46.863,
+      "end": 48.084
     },
     {
-      "sentence": 12,
+      "sentence": 14,
       "scene": "level",
       "text": "少し狭くする。",
       "lines": [
         "少し狭くする。"
       ],
       "show": false,
-      "start": 40.376,
-      "end": 41.131
+      "start": 48.084,
+      "end": 48.839
     }
   ],
   "warnings": []

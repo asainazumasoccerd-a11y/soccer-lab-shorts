@@ -20,7 +20,8 @@ const LBLUE = '#7FA8FF';
 const MARKS: Marks = [
   [/空いた左|空いた/g, C.emerald],
   [/カウンター用の門/g, C.coral],
-  [/相手を見たか/g, C.yellow],
+  [/相手を見たか|相手を見て/g, C.yellow],
+  [/まっすぐ進んで/g, C.coral],
 ];
 
 const cue = (contains: string, offset = 0, n = 0) => {
@@ -52,9 +53,13 @@ const LVL0 = scene('level').start;
 const END = T.sentences[T.sentences.length - 1].end;
 const RESET = 0.5;
 
-// フック：相手が正面に寄ってきたのに直進 → 取られる
-const H_STEAL = 1.5;
-const H_ALT = cue('相手の逆', -0.05);
+// 冒頭の説明（試合での失敗 → この練習のねらい）：相手が正面に寄ってきたのに直進 → 取られる → 空いた逆へ
+const WHY0 = scene('why').start;
+const FAIL0 = cue('正面に来た相手に');
+const H_STEAL = cue('ボールを取られる', 0.05);
+const PURP = cue('この練習のねらいは');
+const SEE = cue('相手を見て、');
+const H_ALT = cue('空いた逆へ運ぶ', -0.1);
 // 配置
 const G_LR = [cue('攻撃側の正面に', 1.15), cue('攻撃側の正面に', 1.45)];
 const START_TAG = cue('スタート側の中央に');
@@ -82,8 +87,9 @@ const NARROW = cue('攻撃用の門の幅を');
 
 const D_PUSHED: Pos = { x: 645, y: 1000 };
 const A_SEGS: Seg[] = [
-  // フック：直進
-  [0.35, 1.1, { x: 495, y: 1075 }],
+  // 冒頭の説明：直進
+  [FAIL0 + 0.2, 1.8, { x: 495, y: 1075 }],
+  [PURP + 0.05, RESET, { x: 495, y: 1180 }],
   [SET0 + 0.05, RESET, HOME_A],
   // 攻撃の1点：空いた左へ
   [A_CUT, 1.3, { x: 268, y: 865 }, { x: 330, y: 1180 }],
@@ -101,7 +107,8 @@ const A_SEGS: Seg[] = [
   [L_RUN + 1.2, 0.45, { x: 250, y: 695 }],
 ];
 const D_SEGS: Seg[] = [
-  [0.55, 0.9, { x: 520, y: 1012 }],
+  [FAIL0 + 0.3, 1.5, { x: 520, y: 1012 }],
+  [PURP + 0.05, RESET, { x: 548, y: 1000 }],
   [SET0 + 0.05, RESET, HOME_D],
   [D_RIGHT, 0.6, D_PUSHED],
   [A_CUT + 0.3, 1.1, { x: 470, y: 930 }],
@@ -121,7 +128,7 @@ const GOAL2 = crossTime(HOME_D, D_SEGS, COUNTER_Y, D_RUN, D_RUN + 2.4);
 const GOAL3 = crossTime(HOME_A, A_SEGS, GATE_Y, L_RUN, L_RUN + 2);
 
 // ボールの持ち主：0=攻撃 1=守備（切り替えは0.15秒）
-const OWN: [number, number][] = [[H_STEAL, 1], [SET0 + 0.05, 0], [STEAL2, 1], [TALK0 + 0.02, 0], [STOLE + 0.1, 1], [LVL0 + 0.02, 0]];
+const OWN: [number, number][] = [[H_STEAL, 1], [PURP + 0.05, 0], [STEAL2, 1], [TALK0 + 0.02, 0], [STOLE + 0.1, 1], [LVL0 + 0.02, 0]];
 const ownerU = (t: number) => {
   let u = 0;
   let prev = 0;
@@ -129,7 +136,7 @@ const ownerU = (t: number) => {
   return u;
 };
 // 選手の向き：移動中は進行方向（戻る動きを除く）、止まっているときは相手の方
-const RESETS = [SET0 + 0.05, HOW2 + 0.02, TALK0 + 0.02, LVL0 + 0.02];
+const RESETS = [PURP + 0.05, SET0 + 0.05, HOW2 + 0.02, TALK0 + 0.02, LVL0 + 0.02];
 const inReset = (t: number) => RESETS.some((r) => t >= r && t < r + RESET + 0.05);
 const facing = (t: number, me: Pos, other: Pos, p0: Pos, segs: Seg[]) => {
   const d = inReset(t) ? null : dirAt(t, p0, segs);
@@ -158,9 +165,9 @@ const Board: React.FC = () => {
   const hiCtrSetup = win(t, G_CTR, HOW0) * 0.6;
 
   // フック
-  const hookX = win(t, H_STEAL + 0.05, SET0);
+  const hookX = win(t, H_STEAL + 0.05, PURP);
   const hookAlt = win(t, H_ALT, SET0);
-  const straightTag = win(t, 0.55, H_STEAL);
+  const straightTag = win(t, FAIL0 + 0.5, H_STEAL + 0.4);
   // 配置の札
   const tagGates = win(t, G_LR[1], HOW0);
   const tagStart = win(t, START_TAG, HOW0);
@@ -174,7 +181,7 @@ const Board: React.FC = () => {
   const tagChase = win(t, CONT + 1.4, WIN0);
   // 声かけ
   const qOn = win(t, ASK1, LOOK);
-  const gaze = win(t, LOOK, STOLE);
+  const gaze = Math.max(win(t, LOOK, STOLE), win(t, SEE, SET0));
   const tagLook = win(t, LOOK2, STOLE);
   const ctrArrow = win(t, ASK2B - 0.2, LVL0);
   const coachOn = t >= TALK0 - 0.1 && t < LVL0 + 0.25 ? Math.min(1, sp(TALK0 + 0.05)) * lin(t, LVL0, LVL0 + 0.25, 1, 0) : 0;
@@ -194,16 +201,16 @@ const Board: React.FC = () => {
         <Gate x={GATE_R} y={GATE_Y} half={half} color={C.emerald} on={gR} hi={hiSetup} />
         <Gate x={GATE_C} y={COUNTER_Y} color={C.coral} on={gC} hi={Math.max(hiC, hiCtrSetup)} />
         {/* 軌跡 */}
-        <Trail p0={HOME_A} segs={A_SEGS} from={0.35} to={Math.min(t, 1.45)} color={C.mute} opacity={win(t, 0.35, SET0)} />
+        <Trail p0={HOME_A} segs={A_SEGS} from={FAIL0 + 0.2} to={Math.min(t, FAIL0 + 2.0)} color={C.coral} opacity={win(t, FAIL0 + 0.2, PURP)} />
         <Trail p0={HOME_A} segs={A_SEGS} from={A_CUT} to={Math.min(t, A_CUT + 1.8)} color={C.yellow} opacity={win(t, A_CUT, HOW2)} />
         <Trail p0={HOME_D} segs={D_SEGS} from={D_RUN} to={Math.min(t, D_RUN + 2.3)} color={LBLUE} opacity={win(t, D_RUN, WIN0)} />
         <Trail p0={HOME_A} segs={A_SEGS} from={L_RUN} to={Math.min(t, L_RUN + 1.65)} color={C.yellow} opacity={win(t, L_RUN, END + 3)} />
         {/* フック：逆（空いた側）への曲線 */}
         {hookAlt > 0 && (
           <g opacity={hookAlt}>
-            <path d="M 470 1060 Q 300 1040 290 860" fill="none" stroke={C.yellow} strokeWidth={9} strokeDasharray="18 12" strokeLinecap="round"
+            <path d="M 468 1165 Q 300 1150 290 900" fill="none" stroke={C.yellow} strokeWidth={9} strokeDasharray="18 12" strokeLinecap="round"
               strokeDashoffset={0} pathLength={1} style={{ strokeDasharray: `${lin(t, H_ALT, H_ALT + 0.45)} 1` }} />
-            <path d="M 290 838 L 272 874 L 308 874 Z" fill={C.yellow} opacity={lin(t, H_ALT + 0.35, H_ALT + 0.45)} />
+            <path d="M 290 878 L 272 914 L 308 914 Z" fill={C.yellow} opacity={lin(t, H_ALT + 0.35, H_ALT + 0.45)} />
           </g>
         )}
         {/* 守備が読む矢印 */}
@@ -220,8 +227,8 @@ const Board: React.FC = () => {
         <PlusOne p={{ x: GATE_L + 140, y: GATE_Y - 10 }} team="yellow" u={lin(t, GOAL1, GOAL1 + 1.3)} />
         <PlusOne p={{ x: GATE_C + 160, y: COUNTER_Y - 30 }} team="blue" u={lin(t, GOAL2, GOAL2 + 1.3)} />
         {/* 札 */}
-        <Tag p={{ x: 640, y: 1170 }} text="直進" on={straightTag} color={C.mute} size={32} />
-        <Tag p={{ x: 330, y: 960 }} text="逆" on={hookAlt} color={C.yellow} size={44} />
+        <Tag p={{ x: 640, y: 1170 }} text="まっすぐ" on={straightTag} color={C.coral} size={32} />
+        <Tag p={{ x: 335, y: 1040 }} text="逆" on={hookAlt} color={C.yellow} size={44} />
         <Tag p={{ x: GATE_L, y: GATE_Y + 64 }} text="攻撃の門" on={tagGates} color={C.emerald} size={30} />
         <Tag p={{ x: GATE_R, y: GATE_Y + 64 }} text="攻撃の門" on={tagGates} color={C.emerald} size={30} />
         <Tag p={{ x: 225, y: 1220 }} text="スタート" on={tagStart} color={C.white} size={30} />
@@ -320,6 +327,36 @@ const Hook: React.FC = () => {
           <Txt size={150} color={C.yellow} stroke={14}>相手の逆</Txt>
         </div>
       </Abs>
+    </AbsoluteFill>
+  );
+};
+
+const Why: React.FC = () => {
+  const { t } = useT();
+  const sp = useSpring();
+  const op = useSceneOpacity('why');
+  const c1 = sp(WHY0 + 0.1, 'thud');
+  const c2 = sp(PURP - 0.05, 'thud');
+  const dim1 = lin(t, PURP - 0.05, PURP + 0.25, 1, 0.45);
+  return (
+    <AbsoluteFill style={{ opacity: op }}>
+      <Abs y={SAFE.top + 10}>
+        <div style={{ transform: `scale(${c1})`, transformOrigin: 'left center', opacity: dim1 }}>
+          <Chip bg={C.coral} color={C.white} size={56}>試合でよくある失敗</Chip>
+        </div>
+      </Abs>
+      {t >= PURP - 0.05 && (
+        <>
+          <Abs y={SAFE.top + 104} x={SAFE.left + 40}>
+            <Txt size={56} color={C.mute} style={{ opacity: Math.min(1, c2) }}>↓</Txt>
+          </Abs>
+          <Abs y={SAFE.top + 178}>
+            <div style={{ transform: `scale(${c2})`, transformOrigin: 'left center' }}>
+              <Chip bg={C.emerald} size={56}>この練習のねらい</Chip>
+            </div>
+          </Abs>
+        </>
+      )}
     </AbsoluteFill>
   );
 };
@@ -438,6 +475,7 @@ export const SideGate: React.FC = () => {
       <Board />
       <Score />
       {vis('hook') && <Hook />}
+      {vis('why') && <Why />}
       {vis('setup') && <Setup />}
       {vis('how') && <How />}
       {vis('how2') && <How2 />}
