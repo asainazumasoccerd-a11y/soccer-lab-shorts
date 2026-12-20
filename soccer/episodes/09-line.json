@@ -1,0 +1,147 @@
+{
+  "id": "09-line",
+  "title": "このボール、もう出た？ライン判定の見方",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2,
+    "dur": 0.5,
+    "gapAfter": 0.3,
+    "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.25,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    {
+      "scene": "hook",
+      "text": "ラインにかかってたら、まだ中です。",
+      "subs": [
+        {
+          "text": "ラインにかかってたら、",
+          "show": false
+        },
+        {
+          "text": "まだ中です。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "question",
+      "text": "このボール、もう出たと思いますか？",
+      "preGap": 0.3,
+      "subs": [
+        {
+          "text": "このボール、",
+          "show": false
+        },
+        {
+          "text": "もう出たと思いますか？",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "axis",
+      "text": "見るのは、ボールの全体がラインを越えたかどうかです。",
+      "preGap": 0.4,
+      "subs": [
+        {
+          "text": "見るのは、"
+        },
+        {
+          "text": "ボールの全体が",
+          "lines": [
+            "ボールの全体が"
+          ]
+        },
+        {
+          "text": "ラインを越えたかどうかです。",
+          "lines": [
+            "ラインを越えたか",
+            "どうかです。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "inplay",
+      "text": "一部でもライン上にかかっていれば、まだインプレーです。",
+      "preGap": 1.3,
+      "subs": [
+        {
+          "text": "一部でもライン上に",
+          "lines": [
+            "一部でもライン上に"
+          ]
+        },
+        {
+          "text": "かかっていれば、"
+        },
+        {
+          "text": "まだインプレーです。"
+        }
+      ]
+    },
+    {
+      "scene": "air",
+      "text": "空中でも同じです。真上から見て、全体が越えたかで決まります。",
+      "preGap": 0.2,
+      "subs": [
+        {
+          "text": "空中でも同じです。",
+          "show": false
+        },
+        {
+          "text": "真上から見て、"
+        },
+        {
+          "text": "全体が越えたかで決まります。",
+          "lines": [
+            "全体が越えたかで",
+            "決まります。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "feet",
+      "text": "選手の足が外に出ていても、ボールが中ならプレーは続きます。",
+      "preGap": 0.5,
+      "subs": [
+        {
+          "text": "選手の足が外に出ていても、",
+          "lines": [
+            "選手の足が",
+            "外に出ていても、"
+          ]
+        },
+        {
+          "text": "ボールが中なら"
+        },
+        {
+          "text": "プレーは続きます。"
+        }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "まとめると、ライン判定はボールの全体です。",
+      "preGap": 0.5,
+      "subs": [
+        {
+          "text": "まとめると、",
+          "show": false
+        },
+        {
+          "text": "ライン判定はボールの全体です。",
+          "show": false
+        }
+      ]
+    }
+  ]
+}
