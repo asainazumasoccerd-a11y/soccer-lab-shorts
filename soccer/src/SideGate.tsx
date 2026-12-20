@@ -57,8 +57,7 @@ const RESET = 0.5;
 const WHY0 = scene('why').start;
 const M_FWD = cue('前に運ぶとき');
 const M_RUSH = cue('正面の相手に突っ込み');
-const M_FOOT = cue('足を出されて取られ');
-const M_STEAL = M_FOOT + 0.75;
+const M_STEAL = cue('取られ、', 0.05);
 const M_BACK = cue('攻め返される');
 const M_REAL = cue('横にスペースがあり');
 const M_THERE = cue('そこへ運べば');
@@ -247,21 +246,21 @@ const M_SPACE = { x: 205, y: 900, w: 215, h: 250 }; // 左の空いたスペー�
 const M_RW = M_REAL - 0.05; // 巻き戻し
 const Y1_SEGS: Seg[] = [
   [M_FWD, 1.1, { x: 495, y: 1190 }],
-  [M_RUSH, 1.1, { x: 495, y: 1115 }],
-  [M_BACK + 0.1, 0.9, { x: 470, y: 1180 }],
+  [M_RUSH, 1.1, { x: 495, y: 1140 }],
+  [M_BACK + 0.1, 0.9, { x: 455, y: 1185 }],
   [M_RW, 0.45, { x: 495, y: 1160 }],
 ];
 const B1_SEGS: Seg[] = [
-  [M_RUSH + 0.3, 0.9, { x: 505, y: 1052 }],
-  [M_BACK - 0.1, 0.85, { x: 625, y: 1320 }, { x: 640, y: 1150 }],
-  [M_RW, 0.45, { x: 540, y: 1040 }], // 巻き戻した場面では、相手はやや右（中央寄り）に立っている
+  [M_RUSH + 0.3, 0.9, { x: 505, y: 1050 }],
+  [M_BACK - 0.1, 0.85, { x: 625, y: 1320 }, { x: 700, y: 1110 }],
+  [M_RW, 0.45, { x: 560, y: 1010 }], // 巻き戻した場面では、相手はやや右（中央寄り）に立っている
 ];
 // その他の選手（動きは攻め返しのときだけ）
 const M_OTHERS: { team: 'yellow' | 'blue'; p0: Pos; segs: Seg[]; gk?: boolean }[] = [
   { team: 'yellow', p0: { x: 290, y: 1335 }, segs: [] },
-  { team: 'yellow', p0: { x: 800, y: 1110 }, segs: [[M_BACK + 0.2, 1.0, { x: 790, y: 1200 }], [M_RW, 0.45, { x: 800, y: 1110 }]] },
+  { team: 'yellow', p0: { x: 800, y: 1110 }, segs: [[M_BACK + 0.2, 1.0, { x: 840, y: 1170 }], [M_RW, 0.45, { x: 800, y: 1110 }]] },
   { team: 'yellow', p0: { x: 640, y: 880 }, segs: [] },
-  { team: 'blue', p0: { x: 720, y: 975 }, segs: [[M_BACK, 0.85, { x: 760, y: 1240 }], [M_RW, 0.45, { x: 720, y: 975 }]] },
+  { team: 'blue', p0: { x: 720, y: 975 }, segs: [[M_BACK, 0.85, { x: 720, y: 1250 }], [M_RW, 0.45, { x: 720, y: 975 }]] },
   { team: 'blue', p0: { x: 610, y: 790 }, segs: [] },
   { team: 'blue', p0: { x: 395, y: 775 }, segs: [] },
   { team: 'blue', p0: { x: 495, y: 712 }, segs: [], gk: true },
@@ -312,8 +311,8 @@ const MatchBoard: React.FC = () => {
   // 失敗の場面
   const dirTag = win(t, M_FWD, M_RUSH, 0.3);
   const rushTrail = win(t, M_FWD, M_RW, 0.2);
-  const frontRing = win(t, M_RUSH, M_RW, 0.2);
-  const foot = win(t, M_FOOT, M_STEAL + 0.4, 0.15);
+  // 正面の相手の輪と札は、ぶつかる前（味方が近づく前）に消す
+  const frontRing = win(t, M_RUSH, M_RUSH + 0.85, 0.2);
   const steal = t >= M_STEAL && t < M_RW + 0.2 ? Math.min(1, sp(M_STEAL)) * lin(t, M_RW, M_RW + 0.2, 1, 0) : 0;
   const back = win(t, M_BACK, M_RW, 0.2);
   // 本当は：横のスペース
@@ -366,25 +365,18 @@ const MatchBoard: React.FC = () => {
             </g>
           );
         })}
-        {frontRing > 0 && <circle cx={b1.x} cy={b1.y} r={52} fill="none" stroke={C.coral} strokeWidth={6} opacity={frontRing * (t < M_RW ? 1 : 0)} />}
+        {frontRing > 0 && <circle cx={b1.x} cy={b1.y} r={52} fill="none" stroke={C.coral} strokeWidth={6} opacity={frontRing} />}
         <Player p={b1} team="blue" dir={b1Dir} />
         <Player p={y1} team="yellow" dir={y1Dir} dirHi={gazeM} />
-        {/* 足を出す */}
-        {foot > 0 && (
-          <g opacity={foot}>
-            <line x1={b1.x - 8} y1={b1.y + 30} x2={b1.x - 18} y2={b1.y + 66} stroke={C.coral} strokeWidth={12} strokeLinecap="round" />
-          </g>
-        )}
         <Ball p={ball} />
-        <Stamp ok={false} x={y1.x + 90} y={y1.y + 10} r={42} p={steal} />
+        <Stamp ok={false} x={395} y={1095} r={42} p={steal} />
         {/* 札 */}
         <Tag p={{ x: 640, y: 1290 }} text="前へ運ぶ" on={dirTag} color={C.white} size={30} />
-        <Tag p={{ x: M_B1.x + 150, y: M_B1.y - 20 }} text="正面の相手" on={frontRing * (t < M_FOOT ? 1 : 0)} color={C.coral} size={30} />
-        <Tag p={{ x: M_B1.x + 150, y: M_B1.y - 20 }} text="足を出す" on={win(t, M_FOOT, M_BACK, 0.15)} color={C.coral} size={30} />
-        <Tag p={{ x: 760, y: 1360 }} text="攻め返される" on={back} color={C.coral} size={30} />
+        <Tag p={{ x: M_B1.x - 175, y: M_B1.y }} text="正面の相手" on={frontRing} color={C.coral} size={30} />
+        <Tag p={{ x: 800, y: 1352 }} text="攻め返される" on={back} color={C.coral} size={30} />
         <Tag p={{ x: M_SPACE.x + M_SPACE.w / 2, y: M_SPACE.y + M_SPACE.h / 2 + 30 }} text="スペース" on={space * (1 - throughTag)} color={C.emerald} size={32} />
         <Tag p={{ x: 200, y: 815 }} text="抜けられた" on={throughTag} color={C.emerald} size={32} />
-        <Tag p={{ x: 300, y: 1060 }} text="逆" on={altTag} color={C.yellow} size={42} />
+        <Tag p={{ x: 250, y: 1065 }} text="逆" on={altTag} color={C.yellow} size={42} />
       </g>
     </svg>
   );
