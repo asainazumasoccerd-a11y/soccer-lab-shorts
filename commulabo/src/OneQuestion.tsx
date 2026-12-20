@@ -220,6 +220,16 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   // s2: 自分が出る → 「つい並べる」で空の吹き出し枠が3つ並ぶ
   const me = pop(t, S.s2.start - 0.2, 13);
   const frames = [0, 1, 2].map((i) => pop(t, Q.narabe + i * 0.15, 12));
+  // 「分からないことが多いと」: 自分のまわりに「？」が増える（並べ始めると消える）
+  const qm = [0, 1, 2, 3, 4].map((i) => pop(t, S.s2.start + 0.15 + i * 0.28, 11));
+  const qmOff = 1 - ease(t, Q.narabe - 0.1, 0.3);
+  const QM = [
+    {x: -150, y: 30, s: 90, r: -12},
+    {x: -60, y: -60, s: 70, r: 8},
+    {x: -250, y: -20, s: 80, r: 14},
+    {x: -260, y: 120, s: 64, r: -4},
+    {x: -130, y: 190, s: 110, r: 10},
+  ];
   // s3: 台詞に合わせて吹き出しが埋まる
   const fill = [S.s3.start - 0.05, Q.q2 - 0.05, Q.q3 - 0.05].map((c) => pop(t, c, 11));
   // s4: 相手に負担がのしかかり、答えが短くなる
@@ -235,6 +245,11 @@ const Scene: React.FC<{t: number}> = ({t}) => {
       {/* 自分（エメラルド） */}
       <div style={{position: 'absolute', left: SELF_X, top: 300 + (1 - me) * 40, opacity: clamp01(me * 2)}}>
         <Person color={C.emerald} size={0.6} />
+        {QM.map((m, i) => (
+          <div key={i} style={{position: 'absolute', left: 50 + m.x, top: m.y, fontSize: m.s, fontWeight: 900, color: i % 2 ? C.yellow : C.white, opacity: clamp01(qm[i] * 2) * qmOff * 0.9, transform: `scale(${0.4 + 0.6 * qm[i]}) rotate(${m.r}deg)`}}>
+            ？
+          </div>
+        ))}
       </div>
       {/* 質問の吹き出し3つ */}
       {QS.map((q, i) => (
