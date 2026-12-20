@@ -87,3 +87,16 @@
 - Remotion: `BeforeDeclineThumb`（サムネイル）, `BeforeDecline`（動画）… `src/BeforeDecline.tsx`
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 冒頭の一言、3択の行、まとめの一文、シリーズ表記・次回予告
 - 成果物: `out6/commulabo-before-declining-shorts.mp4`, `out6/thumbnail.png`, `out6/description.txt`, `out6/brief.md`
+
+## 7本目: 質問攻めにならない聞き返し
+
+1080×1920 / 30fps / 42.6秒 / -15.4 LUFS（TP -1.2 dBFS）
+
+```bash
+./render7.sh
+```
+- 構成: 答え先出し（0秒〜「聞き返しは1回に1つ」）→ 場面圧縮（質問の吹き出しが3つ並び、相手の答えが短くなる）→ 返し（1つに絞る→答えが返る→次の質問が決まる）→ 締め → シリーズ表記と次回予告
+- 台本 `script7.json`（文言変更禁止。読みだけ「1回」→いっかい、「1つ」→ひとつ、「#7」→だいななかい、「質問攻め」→しつもんぜめ。冒頭の1文のみ話速1.05、他は0.9）→ `public/narration7.wav`, `src/timeline7.json`
+- Remotion: `OneQuestionThumb`（サムネイル）, `OneQuestion`（動画）… `src/OneQuestion.tsx`
+- 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 冒頭文、3つの質問、「まず1つだけ聞いていいですか」「期限はどうなっていますか」、まとめの一文、シリーズ表記・次回予告
+- 成果物: `out7/commulabo-question-shorts.mp4`, `out7/thumbnail.png`, `out7/description.txt`, `out7/brief.md`

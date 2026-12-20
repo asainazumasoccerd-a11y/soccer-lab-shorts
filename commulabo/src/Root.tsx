@@ -5,6 +5,7 @@ import {Decline, DECLINE_FRAMES, DeclineThumb} from './Decline';
 import {Reply, REPLY_FRAMES, ReplyThumb} from './Reply';
 import {Explain, EXPLAIN_FRAMES, ExplainThumb} from './Explain';
 import {BeforeDecline, BEFORE_DECLINE_FRAMES, BeforeDeclineThumb} from './BeforeDecline';
+import {OneQuestion, ONE_QUESTION_FRAMES, OneQuestionThumb} from './OneQuestion';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -27,5 +28,8 @@ export const RemotionRoot = () => (
     {/* 6本目: 断る前に言う一言 */}
     <Composition id="BeforeDecline" component={BeforeDecline} durationInFrames={BEFORE_DECLINE_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="BeforeDeclineThumb" component={BeforeDeclineThumb} width={W} height={H} />
+    {/* 7本目: 質問攻めにならない聞き返し */}
+    <Composition id="OneQuestion" component={OneQuestion} durationInFrames={ONE_QUESTION_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="OneQuestionThumb" component={OneQuestionThumb} width={W} height={H} />
   </>
 );
