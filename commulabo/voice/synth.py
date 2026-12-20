@@ -81,7 +81,7 @@ def main():
     out = {"fps": 30, "sentences": [], "subs": [], "cues": {}}
     for s in cfg["sentences"]:
         q = syn.create_audio_query(yomi(s["text"]), sid)
-        q.speed_scale = cfg["speed_scale"]
+        q.speed_scale = s.get("speed_scale", cfg["speed_scale"])  # 文ごとの話速上書き（任意）
         q.pre_phoneme_length = cfg["pre_phoneme_length"]
         q.post_phoneme_length = cfg["post_phoneme_length"]
         wav = syn.synthesis(q, sid)

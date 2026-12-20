@@ -4,6 +4,7 @@ import {SmallTalk, SMALLTALK_FRAMES, SmallTalkThumb} from './SmallTalk';
 import {Decline, DECLINE_FRAMES, DeclineThumb} from './Decline';
 import {Reply, REPLY_FRAMES, ReplyThumb} from './Reply';
 import {Explain, EXPLAIN_FRAMES, ExplainThumb} from './Explain';
+import {BeforeDecline, BEFORE_DECLINE_FRAMES, BeforeDeclineThumb} from './BeforeDecline';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -23,5 +24,8 @@ export const RemotionRoot = () => (
     {/* 5本目: 説明が長い人の返し */}
     <Composition id="Explain" component={Explain} durationInFrames={EXPLAIN_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="ExplainThumb" component={ExplainThumb} width={W} height={H} />
+    {/* 6本目: 断る前に言う一言 */}
+    <Composition id="BeforeDecline" component={BeforeDecline} durationInFrames={BEFORE_DECLINE_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="BeforeDeclineThumb" component={BeforeDeclineThumb} width={W} height={H} />
   </>
 );

@@ -73,3 +73,17 @@
 - Remotion: `ExplainThumb`（サムネイル）, `Explain`（動画）… `src/Explain.tsx`
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 返しの一言、「で、結論は？」、まとめの一文、CTA、シリーズ表記・次回予告
 - 成果物: `out5/commulabo-explain-shorts.mp4`, `out5/thumbnail.png`, `out5/description.txt`, `out5/brief.md`
+
+## 6本目: 断る前に言う一言
+
+1080×1920 / 30fps / 45.1秒 / -15 LUFS
+
+```bash
+./render6.sh
+```
+- 構成: 答え先出し（0秒〜）→ 場面圧縮（即「できません」で扉が閉じる／分からないまま引き受けて期限を越える）→ 条件確認（「いつまでに」「どこまで」の箱が開く）→ 3択と条件を添えて断る → 締め → シリーズ表記と次回予告
+- 台本 `script6.json`（文言変更禁止。読みだけ「#6」→だいろっかい、「質問攻め」→しつもんぜめ。冒頭の1文のみ話速1.1、他は0.95）→ `public/narration6.wav`, `src/timeline6.json`
+- `voice/synth.py` に文ごとの話速上書き（`sentences[].speed_scale`、任意）を追加。1〜5本目の台本には影響なし
+- Remotion: `BeforeDeclineThumb`（サムネイル）, `BeforeDecline`（動画）… `src/BeforeDecline.tsx`
+- 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 冒頭の一言、3択の行、まとめの一文、シリーズ表記・次回予告
+- 成果物: `out6/commulabo-before-declining-shorts.mp4`, `out6/thumbnail.png`, `out6/description.txt`, `out6/brief.md`
