@@ -239,28 +239,40 @@ const Board: React.FC = () => {
 
 // ---------------- 冒頭：試合の平面図（相手ゴールが上、攻める方向は上） ----------------
 // 黄＝味方（ボールを持つのは Y1）、青＝相手。正面の相手 B1 にそのまま突っ込んで奪われ、攻め返される
-// → 巻き戻して、横（左）のスペースへ運べば抜けられた、を見せる
+// → 失敗の動きを逆再生（巻き戻し）して運ぶ前の位置に戻し、横（左）のスペースへ運べば抜けられた、を見せる
 const M_Y1: Pos = { x: 495, y: 1290 };
 const M_B1: Pos = { x: 505, y: 1040 };
 const M_SPACE = { x: 205, y: 900, w: 215, h: 250 }; // 左の空いたスペース
-const M_RW = M_REAL - 0.05; // 巻き戻し
+// 巻き戻し：効果音（synth.mjs が置いた rewind）と同じ区間。この間は時計を逆に進める
+const REW0 = T.sfx[0].start;
+const REW1 = T.sfx[0].end;
+const REW_TO = M_FWD - 0.1; // 運ぶ前まで戻す
+const easeIO = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+// 盤面の時計：巻き戻し中は REW0 → REW_TO へ逆に進む。REW1 以降は通常の時計（選手は REW1 で元の位置に置き直す）
+const mClock = (t: number) => (t < REW0 ? t : t < REW1 ? REW0 - (REW0 - REW_TO) * easeIO((t - REW0) / (REW1 - REW0)) : t);
+const M_RW = REW1;
+const Y1_RUN: Pos = { x: 310, y: 870 };
 const Y1_SEGS: Seg[] = [
   [M_FWD, 1.1, { x: 495, y: 1190 }],
   [M_RUSH, 1.1, { x: 495, y: 1140 }],
   [M_BACK + 0.1, 0.9, { x: 455, y: 1185 }],
-  [M_RW, 0.45, { x: 495, y: 1160 }],
+  [M_RW, 0.001, M_Y1],
+  [M_REAL, 0.9, { x: 495, y: 1180 }],
+  // ねらい：空いた逆へ運ぶ
+  [M_ALT, 1.3, Y1_RUN, { x: 300, y: 1140 }],
 ];
 const B1_SEGS: Seg[] = [
   [M_RUSH + 0.3, 0.9, { x: 505, y: 1050 }],
   [M_BACK - 0.1, 0.85, { x: 625, y: 1320 }, { x: 700, y: 1110 }],
-  [M_RW, 0.45, { x: 560, y: 1010 }], // 巻き戻した場面では、相手はやや右（中央寄り）に立っている
+  [M_RW, 0.001, M_B1],
+  [M_REAL + 0.1, 0.8, { x: 560, y: 1010 }], // やり直しの場面では、相手はやや右（中央寄り）に立っている
 ];
 // その他の選手（動きは攻め返しのときだけ）
 const M_OTHERS: { team: 'yellow' | 'blue'; p0: Pos; segs: Seg[]; gk?: boolean }[] = [
   { team: 'yellow', p0: { x: 290, y: 1335 }, segs: [] },
-  { team: 'yellow', p0: { x: 800, y: 1110 }, segs: [[M_BACK + 0.2, 1.0, { x: 840, y: 1170 }], [M_RW, 0.45, { x: 800, y: 1110 }]] },
+  { team: 'yellow', p0: { x: 800, y: 1110 }, segs: [[M_BACK + 0.2, 1.0, { x: 840, y: 1170 }], [M_RW, 0.001, { x: 800, y: 1110 }]] },
   { team: 'yellow', p0: { x: 640, y: 880 }, segs: [] },
-  { team: 'blue', p0: { x: 720, y: 975 }, segs: [[M_BACK, 0.85, { x: 720, y: 1250 }], [M_RW, 0.45, { x: 720, y: 975 }]] },
+  { team: 'blue', p0: { x: 720, y: 975 }, segs: [[M_BACK, 0.85, { x: 720, y: 1250 }], [M_RW, 0.001, { x: 720, y: 975 }]] },
   { team: 'blue', p0: { x: 610, y: 790 }, segs: [] },
   { team: 'blue', p0: { x: 395, y: 775 }, segs: [] },
   { team: 'blue', p0: { x: 495, y: 712 }, segs: [], gk: true },
@@ -271,9 +283,8 @@ const mOwnerU = (t: number) => {
   for (const [s0, o] of M_OWN) { if (t < s0) break; u = prev + (o - prev) * lin(t, s0, s0 + 0.15); prev = o; }
   return u;
 };
-const M_RESETS = [M_RW];
 const mFacing = (t: number, me: Pos, p0: Pos, segs: Seg[], still: number) => {
-  const d = M_RESETS.some((r) => t >= r && t < r + 0.5) ? null : dirAt(t, p0, segs);
+  const d = Math.abs(t - M_RW) < 0.1 ? null : dirAt(t, p0, segs);
   return d ?? still;
 };
 
@@ -301,33 +312,42 @@ const PitchLines: React.FC = () => {
 const MatchBoard: React.FC = () => {
   const { t } = useT();
   const sp = useSpring();
-  const y1 = posAt(t, M_Y1, Y1_SEGS), b1 = posAt(t, M_B1, B1_SEGS);
-  const y1Dir = mFacing(t, y1, M_Y1, Y1_SEGS, -90);
-  const b1Dir = mFacing(t, b1, M_B1, B1_SEGS, 90);
-  const u = mOwnerU(t);
+  const tm = mClock(t); // 盤面の時計（巻き戻し中は逆に進む）
+  const y1 = posAt(tm, M_Y1, Y1_SEGS), b1 = posAt(tm, M_B1, B1_SEGS);
+  const y1Dir = mFacing(tm, y1, M_Y1, Y1_SEGS, -90);
+  const b1Dir = mFacing(tm, b1, M_B1, B1_SEGS, 90);
+  const u = mOwnerU(tm);
   const by = ballOf(y1, y1Dir), bb = ballOf(b1, b1Dir);
   const ball = { x: by.x + (bb.x - by.x) * u, y: by.y + (bb.y - by.y) * u };
 
   // 失敗の場面
   const dirTag = win(t, M_FWD, M_RUSH, 0.3);
-  const rushTrail = win(t, M_FWD, M_RW, 0.2);
+  const gone = lin(t, REW1 - 0.12, REW1 + 0.05, 1, 0); // 失敗の跡は巻き戻しの終わりに消す
+  const rushTrail = t >= M_FWD ? gone : 0;
   // 正面の相手の輪と札は、ぶつかる前（味方が近づく前）に消す
   const frontRing = win(t, M_RUSH, M_RUSH + 0.85, 0.2);
-  const steal = t >= M_STEAL && t < M_RW + 0.2 ? Math.min(1, sp(M_STEAL)) * lin(t, M_RW, M_RW + 0.2, 1, 0) : 0;
-  const back = win(t, M_BACK, M_RW, 0.2);
+  const steal = tm >= M_STEAL && t < REW1 ? Math.min(1, sp(M_STEAL)) * lin(tm, M_STEAL, M_STEAL + 0.1) : 0;
+  const back = win(t, M_BACK, REW0, 0.15);
+  const backTrail = tm >= M_BACK - 0.1 ? gone : 0;
+  // 巻き戻しの表示
+  const rw = win(t, REW0, REW1 - 0.1, 0.12);
   // 本当は：横のスペース
   const space = win(t, M_REAL, SET0, 0.3);
   const spacePulse = 0.75 + 0.25 * Math.sin((t - M_REAL) * 5);
   const there = win(t, M_THERE, SET0, 0.2);
   const throughTag = win(t, M_THROUGH, SET0, 0.25);
   // ねらい
-  const gazeM = win(t, SEE, SET0, 0.2);
+  const gazeM = win(t, SEE, M_ALT, 0.2);
   const altTag = win(t, M_ALT, SET0, 0.25);
 
   const on = lin(t, SET0 - 0.15, SET0 + 0.35, 1, 0) * lin(t, 0, 0.3);
   if (on <= 0.001) return null;
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{
+      position: 'absolute', inset: 0,
+      filter: rw > 0 ? `saturate(${1 - 0.55 * rw}) hue-rotate(${-28 * rw}deg) brightness(${1 - 0.06 * rw})` : undefined,
+      transform: rw > 0 ? `translateX(${Math.sin(t * 95) * 3 * rw}px)` : undefined,
+    }}>
       <g opacity={on}>
         <PitchLines />
         {/* 攻める方向 */}
@@ -342,13 +362,13 @@ const MatchBoard: React.FC = () => {
             fill={C.emerald} fillOpacity={0.22 * spacePulse * space} stroke={C.emerald} strokeWidth={6} strokeDasharray="16 10" opacity={space} />
         )}
         {/* 突っ込んだ軌跡 */}
-        <Trail p0={M_Y1} segs={Y1_SEGS} from={M_FWD} to={Math.min(t, M_RUSH + 1.1)} color={C.coral} opacity={rushTrail} />
+        <Trail p0={M_Y1} segs={Y1_SEGS} from={M_FWD} to={Math.min(tm, M_RUSH + 1.1)} color={C.coral} opacity={rushTrail} />
         {/* 攻め返し */}
-        <Trail p0={M_B1} segs={B1_SEGS} from={M_BACK - 0.1} to={Math.min(t, M_BACK + 0.75)} color={C.coral} opacity={back} />
+        <Trail p0={M_B1} segs={B1_SEGS} from={M_BACK - 0.1} to={Math.min(tm, M_BACK + 0.75)} color={C.coral} opacity={backTrail} />
         {/* そこへ運べば：空いた側への曲線 */}
         {there > 0 && (
           <g opacity={there}>
-            <path d="M 470 1140 Q 300 1110 310 880" fill="none" stroke={C.yellow} strokeWidth={10} strokeLinecap="round"
+            <path d="M 470 1165 Q 300 1140 310 880" fill="none" stroke={C.yellow} strokeWidth={10} strokeLinecap="round"
               pathLength={1} style={{ strokeDasharray: `${lin(t, M_THERE, M_THERE + 0.6)} 1` }} />
             <path d="M 310 852 L 291 892 L 330 892 Z" fill={C.yellow} opacity={lin(t, M_THERE + 0.5, M_THERE + 0.6)} />
           </g>
@@ -356,8 +376,8 @@ const MatchBoard: React.FC = () => {
         <Arrow from={y1} to={b1} draw={gazeM} color={C.yellow} opacity={gazeM} r0={50} r1={50} width={7} />
         {/* 選手 */}
         {M_OTHERS.map((o, i) => {
-          const p = posAt(t, o.p0, o.segs);
-          const d = dirAt(t, o.p0, o.segs) ?? (o.team === 'yellow' ? -90 : 90);
+          const p = posAt(tm, o.p0, o.segs);
+          const d = (Math.abs(tm - M_RW) < 0.1 ? null : dirAt(tm, o.p0, o.segs)) ?? (o.team === 'yellow' ? -90 : 90);
           return (
             <g key={i}>
               <Player p={p} team={o.team} dir={d} r={30} opacity={0.9} />
@@ -378,6 +398,28 @@ const MatchBoard: React.FC = () => {
         <Tag p={{ x: 200, y: 815 }} text="抜けられた" on={throughTag} color={C.emerald} size={32} />
         <Tag p={{ x: 250, y: 1065 }} text="逆" on={altTag} color={C.yellow} size={42} />
       </g>
+      {/* 巻き戻し中：走査線と「⏪ 巻き戻し」の札（記号は図形で描く） */}
+      {rw > 0 && (
+        <g opacity={rw * on}>
+          <clipPath id="mb-clip"><rect x={70} y={660} width={850} height={740} rx={24} /></clipPath>
+          <g clipPath="url(#mb-clip)">
+            <rect x={70} y={660} width={850} height={740} fill="#3D7BFF" opacity={0.1} />
+            {Array.from({ length: 62 }, (_, i) => (
+              <rect key={i} x={70} y={660 + ((i * 12 + (t * 240) % 12) % 744)} width={850} height={3} fill={C.white} opacity={0.07} />
+            ))}
+            <rect x={70} y={660 + ((t * 900) % 740)} width={850} height={18} fill={C.white} opacity={0.12} />
+          </g>
+          <rect x={70} y={660} width={850} height={740} rx={24} fill="none" stroke={C.white} strokeWidth={6} opacity={0.8} />
+          <g transform="translate(110 696)">
+            <rect width={262} height={66} rx={33} fill={C.navy} stroke={C.white} strokeWidth={4} />
+            <g fill={C.white} opacity={0.6 + 0.4 * Math.abs(Math.sin(t * 9))}>
+              <path d="M 52 33 L 76 17 L 76 49 Z" />
+              <path d="M 28 33 L 52 17 L 52 49 Z" />
+            </g>
+            <text x={92} y={45} fontFamily="NotoSansJP" fontWeight={900} fontSize={34} fill={C.white}>巻き戻し</text>
+          </g>
+        </g>
+      )}
     </svg>
   );
 };

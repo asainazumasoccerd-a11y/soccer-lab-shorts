@@ -115,6 +115,27 @@ function whistleFromFile(file, rate, dur) {
   return out.map((v) => v / peak);
 }
 let whistleInfo = null;
+
+// ---- 効果音（コード生成のみ）。ep.sfx: [{ type: 'rewind', before: 文番号, lead: 前の文の終わりからの秒, dur, peakDb }] ----
+// rewind：テープの巻き戻し風。1.0→3.2kHz へ上がるさえずり（約22Hzで細かく途切れる）＋少量のノイズ。立ち上がり・減衰は短く
+function rewindSamples(rate, dur) {
+  const n = Math.round(dur * rate);
+  const out = new Float64Array(n);
+  let ph = 0, seed = 7, lp = 0;
+  const noise = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff * 2 - 1; };
+  for (let i = 0; i < n; i++) {
+    const t = i / rate, u = t / dur;
+    const f = 1000 * Math.pow(3.2, u) * (1 + 0.06 * Math.sin(2 * Math.PI * 9 * t));
+    ph += 2 * Math.PI * f / rate;
+    const chop = 0.55 + 0.45 * Math.sign(Math.sin(2 * Math.PI * 22 * t));
+    lp += 0.08 * (noise() - lp);
+    const env = Math.min(1, t / 0.03) * Math.min(1, (dur - t) / 0.12);
+    out[i] = (0.8 * Math.sin(ph) + 0.25 * Math.sin(ph * 2.01) + 0.35 * lp) * chop * env;
+  }
+  const peak = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  return out.map((v) => v / peak);
+}
+const sfxPlaced = [];
 const W = ep.whistle === false ? null : { lead: 0.2, dur: 0.6, gapAfter: 0.3, peakDb: -3, ...(typeof ep.whistle === 'object' ? ep.whistle : {}) };
 let whistle = null;
 const warnings = [];
@@ -139,6 +160,11 @@ for (let i = 0; i < ep.sentences.length; i++) {
     }
   }
 
+  // 効果音：前の文の終わり＋lead から dur 秒（この文の前の間の中に置き、ナレーションと重ねない）
+  for (const fx of (ep.sfx || []).filter((x) => x.before === i)) {
+    const st = cursor + fx.lead;
+    sfxPlaced.push({ ...fx, start: +st.toFixed(3), end: +(st + fx.dur).toFixed(3) });
+  }
   // 文の前の間
   let gap = i === 0 ? ep.leadIn : (ep.sentences[i - 1].scene === s.scene ? ep.gapInScene : ep.gapBetweenScenes);
   gap += s.preGap || 0;
@@ -183,8 +209,14 @@ const measureI = (f) => {
 };
 // ホイッスルを最終音声（48kHz）に最大 peakDb で書き込む
 const putWhistle = (file) => {
-  if (!whistle) return;
   const w = parseWav(fs.readFileSync(file));
+  for (const fx of sfxPlaced) {
+    const smp = rewindSamples(w.rate, fx.dur);
+    const amp = Math.pow(10, fx.peakDb / 20) * 32767;
+    const off = Math.round(fx.start * w.rate);
+    smp.forEach((v, k) => w.pcm.writeInt16LE(Math.round(v * amp), (off + k) * 2));
+  }
+  if (!whistle) { writeWav(file, w.rate, w.pcm); return; }
   const smp = W.file ? whistleFromFile(W.file, w.rate, W.dur) : whistleSamples(w.rate, W.dur);
   const amp = Math.pow(10, W.peakDb / 20) * 32767;
   const off = Math.round(W.lead * w.rate);
@@ -216,7 +248,7 @@ sceneOrder.forEach((id, n) => {
 sceneOrder.forEach((id, n) => { scenes[id].end = n === sceneOrder.length - 1 ? +totalSec.toFixed(3) : scenes[sceneOrder[n + 1]].start; });
 
 if (whistle && whistleInfo) Object.assign(whistle, whistleInfo);
-const timing = { id: ep.id, title: ep.title, audio: `voice/${ep.id}.wav`, duration: +totalSec.toFixed(3), whistle, sceneOrder, scenes, sentences, subs, warnings };
+const timing = { id: ep.id, title: ep.title, audio: `voice/${ep.id}.wav`, duration: +totalSec.toFixed(3), whistle, sfx: sfxPlaced, sceneOrder, scenes, sentences, subs, warnings };
 fs.writeFileSync(path.join(outTiming, `${ep.id}.json`), JSON.stringify(timing, null, 2) + '\n');
 console.log(`total ${totalSec.toFixed(2)}s`);
 if (warnings.length) console.warn(warnings.join('\n'));
