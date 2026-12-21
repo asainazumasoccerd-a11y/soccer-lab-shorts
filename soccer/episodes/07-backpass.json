@@ -1,0 +1,181 @@
+{
+  "id": "07-backpass",
+  "title": "バックパス、キーパーは手で取れる？",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2,
+    "dur": 0.5,
+    "gapAfter": 0.3,
+    "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.25,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    {
+      "scene": "hook",
+      "text": "味方からのバックパス、キーパーは手で取れる？",
+      "subs": [
+        {
+          "text": "味方からのバックパス、",
+          "show": false
+        },
+        {
+          "text": "キーパーは手で取れる？",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "answer",
+      "text": "答えは、取れません。",
+      "subs": [
+        {
+          "text": "答えは、",
+          "show": false
+        },
+        {
+          "text": "取れません。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "answer",
+      "text": "味方が意図的にキックしたボールを、キーパーが手や腕で触ると反則です。",
+      "subs": [
+        {
+          "text": "味方が意図的にキックしたボールを、",
+          "lines": [
+            "味方が意図的に",
+            "キックしたボールを、"
+          ]
+        },
+        {
+          "text": "キーパーが手や腕で触ると"
+        },
+        {
+          "text": "反則です。"
+        }
+      ]
+    },
+    {
+      "scene": "ok",
+      "text": "ただし、全部がダメなわけではありません。",
+      "preGap": 1.6,
+      "subs": [
+        {
+          "text": "ただし、"
+        },
+        {
+          "text": "全部がダメなわけではありません。",
+          "lines": [
+            "全部がダメな",
+            "わけではありません。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "ok",
+      "text": "相手のシュートや、味方に当たって跳ねたボールは、手で取れます。",
+      "subs": [
+        {
+          "text": "相手のシュートや、"
+        },
+        {
+          "text": "味方に当たって跳ねたボールは、",
+          "lines": [
+            "味方に当たって",
+            "跳ねたボールは、"
+          ]
+        },
+        {
+          "text": "手で取れます。"
+        }
+      ],
+      "preGap": 0.1
+    },
+    {
+      "scene": "axis",
+      "text": "見るのは一つです。",
+      "subs": [
+        {
+          "text": "見るのは一つです。"
+        }
+      ]
+    },
+    {
+      "scene": "axis",
+      "text": "味方が意図的に蹴ったかどうか。",
+      "subs": [
+        {
+          "text": "味方が意図的に",
+          "show": false
+        },
+        {
+          "text": "蹴ったかどうか。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "throw",
+      "text": "味方のスローインを直接受けて、手で触るのも反則です。",
+      "subs": [
+        {
+          "text": "味方のスローインを直接受けて、",
+          "lines": [
+            "味方のスローインを",
+            "直接受けて、"
+          ]
+        },
+        {
+          "text": "手で触るのも反則です。"
+        }
+      ],
+      "preGap": 0.4
+    },
+    {
+      "scene": "ifk",
+      "text": "反則したら、相手チームの間接フリーキックになります。",
+      "subs": [
+        {
+          "text": "反則したら、"
+        },
+        {
+          "text": "相手チームの間接フリーキックになります。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "バックパスは足で受ける。",
+      "subs": [
+        {
+          "text": "バックパスは足で受ける。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "手で取れるのは、意図的なキックじゃないときです。",
+      "subs": [
+        {
+          "text": "手で取れるのは、",
+          "show": false
+        },
+        {
+          "text": "意図的なキックじゃないときです。",
+          "show": false
+        }
+      ]
+    }
+  ]
+}
