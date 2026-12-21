@@ -104,13 +104,14 @@
 
 ## 8本目: 謝りすぎない謝り方
 
-1080×1920 / 30fps / 38.0秒 / -15.5 LUFS（TP -1.3 dBFS）
+1080×1920 / 30fps / 34.2秒 / -15.5 LUFS（TP -1.2 dBFS）（テンポ改訂後。改訂前は38.0秒）
 
 ```bash
 ./render8.sh
 ```
 - 構成: 答え先出し（0秒〜「謝るのは1回だけ」）→ 場面圧縮（「すみません」の吹き出しが積み上がり、原因・対策が「？」のまま相手が「大丈夫です…」）→ 返し（謝罪1回→原因→対策の3つの箱）→ 締め（配分のバー）→ シリーズ表記と次回予告
-- 台本 `script8.json`（文言変更禁止。読みだけ「1回」→いっかい、「1つ」→ひとつ、「#8」→だいはっかい。話速は冒頭文1.12、本文0.86、末尾2文1.45。テンポは7本目改訂版に合わせる）→ `public/narration8.wav`, `src/timeline8.json`
-- Remotion: `ApologyThumb`（サムネイル）, `Apology`（動画）… `src/Apology.tsx`（部品・字幕・SPEEDは7本目と同じ）
+- 台本 `script8.json`（文言変更禁止。読みだけ「1回」→いっかい、「1つ」→ひとつ、「#8」→だいはっかい。話速は冒頭文1.12、本文0.92、末尾2文1.45。句読点ポーズ0.75倍（`pause_scale`）。文間は最小0.12秒）→ `public/narration8.wav`, `src/timeline8.json`
+- Remotion: `ApologyThumb`（サムネイル）, `Apology`（動画）… `src/Apology.tsx`（部品・字幕は7本目と同じ。SPEEDはばね1.8倍速）
+- `voice/synth.py` に句読点ポーズの倍率（`pause_scale`、任意）を追加。1〜7本目の台本には影響なし
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 冒頭文、「大丈夫です」、s5の台詞（3つの箱）、「謝罪1回、原因1つ、対策1つ」、まとめの2文、シリーズ表記・次回予告
 - 成果物: `out8/commulabo-apology-shorts.mp4`, `out8/thumbnail.png`, `out8/description.txt`, `out8/brief.md`

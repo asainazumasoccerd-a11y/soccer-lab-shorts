@@ -19,27 +19,27 @@ type TL = {
 };
 const T = timeline as TL;
 
-// 7本目テンポ改訂と同じ: ばねは1.5倍速、イーズは0.65倍の時間
-const SPEED = 1.5;
+// テンポ改訂: ばねは1.8倍速、イーズは0.55倍の時間（7本目改訂版より速い）
+const SPEED = 1.8;
 const pop = (t: number, t0: number, damping = 11) => pop0(t0 + (t - t0) * SPEED, t0, damping);
-const ease = (t: number, t0: number, d = 0.3) => ease0(t, t0, d * 0.65);
+const ease = (t: number, t0: number, d = 0.3) => ease0(t, t0, d * 0.55);
 const S = Object.fromEntries(T.sentences.map((s) => [s.id, s]));
 const Q = T.cues;
 
-// 尺は音声実尺から決める（38〜44秒）
-export const APOLOGY_FRAMES = Math.max(38 * FPS, Math.min(44 * FPS, Math.ceil((T.audio_duration + 0.9) * FPS)));
+// 尺は音声実尺から決める（テンポ改訂: 34〜38秒）
+export const APOLOGY_FRAMES = Math.max(34 * FPS, Math.min(38 * FPS, Math.ceil((T.audio_duration + 0.9) * FPS)));
 const END = APOLOGY_FRAMES / FPS;
 
 // シーン境界（すべて音声タイムラインから算出）
 const B = {
   openEnd: S.s1.end + 0.15,
   sceneStart: S.s1.end + 0.05,
-  sceneEnd: S.s3.end + 0.55,
-  askStart: S.s3.end + 0.45,
-  askEnd: S.s6.end + 0.85,
-  sumStart: S.s6.end + 0.75,
-  sumEnd: S.s8.end + 0.75,
-  endStart: S.s8.end + 0.65,
+  sceneEnd: S.s3.end + 0.4,
+  askStart: S.s3.end + 0.3,
+  askEnd: S.s6.end + 0.65,
+  sumStart: S.s6.end + 0.55,
+  sumEnd: S.s8.end + 0.6,
+  endStart: S.s8.end + 0.5,
 };
 
 const ALL_TEXT =
@@ -252,7 +252,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   // s2: 自分が出る → 「ミスをしたとき」でミスの印 → 「すみません」が繰り返し積み上がる
   const me = pop(t, S.s2.start - 0.25, 13);
   const miss = pop(t, S.s2.start + 0.15, 10);
-  const stackT = [0, 0.45, 0.9, 1.35, 1.8].map((d) => Q.sumimasen + d).concat([Q.daijoubu - 0.35, S.s3.end + 0.05]);
+  const stackT = [0, 0.38, 0.76, 1.14, 1.52].map((d) => Q.sumimasen + d).concat([Q.daijoubu - 0.35, S.s3.end + 0.05]);
   const st = stackT.map((c) => pop(t, c, 12));
   // s3: 相手が出る → 「原因？」「対策？」の箱 → 「大丈夫です」と言うしかない
   const pa = pop(t, S.s3.start - 0.1, 13);
@@ -262,7 +262,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   const ok = pop(t, Q.daijoubu - 0.05, 11);
   // 「言うしかなくなります」から s3 の後の間にかけて、相手が縮み、汗が落ちる
   const squash = ease(t, Q.iu, 0.5) * 0.7 + ease(t, S.s3.end, 0.6) * 0.3;
-  const drop = (k: number) => clamp01((t - (Q.iu + 0.2 + k * 0.35)) / 0.9);
+  const drop = (k: number) => clamp01((t - (Q.iu + 0.15 + k * 0.25)) / 0.6);
 
   return (
     <Fill style={{opacity: v}}>
@@ -414,7 +414,7 @@ const Summary: React.FC<{t: number}> = ({t}) => {
   const a = ease(t, Q.m_ikkai, 0.4);
   const g = interpolate(t, [Q.m_genin, S.s8.end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
   // s8 の後の間: 原因・対策の区間を光が流れる
-  const shine = clamp01((t - S.s8.end) / 0.8);
+  const shine = clamp01((t - S.s8.end) / 0.5);
   const BW = CW - 60;
   const wA = BW * 0.16;
   const wR = (BW - wA) * g;

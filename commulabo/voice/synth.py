@@ -13,6 +13,8 @@
 字幕を隠す: subs の要素を {"text": ..., "hide": true} にすると、タイミングは計算するが
 画面には出さない（同じ文言を画面に大きく出す箇所で、字幕と二重表示しないため）。
 
+句読点ポーズ: script の "pause_scale"（任意）で「、」などのポーズ長を倍率で詰める（8本目テンポ改訂で追加）。
+
 読みの補正: script の "reading"（例 {"ChatGPT": "チャットジーピーティー"}）があれば、
 合成とモーラ数計算の直前だけ置換する。台本・字幕の文言はそのまま。
 """
@@ -84,6 +86,14 @@ def main():
         q.speed_scale = s.get("speed_scale", cfg["speed_scale"])  # 文ごとの話速上書き（任意）
         q.pre_phoneme_length = cfg["pre_phoneme_length"]
         q.post_phoneme_length = cfg["post_phoneme_length"]
+        ps = cfg.get("pause_scale", 1.0)  # 句読点ポーズの長さ倍率（任意。未指定は1.0で従来どおり）
+        if ps != 1.0:
+            for ap in q.accent_phrases:
+                pm = ap.pause_mora
+                if isinstance(pm, dict):
+                    pm["vowel_length"] *= ps
+                elif pm is not None:
+                    pm.vowel_length *= ps
         wav = syn.synthesis(q, sid)
         with wave.open(io.BytesIO(wav)) as w:
             assert w.getframerate() == SR and w.getnchannels() == 1
