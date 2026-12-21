@@ -7,6 +7,7 @@ import {Explain, EXPLAIN_FRAMES, ExplainThumb} from './Explain';
 import {BeforeDecline, BEFORE_DECLINE_FRAMES, BeforeDeclineThumb} from './BeforeDecline';
 import {OneQuestion, ONE_QUESTION_FRAMES, OneQuestionThumb} from './OneQuestion';
 import {Apology, APOLOGY_FRAMES, ApologyThumb} from './Apology';
+import {Request, REQUEST_FRAMES, RequestThumb} from './Request';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -35,5 +36,8 @@ export const RemotionRoot = () => (
     {/* 8本目: 謝りすぎない謝り方 */}
     <Composition id="Apology" component={Apology} durationInFrames={APOLOGY_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="ApologyThumb" component={ApologyThumb} width={W} height={H} />
+    {/* 9本目: 頼みごとを断られにくくする一言 */}
+    <Composition id="Request" component={Request} durationInFrames={REQUEST_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="RequestThumb" component={RequestThumb} width={W} height={H} />
   </>
 );
