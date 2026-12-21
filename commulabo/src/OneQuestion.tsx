@@ -8,7 +8,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import timeline from './timeline7.json';
 import {useFonts} from './fonts';
-import {Background, Chip, Fill, Stroked, clamp01, ease, pop, sceneVis} from './parts';
+import {Background, Chip, Fill, Stroked, clamp01, ease as ease0, pop as pop0, sceneVis} from './parts';
 import {C, CW, FONT, FPS, SAFE} from './theme';
 
 type TL = {
@@ -18,23 +18,28 @@ type TL = {
   audio_duration: number;
 };
 const T = timeline as TL;
+
+// テンポ改訂: 図解の動きを共通部品より速くする（ばねは1.5倍速、イーズは0.65倍の時間）
+const SPEED = 1.5;
+const pop = (t: number, t0: number, damping = 11) => pop0(t0 + (t - t0) * SPEED, t0, damping);
+const ease = (t: number, t0: number, d = 0.3) => ease0(t, t0, d * 0.65);
 const S = Object.fromEntries(T.sentences.map((s) => [s.id, s]));
 const Q = T.cues;
 
-// 尺は音声実尺から決める: 次回予告の後に約1秒残す（40〜48秒に収める）
-export const ONE_QUESTION_FRAMES = Math.max(40 * FPS, Math.min(48 * FPS, Math.ceil((T.audio_duration + 1.0) * FPS)));
+// 尺は音声実尺から決める: 次回予告の後は短く切る（38〜42秒に収める）
+export const ONE_QUESTION_FRAMES = Math.max(38 * FPS, Math.min(42 * FPS, Math.ceil((T.audio_duration + 0.4) * FPS)));
 const END = ONE_QUESTION_FRAMES / FPS;
 
 // シーン境界（すべて音声タイムラインから算出）
 const B = {
-  openEnd: S.s2.start - 0.1,
-  sceneStart: S.s2.start - 0.3,
-  sceneEnd: S.s5.start - 0.1,
-  askStart: S.s5.start - 0.3,
-  askEnd: S.s8.start - 0.1,
-  sumStart: S.s8.start - 0.35,
-  sumEnd: S.s10.start - 0.1,
-  endStart: S.s10.start - 0.35,
+  openEnd: S.s1.end + 0.15,
+  sceneStart: S.s1.end + 0.05,
+  sceneEnd: S.s4.end + 0.55,
+  askStart: S.s4.end + 0.45,
+  askEnd: S.s7.end + 0.85,
+  sumStart: S.s7.end + 0.75,
+  sumEnd: S.s9.end + 0.75,
+  endStart: S.s9.end + 0.65,
 };
 
 const ALL_TEXT =
@@ -167,7 +172,7 @@ const MiniBubble: React.FC<{color: string; w?: number}> = ({color, w = 110}) => 
 
 /* ---------------- シーン1: 答えを先に出す（0フレーム目から見出しを表示） ---------------- */
 const Open: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, -1, B.openEnd, 0.2);
+  const v = sceneVis(t, -1, B.openEnd, 0.12);
   if (v <= 0) return null;
   const hl = pop(t, Q.ikkai - 0.05, 10);
   const kiku = pop(t, Q.kiku - 0.1, 11);
@@ -215,13 +220,13 @@ const QS = ['いつまでですか？', '誰が担当ですか？', '予算は�
 const QY = [560, 730, 900];
 const SELF_X = SAFE.right - 144 - 10;
 const Scene: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, B.sceneStart, B.sceneEnd, 0.25);
+  const v = sceneVis(t, B.sceneStart, B.sceneEnd, 0.12);
   if (v <= 0) return null;
   // s2: 自分が出る → 「つい並べる」で空の吹き出し枠が3つ並ぶ
-  const me = pop(t, S.s2.start - 0.2, 13);
+  const me = pop(t, S.s2.start - 0.25, 13);
   const frames = [0, 1, 2].map((i) => pop(t, Q.narabe + i * 0.15, 12));
   // 「分からないことが多いと」: 自分のまわりに「？」が増える（並べ始めると消える）
-  const qm = [0, 1, 2, 3, 4].map((i) => pop(t, S.s2.start + 0.15 + i * 0.28, 11));
+  const qm = [0, 1, 2, 3, 4].map((i) => pop(t, S.s2.start + 0.1 + i * 0.2, 11));
   const qmOff = 1 - ease(t, Q.narabe - 0.1, 0.3);
   const QM = [
     {x: -150, y: 30, s: 90, r: -12},
@@ -233,12 +238,15 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   // s3: 台詞に合わせて吹き出しが埋まる
   const fill = [S.s3.start - 0.05, Q.q2 - 0.05, Q.q3 - 0.05].map((c) => pop(t, c, 11));
   // s4: 相手に負担がのしかかり、答えが短くなる
-  const pa = pop(t, S.s4.start - 0.25, 13);
-  const load = [0, 1, 2].map((i) => pop(t, Q.futan - 0.35 + i * 0.12, 10));
-  const squash = ease(t, Q.futan, 0.4);
+  // s3 の後の間: 相手が出て、質問がミニ吹き出しになって相手の頭上に落ちる
+  const pa = pop(t, S.s3.end + 0.05, 13);
+  const load = [0, 1, 2].map((i) => pop(t, S.s3.end + 0.3 + i * 0.18, 10));
+  const squash = Math.max(0.35 * ease(t, S.s3.end + 0.45, 0.4), ease(t, Q.futan, 0.4));
   const ans = pop(t, Q.mijikaku - 0.9, 12);
-  const shrink = interpolate(t, [Q.mijikaku - 0.1, Q.mijikaku + 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)});
-  const arrow = pop(t, Q.mijikaku + 0.5, 10);
+  // 「短くなります」から s4 の後の間にかけて答えが縮み続け、矢印が下がる
+  const shrink = interpolate(t, [Q.mijikaku - 0.1, S.s4.end + 0.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 2)});
+  const arrow = pop(t, Q.mijikaku + 0.35, 10);
+  const sink = ease(t, S.s4.end, 0.6);
 
   return (
     <Fill style={{opacity: v}}>
@@ -285,7 +293,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
         <Bubble side="left" size={56} p={ans} pad={[24, 34]}>
           <AnswerBars w={interpolate(shrink, [0, 1], [440, 60])} rows={shrink > 0.6 ? 1 : 2} />
         </Bubble>
-        <svg width={90} height={110} viewBox="0 0 90 110" style={{opacity: clamp01(arrow * 2), transform: `scale(${0.4 + 0.6 * clamp01(arrow)})`}}>
+        <svg width={90} height={110} viewBox="0 0 90 110" style={{opacity: clamp01(arrow * 2), transform: `translateY(${sink * 28}px) scale(${0.4 + 0.6 * clamp01(arrow)})`}}>
           <path d="M45 8 V80" stroke={C.coral} strokeWidth={14} strokeLinecap="round" />
           <path d="M14 62 L45 98 L76 62" fill="none" stroke={C.coral} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -296,23 +304,26 @@ const Scene: React.FC<{t: number}> = ({t}) => {
 
 /* ---------------- シーン3: 返し（吹き出しを1つに絞る → 答えが返る → 次の質問が決まる） ---------------- */
 const Ask: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, B.askStart, B.askEnd, 0.25);
+  const v = sceneVis(t, B.askStart, B.askEnd, 0.12);
   if (v <= 0) return null;
   // s5: 3つの吹き出しが1つにまとまる
-  const me = pop(t, S.s5.start - 0.25, 13);
-  const icons = pop(t, S.s5.start - 0.1, 12);
-  const merge = interpolate(t, [S.s5.start + 0.25, S.s6.start - 0.05], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)});
-  const one = pop(t, S.s6.start - 0.15, 10);
+  const me = pop(t, B.askStart, 13);
+  const icons = pop(t, B.askStart + 0.1, 12);
+  const merge = interpolate(t, [S.s5.start + 0.05, S.s6.start - 0.15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)});
+  const one = pop(t, S.s6.start - 0.2, 10);
   // s6: 1つだけ聞く
   const qa = pop(t, S.s6.start - 0.05, 11);
   const qb = pop(t, Q.kigen - 0.05, 11);
   // s7: 答えが返る → 次の質問が決まる
-  const dimA = ease(t, S.s7.start - 0.3, 0.4);
-  const pa = pop(t, S.s7.start - 0.3, 13);
-  const ans = pop(t, Q.kotae - 0.1, 11);
-  const ok = pop(t, Q.kotae + 0.5, 10);
+  // s6 の後の間: 相手が出て答え始める
+  const dimA = ease(t, S.s6.end + 0.05, 0.4);
+  const pa = pop(t, S.s6.end + 0.05, 13);
+  const ans = pop(t, S.s6.end + 0.3, 11);
+  const ok = pop(t, Q.kotae + 0.2, 10);
   const link = ease(t, Q.tsugi - 0.6, 0.5);
-  const nx = pop(t, Q.tsugi + 0.1, 11);
+  const nx = pop(t, Q.tsugi + 0.05, 11);
+  // s7 の後の間: 点線の「次の質問」が塗りの吹き出しに決まる
+  const fix = pop(t, S.s7.end + 0.05, 11);
 
   const iconX = (i: number) => interpolate(merge, [0, 1], [SAFE.left + 40 + i * 150, SAFE.left + 40 + 150]);
   return (
@@ -368,9 +379,16 @@ const Ask: React.FC<{t: number}> = ({t}) => {
         {link > 0.9 && <path d={`M${SAFE.left + 462} 1266 L${SAFE.left + 494} 1290 L${SAFE.left + 462} 1314`} fill="none" stroke={C.yellow} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />}
       </svg>
       <div style={{position: 'absolute', right: 1080 - SAFE.right + 20, top: 1220}}>
-        <Bubble side="right" size={60} p={nx} pad={[22, 40]} dashed>
-          <span style={{color: C.emerald}}>次の質問</span>
-        </Bubble>
+        <div style={{position: 'relative'}}>
+          <Bubble side="right" size={60} p={nx} pad={[22, 40]} dashed style={{opacity: clamp01(nx * 2) * (1 - clamp01(fix * 2))}}>
+            <span style={{color: C.emerald}}>次の質問</span>
+          </Bubble>
+          <div style={{position: 'absolute', right: 0, top: 0}}>
+            <Bubble side="right" size={60} p={fix} pad={[22, 40]}>
+              次の質問
+            </Bubble>
+          </div>
+        </div>
       </div>
     </Fill>
   );
@@ -378,13 +396,14 @@ const Ask: React.FC<{t: number}> = ({t}) => {
 
 /* ---------------- シーン4: 締め（会話が続く図） ---------------- */
 const Summary: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, B.sumStart, B.sumEnd, 0.3);
+  const v = sceneVis(t, B.sumStart, B.sumEnd, 0.12);
   if (v <= 0) return null;
   const m0 = pop(t, S.s8.start - 0.1, 12);
   const m1 = pop(t, Q.m_ikkai + 0.05, 10);
   // s9: Q（1つ）→ A → Q → A … と交互に続く
-  const N = 4;
-  const ps = Array.from({length: N}).map((_, i) => pop(t, S.s8.end - 0.2 + i * 0.45, 12));
+  const N = 5;
+  const ps = Array.from({length: N}).map((_, i) => pop(t, S.s8.end - 0.3 + i * 0.4, 12));
+  const scroll = Math.max(0, t - S.s8.end) * 45;
   return (
     <Fill style={{opacity: v}}>
       <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 300, textAlign: 'center'}}>
@@ -402,7 +421,7 @@ const Summary: React.FC<{t: number}> = ({t}) => {
       {/* 会話の流れ（字幕「それで会話は止まりません」と同時） */}
       {ps.map((p, i) => {
         const mine = i % 2 === 0;
-        const y = 800 + i * 150;
+        const y = 820 + i * 130 - scroll;
         return mine ? (
           <div key={i} style={{position: 'absolute', right: 1080 - SAFE.right + 20, top: y, display: 'flex', alignItems: 'center', gap: 16}}>
             <OneBadge size={60} p={p} />
@@ -424,10 +443,10 @@ const Summary: React.FC<{t: number}> = ({t}) => {
 
 /* ---------------- シーン5: シリーズ表記＋次回予告（末尾） ---------------- */
 const EndCard: React.FC<{t: number}> = ({t}) => {
-  const v = sceneVis(t, B.endStart, END + 1, 0.3);
+  const v = sceneVis(t, B.endStart, END + 1, 0.12);
   if (v <= 0) return null;
-  const sr = pop(t, S.s10.start - 0.1, 12);
-  const no = pop(t, S.s10.start + 0.9, 9);
+  const sr = pop(t, B.endStart, 12);
+  const no = pop(t, S.s10.start + 0.6, 9);
   const nx = pop(t, S.s11.start - 0.1, 12);
   const nt = pop(t, Q.next - 0.05, 11);
   return (
