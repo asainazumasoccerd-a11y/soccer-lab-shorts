@@ -6,6 +6,7 @@ import {Reply, REPLY_FRAMES, ReplyThumb} from './Reply';
 import {Explain, EXPLAIN_FRAMES, ExplainThumb} from './Explain';
 import {BeforeDecline, BEFORE_DECLINE_FRAMES, BeforeDeclineThumb} from './BeforeDecline';
 import {OneQuestion, ONE_QUESTION_FRAMES, OneQuestionThumb} from './OneQuestion';
+import {Apology, APOLOGY_FRAMES, ApologyThumb} from './Apology';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -31,5 +32,8 @@ export const RemotionRoot = () => (
     {/* 7本目: 質問攻めにならない聞き返し */}
     <Composition id="OneQuestion" component={OneQuestion} durationInFrames={ONE_QUESTION_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="OneQuestionThumb" component={OneQuestionThumb} width={W} height={H} />
+    {/* 8本目: 謝りすぎない謝り方 */}
+    <Composition id="Apology" component={Apology} durationInFrames={APOLOGY_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="ApologyThumb" component={ApologyThumb} width={W} height={H} />
   </>
 );
