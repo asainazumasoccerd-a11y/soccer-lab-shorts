@@ -45,6 +45,10 @@ node scripts/render.mjs --ep line                # out9/
 # 10本目（2対1・ラインゴール）
 node scripts/synth.mjs episodes/10-linegoal.json
 node scripts/render.mjs --ep linegoal            # out10/
+
+# 11本目（8人制のオフサイド）
+node scripts/synth.mjs episodes/11-8aside-offside.json
+node scripts/render.mjs --ep 8aside-offside      # out11/
 ```
 
 ## 構成
@@ -62,5 +66,6 @@ node scripts/render.mjs --ep linegoal            # out10/
 - `src/sidegatePitch.tsx` / `src/SideGate.tsx` / `src/ThumbnailSideGate.tsx` … 8本目「1対1サイドゲート突破」（正面に左右2つの攻撃用の門＝エメラルド、スタート側中央にカウンター用の門＝コーラル。選手・ボールは区間ごとの直線／曲線で動かし、門の通過時刻を計算して得点を出す）
 - `src/linePitch.tsx` / `src/Line.tsx` / `src/ThumbnailLine.tsx` … 9本目「このボール、もう出た？ライン判定の見方」（真上から見たタッチライン付近の拡大図。ボール22cm・ライン12cmの比率、ラインの外側の端を基準線に、かかっている部分を黄色・すき間をコーラルで表示。空中は大きめ描画＋実寸の輪郭）
 - `src/linegoalPitch.tsx` / `src/LineGoal.tsx` / `src/ThumbnailLineGoal.tsx` … 10本目「2対1、パスかドリブルか選べる？ラインゴール練習」（冒頭は試合の平面図で失敗→逆再生で巻き戻し→ねらい。練習は長方形のコート：上の辺＝攻撃の得点ライン、下の辺＝守備の得点ライン。ボールの持ち主の切り替えでパスを描く）
+- `src/eightPitch.tsx` / `src/EightOffside.tsx` / `src/ThumbnailEightOffside.tsx` … 11本目「8人制にオフサイドはある？」（8人制・11人制の全面コートをメートル座標で描画。カメラの拡大率を場面ごとに変え、オフサイドラインは選手配置から計算）
 - 冒頭ホイッスルは 4本目から実録音源（`assets/whistle/`、SpliceSound CC0）。エピソードJSONの `whistle.file` で指定すると合成音の代わりに使う
 - スタイル：ダークネイビー #0B132B、イエロー #FFE600、エメラルド #00D1B2、コーラル #FF5A5F、Noto Sans JP。セーフゾーン 上下250px・右160px
