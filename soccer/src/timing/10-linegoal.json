@@ -1,0 +1,557 @@
+{
+  "id": "10-linegoal",
+  "title": "2対1、パスかドリブルか選べる？ラインゴール練習",
+  "audio": "voice/10-linegoal.wav",
+  "duration": 52.113,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [
+    {
+      "type": "rewind",
+      "before": 1,
+      "lead": 0.15,
+      "dur": 1.3,
+      "peakDb": -12,
+      "start": 5.817,
+      "end": 7.117
+    }
+  ],
+  "sceneOrder": [
+    "fail",
+    "aim",
+    "setup",
+    "how",
+    "how2",
+    "win",
+    "talk",
+    "level",
+    "summary"
+  ],
+  "scenes": {
+    "fail": {
+      "start": 0,
+      "end": 7.44
+    },
+    "aim": {
+      "start": 7.44,
+      "end": 12.93
+    },
+    "setup": {
+      "start": 12.93,
+      "end": 19.034
+    },
+    "how": {
+      "start": 19.034,
+      "end": 25.025
+    },
+    "how2": {
+      "start": 25.025,
+      "end": 32.538
+    },
+    "win": {
+      "start": 32.538,
+      "end": 36.444
+    },
+    "talk": {
+      "start": 36.444,
+      "end": 41.91
+    },
+    "level": {
+      "start": 41.91,
+      "end": 45.376
+    },
+    "summary": {
+      "start": 45.376,
+      "end": 52.113
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "fail",
+      "text": "2対1で、横の味方はフリーなのに、ボールを持った子が相手に突っ込んで取られる。",
+      "start": 0.92,
+      "speechStart": 0.993,
+      "end": 5.667
+    },
+    {
+      "index": 1,
+      "scene": "aim",
+      "text": "この練習のねらいは、相手がどちらに寄ったかを見て、パスかドリブルかを選ぶ判断です。",
+      "start": 7.667,
+      "speechStart": 7.74,
+      "end": 12.808
+    },
+    {
+      "index": 2,
+      "scene": "setup",
+      "text": "攻撃2人を横に離し、前に守備1人。",
+      "start": 13.158,
+      "speechStart": 13.23,
+      "end": 15.91
+    },
+    {
+      "index": 3,
+      "scene": "setup",
+      "text": "コートの前と後ろの端が、得点ラインです。",
+      "start": 16.06,
+      "speechStart": 16.132,
+      "end": 18.812
+    },
+    {
+      "index": 4,
+      "scene": "how",
+      "text": "攻撃の1点。",
+      "start": 19.262,
+      "speechStart": 19.334,
+      "end": 20.243
+    },
+    {
+      "index": 5,
+      "scene": "how",
+      "text": "攻撃のどちらかが、ボールと一緒に相手側のラインを越える。",
+      "start": 20.493,
+      "speechStart": 20.567,
+      "end": 24.003
+    },
+    {
+      "index": 6,
+      "scene": "how2",
+      "text": "守備の1点。",
+      "start": 25.253,
+      "speechStart": 25.325,
+      "end": 26.106
+    },
+    {
+      "index": 7,
+      "scene": "how2",
+      "text": "パスコースを読んでカットするか、ドリブルから奪う。",
+      "start": 26.256,
+      "speechStart": 26.329,
+      "end": 29.104
+    },
+    {
+      "index": 8,
+      "scene": "how2",
+      "text": "逆側のラインへボールを運んで越えれば1点。",
+      "start": 29.254,
+      "speechStart": 29.327,
+      "end": 31.814
+    },
+    {
+      "index": 9,
+      "scene": "win",
+      "text": "1本10秒を目安に、3本で点の多い側が勝ち。",
+      "start": 32.764,
+      "speechStart": 32.838,
+      "end": 36.167
+    },
+    {
+      "index": 10,
+      "scene": "talk",
+      "text": "「出す前、ボールと味方の間に誰がいた？」",
+      "start": 36.667,
+      "speechStart": 36.744,
+      "end": 39.515
+    },
+    {
+      "index": 11,
+      "scene": "talk",
+      "text": "見えていたら「ほかにどこが空いた？」",
+      "start": 39.665,
+      "speechStart": 39.743,
+      "end": 41.787
+    },
+    {
+      "index": 12,
+      "scene": "level",
+      "text": "安定したら、コートの横幅を少し狭くする。",
+      "start": 42.137,
+      "speechStart": 42.21,
+      "end": 44.953
+    },
+    {
+      "index": 13,
+      "scene": "summary",
+      "text": "まとめると、守備がボールに寄ったらパス、パスの道に残ったらドリブル。",
+      "start": 45.603,
+      "speechStart": 45.676,
+      "end": 49.913
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "2対1で、",
+      "lines": [
+        "2対1で、"
+      ],
+      "show": true,
+      "start": 0.92,
+      "end": 1.911
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "横の味方はフリーなのに、",
+      "lines": [
+        "横の味方はフリーなのに、"
+      ],
+      "show": true,
+      "start": 1.911,
+      "end": 3.57
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "ボールを持った子が",
+      "lines": [
+        "ボールを持った子が"
+      ],
+      "show": true,
+      "start": 3.57,
+      "end": 4.425
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "相手に突っ込んで",
+      "lines": [
+        "相手に突っ込んで"
+      ],
+      "show": true,
+      "start": 4.425,
+      "end": 5.216
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "取られる。",
+      "lines": [
+        "取られる。"
+      ],
+      "show": true,
+      "start": 5.216,
+      "end": 5.594
+    },
+    {
+      "sentence": 1,
+      "scene": "aim",
+      "text": "この練習のねらいは、",
+      "lines": [
+        "この練習のねらいは、"
+      ],
+      "show": true,
+      "start": 7.667,
+      "end": 9.169
+    },
+    {
+      "sentence": 1,
+      "scene": "aim",
+      "text": "相手がどちらに寄ったかを見て、",
+      "lines": [
+        "相手がどちらに",
+        "寄ったかを見て、"
+      ],
+      "show": true,
+      "start": 9.169,
+      "end": 11.029
+    },
+    {
+      "sentence": 1,
+      "scene": "aim",
+      "text": "パスかドリブルかを",
+      "lines": [
+        "パスかドリブルかを"
+      ],
+      "show": true,
+      "start": 11.029,
+      "end": 11.913
+    },
+    {
+      "sentence": 1,
+      "scene": "aim",
+      "text": "選ぶ判断です。",
+      "lines": [
+        "選ぶ判断です。"
+      ],
+      "show": true,
+      "start": 11.913,
+      "end": 12.735
+    },
+    {
+      "sentence": 2,
+      "scene": "setup",
+      "text": "攻撃2人を横に離し、",
+      "lines": [
+        "攻撃2人を横に離し、"
+      ],
+      "show": true,
+      "start": 13.158,
+      "end": 15.022
+    },
+    {
+      "sentence": 2,
+      "scene": "setup",
+      "text": "前に守備1人。",
+      "lines": [
+        "前に守備1人。"
+      ],
+      "show": true,
+      "start": 15.022,
+      "end": 15.838
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "コートの前と後ろの端が、",
+      "lines": [
+        "コートの前と後ろの端が、"
+      ],
+      "show": true,
+      "start": 16.06,
+      "end": 17.885
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "得点ラインです。",
+      "lines": [
+        "得点ラインです。"
+      ],
+      "show": true,
+      "start": 17.885,
+      "end": 18.74
+    },
+    {
+      "sentence": 4,
+      "scene": "how",
+      "text": "攻撃の1点。",
+      "lines": [
+        "攻撃の1点。"
+      ],
+      "show": false,
+      "start": 19.262,
+      "end": 20.171
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "攻撃のどちらかが、",
+      "lines": [
+        "攻撃のどちらかが、"
+      ],
+      "show": true,
+      "start": 20.493,
+      "end": 21.972
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "ボールと一緒に",
+      "lines": [
+        "ボールと一緒に"
+      ],
+      "show": true,
+      "start": 21.972,
+      "end": 22.736
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "相手側のラインを越える。",
+      "lines": [
+        "相手側のラインを越える。"
+      ],
+      "show": true,
+      "start": 22.736,
+      "end": 23.929
+    },
+    {
+      "sentence": 6,
+      "scene": "how2",
+      "text": "守備の1点。",
+      "lines": [
+        "守備の1点。"
+      ],
+      "show": false,
+      "start": 25.253,
+      "end": 26.033
+    },
+    {
+      "sentence": 7,
+      "scene": "how2",
+      "text": "パスコースを読んでカットするか、",
+      "lines": [
+        "パスコースを読んで",
+        "カットするか、"
+      ],
+      "show": true,
+      "start": 26.256,
+      "end": 28.148
+    },
+    {
+      "sentence": 7,
+      "scene": "how2",
+      "text": "ドリブルから奪う。",
+      "lines": [
+        "ドリブルから奪う。"
+      ],
+      "show": true,
+      "start": 28.148,
+      "end": 29.031
+    },
+    {
+      "sentence": 8,
+      "scene": "how2",
+      "text": "逆側のラインへ",
+      "lines": [
+        "逆側のラインへ"
+      ],
+      "show": true,
+      "start": 29.254,
+      "end": 30.249
+    },
+    {
+      "sentence": 8,
+      "scene": "how2",
+      "text": "ボールを運んで越えれば1点。",
+      "lines": [
+        "ボールを運んで越えれば1点。"
+      ],
+      "show": true,
+      "start": 30.249,
+      "end": 31.741
+    },
+    {
+      "sentence": 9,
+      "scene": "win",
+      "text": "1本10秒を目安に、",
+      "lines": [
+        "1本10秒を目安に、"
+      ],
+      "show": false,
+      "start": 32.764,
+      "end": 34.476
+    },
+    {
+      "sentence": 9,
+      "scene": "win",
+      "text": "3本で点の多い側が勝ち。",
+      "lines": [
+        "3本で点の多い側が勝ち。"
+      ],
+      "show": false,
+      "start": 34.476,
+      "end": 36.093
+    },
+    {
+      "sentence": 10,
+      "scene": "talk",
+      "text": "「出す前、",
+      "lines": [
+        "「出す前、"
+      ],
+      "show": false,
+      "start": 36.667,
+      "end": 37.707
+    },
+    {
+      "sentence": 10,
+      "scene": "talk",
+      "text": "ボールと味方の間に誰がいた？」",
+      "lines": [
+        "ボールと味方の間に誰がいた？」"
+      ],
+      "show": false,
+      "start": 37.707,
+      "end": 39.438
+    },
+    {
+      "sentence": 11,
+      "scene": "talk",
+      "text": "見えていたら",
+      "lines": [
+        "見えていたら"
+      ],
+      "show": true,
+      "start": 39.665,
+      "end": 40.714
+    },
+    {
+      "sentence": 11,
+      "scene": "talk",
+      "text": "「ほかにどこが空いた？」",
+      "lines": [
+        "「ほかにどこが空いた？」"
+      ],
+      "show": false,
+      "start": 40.714,
+      "end": 41.709
+    },
+    {
+      "sentence": 12,
+      "scene": "level",
+      "text": "安定したら、",
+      "lines": [
+        "安定したら、"
+      ],
+      "show": true,
+      "start": 42.137,
+      "end": 43.243
+    },
+    {
+      "sentence": 12,
+      "scene": "level",
+      "text": "コートの横幅を少し狭くする。",
+      "lines": [
+        "コートの横幅を少し狭くする。"
+      ],
+      "show": false,
+      "start": 43.243,
+      "end": 44.88
+    },
+    {
+      "sentence": 13,
+      "scene": "summary",
+      "text": "まとめると、",
+      "lines": [
+        "まとめると、"
+      ],
+      "show": false,
+      "start": 45.603,
+      "end": 46.63
+    },
+    {
+      "sentence": 13,
+      "scene": "summary",
+      "text": "守備がボールに寄ったらパス、",
+      "lines": [
+        "守備がボールに寄ったらパス、"
+      ],
+      "show": false,
+      "start": 46.63,
+      "end": 48.365
+    },
+    {
+      "sentence": 13,
+      "scene": "summary",
+      "text": "パスの道に残ったらドリブル。",
+      "lines": [
+        "パスの道に残ったらドリブル。"
+      ],
+      "show": false,
+      "start": 48.365,
+      "end": 49.84
+    }
+  ],
+  "warnings": []
+}
