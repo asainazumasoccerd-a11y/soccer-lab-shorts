@@ -145,6 +145,16 @@ for (let i = 0; i < ep.sentences.length; i++) {
   const joined = s.subs.map((x) => x.text).join('');
   if (joined !== s.text) throw new Error(`字幕の連結が本文と一致しない: ${s.text}`);
   const q = await query(s.say || s.text);
+  // アクセントの調整（文言・読みは変えない）：s.kanaFix = [[変更前, 変更後]] を audio_query のカナに当てて引き直す
+  if (s.kanaFix) {
+    let kana = q.kana;
+    for (const [a, b] of s.kanaFix) { if (!kana.includes(a)) throw new Error(`kanaFix の対象がない: ${a} / ${kana}`); kana = kana.replace(a, b); }
+    const strip = (k) => k.replace(/['\/]/g, '');
+    if (strip(kana) !== strip(q.kana)) throw new Error('kanaFix で読みが変わっている');
+    const r = await fetch(`${ENGINE}/accent_phrases?speaker=${ep.speaker}&is_kana=true&text=${encodeURIComponent(kana)}`, { method: 'POST' });
+    if (!r.ok) throw new Error(`accent_phrases ${r.status}`);
+    q.accent_phrases = await r.json();
+  }
   q.speedScale = ep.speedScale;
   q.prePhonemeLength = 0.08;
   q.postPhonemeLength = 0.08;

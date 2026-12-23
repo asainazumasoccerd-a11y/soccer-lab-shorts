@@ -33,6 +33,9 @@ import timing10 from './timing/10-linegoal.json';
 import { EightOffside } from './EightOffside';
 import { ThumbnailEightOffside } from './ThumbnailEightOffside';
 import timing11 from './timing/11-8aside-offside.json';
+import { GoalKick } from './GoalKick';
+import { ThumbnailGoalKick } from './ThumbnailGoalKick';
+import timing12 from './timing/12-goalkick.json';
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -70,5 +73,8 @@ export const Root: React.FC = () => (
     <Composition id="EightOffside" component={EightOffside} width={1080} height={1920} fps={FPS}
       durationInFrames={Math.ceil(timing11.duration * FPS)} />
     <Still id="EightOffsideThumb" component={ThumbnailEightOffside} width={1080} height={1920} />
+    <Composition id="GoalKick" component={GoalKick} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing12.duration * FPS)} />
+    <Still id="GoalKickThumb" component={ThumbnailGoalKick} width={1080} height={1920} />
   </>
 );
