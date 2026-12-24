@@ -1,0 +1,353 @@
+{
+  "id": "12-goalkick",
+  "title": "ゴールキックはどこから蹴る？",
+  "audio": "voice/12-goalkick.wav",
+  "duration": 35.088,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [],
+  "sceneOrder": [
+    "hook",
+    "question",
+    "axis",
+    "anyone",
+    "opponent",
+    "mate",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 4.879
+    },
+    "question": {
+      "start": 4.879,
+      "end": 8.06
+    },
+    "axis": {
+      "start": 8.06,
+      "end": 13.333
+    },
+    "anyone": {
+      "start": 13.333,
+      "end": 16.019
+    },
+    "opponent": {
+      "start": 16.019,
+      "end": 22.227
+    },
+    "mate": {
+      "start": 22.227,
+      "end": 27.569
+    },
+    "summary": {
+      "start": 27.569,
+      "end": 35.088
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "ゴールキックは、ゴールエリアの中ならどこから蹴ってもいいんです。",
+      "start": 0.92,
+      "speechStart": 0.992,
+      "end": 4.301
+    },
+    {
+      "index": 1,
+      "scene": "question",
+      "text": "真ん中に置かないとダメだと思いますか？",
+      "start": 5.101,
+      "speechStart": 5.179,
+      "end": 7.288
+    },
+    {
+      "index": 2,
+      "scene": "axis",
+      "text": "ボールは止めて、ゴールエリア内の好きな場所から、守備側の選手が蹴ります。",
+      "start": 8.288,
+      "speechStart": 8.36,
+      "end": 12.661
+    },
+    {
+      "index": 3,
+      "scene": "anyone",
+      "text": "キーパーじゃなくても大丈夫です。",
+      "start": 13.561,
+      "speechStart": 13.633,
+      "end": 15.247
+    },
+    {
+      "index": 4,
+      "scene": "opponent",
+      "text": "相手は、ボールが蹴られて明らかに動くまで、ペナルティーエリアの外で待ちます。",
+      "start": 16.247,
+      "speechStart": 16.319,
+      "end": 20.855
+    },
+    {
+      "index": 5,
+      "scene": "mate",
+      "text": "味方はペナルティーエリアの中にいてもいいので、短いパスでつなぐこともできます。",
+      "start": 22.455,
+      "speechStart": 22.527,
+      "end": 26.796
+    },
+    {
+      "index": 6,
+      "scene": "summary",
+      "text": "まとめると、置く場所はゴールエリアの中なら自由。相手は外で待つ、です。",
+      "start": 27.796,
+      "speechStart": 27.869,
+      "end": 32.788
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "ゴールキックは、",
+      "lines": [
+        "ゴールキックは、"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 2.066
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "ゴールエリアの中なら",
+      "lines": [
+        "ゴールエリアの中なら"
+      ],
+      "show": false,
+      "start": 2.066,
+      "end": 3.044
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "どこから蹴ってもいいんです。",
+      "lines": [
+        "どこから蹴ってもいいんです。"
+      ],
+      "show": false,
+      "start": 3.044,
+      "end": 4.229
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "真ん中に",
+      "lines": [
+        "真ん中に"
+      ],
+      "show": false,
+      "start": 5.101,
+      "end": 5.7
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "置かないとダメだと思いますか？",
+      "lines": [
+        "置かないとダメだと思いますか？"
+      ],
+      "show": false,
+      "start": 5.7,
+      "end": 7.211
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "ボールは止めて、",
+      "lines": [
+        "ボールは止めて、"
+      ],
+      "show": true,
+      "start": 8.288,
+      "end": 9.442
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "ゴールエリア内の好きな場所から、",
+      "lines": [
+        "ゴールエリア内の",
+        "好きな場所から、"
+      ],
+      "show": true,
+      "start": 9.442,
+      "end": 11.248
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "守備側の選手が蹴ります。",
+      "lines": [
+        "守備側の選手が蹴ります。"
+      ],
+      "show": true,
+      "start": 11.248,
+      "end": 12.589
+    },
+    {
+      "sentence": 3,
+      "scene": "anyone",
+      "text": "キーパーじゃなくても",
+      "lines": [
+        "キーパーじゃなくても"
+      ],
+      "show": false,
+      "start": 13.561,
+      "end": 14.495
+    },
+    {
+      "sentence": 3,
+      "scene": "anyone",
+      "text": "大丈夫です。",
+      "lines": [
+        "大丈夫です。"
+      ],
+      "show": false,
+      "start": 14.495,
+      "end": 15.175
+    },
+    {
+      "sentence": 4,
+      "scene": "opponent",
+      "text": "相手は、",
+      "lines": [
+        "相手は、ボールが蹴られて",
+        "明らかに動くまで、"
+      ],
+      "show": true,
+      "start": 16.247,
+      "end": 17.128
+    },
+    {
+      "sentence": 4,
+      "scene": "opponent",
+      "text": "ボールが蹴られて",
+      "lines": [
+        "相手は、ボールが蹴られて",
+        "明らかに動くまで、"
+      ],
+      "show": true,
+      "start": 17.128,
+      "end": 17.863
+    },
+    {
+      "sentence": 4,
+      "scene": "opponent",
+      "text": "明らかに動くまで、",
+      "lines": [
+        "相手は、ボールが蹴られて",
+        "明らかに動くまで、"
+      ],
+      "show": true,
+      "start": 17.863,
+      "end": 19.255
+    },
+    {
+      "sentence": 4,
+      "scene": "opponent",
+      "text": "ペナルティーエリアの外で待ちます。",
+      "lines": [
+        "ペナルティーエリアの",
+        "外で待ちます。"
+      ],
+      "show": true,
+      "start": 19.255,
+      "end": 20.783
+    },
+    {
+      "sentence": 5,
+      "scene": "mate",
+      "text": "味方は",
+      "lines": [
+        "味方は"
+      ],
+      "show": false,
+      "start": 22.455,
+      "end": 22.954
+    },
+    {
+      "sentence": 5,
+      "scene": "mate",
+      "text": "ペナルティーエリアの中にいてもいいので、",
+      "lines": [
+        "ペナルティーエリアの中にいてもいいので、"
+      ],
+      "show": false,
+      "start": 22.954,
+      "end": 25.039
+    },
+    {
+      "sentence": 5,
+      "scene": "mate",
+      "text": "短いパスでつなぐこともできます。",
+      "lines": [
+        "短いパスで",
+        "つなぐこともできます。"
+      ],
+      "show": true,
+      "start": 25.039,
+      "end": 26.723
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "まとめると、",
+      "lines": [
+        "まとめると、"
+      ],
+      "show": false,
+      "start": 27.796,
+      "end": 28.901
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "置く場所は",
+      "lines": [
+        "置く場所は"
+      ],
+      "show": false,
+      "start": 28.901,
+      "end": 29.439
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "ゴールエリアの中なら自由。",
+      "lines": [
+        "ゴールエリアの中なら自由。"
+      ],
+      "show": false,
+      "start": 29.439,
+      "end": 31.106
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "相手は外で待つ、です。",
+      "lines": [
+        "相手は外で待つ、です。"
+      ],
+      "show": false,
+      "start": 31.106,
+      "end": 32.715
+    }
+  ],
+  "warnings": []
+}
