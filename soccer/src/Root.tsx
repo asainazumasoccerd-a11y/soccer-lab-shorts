@@ -36,6 +36,9 @@ import timing11 from './timing/11-8aside-offside.json';
 import { GoalKick } from './GoalKick';
 import { ThumbnailGoalKick } from './ThumbnailGoalKick';
 import timing12 from './timing/12-goalkick.json';
+import { ThreeV3 } from './ThreeV3';
+import { ThumbnailThreeV3 } from './ThumbnailThreeV3';
+import timing13 from './timing/13-3v3.json';
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -76,5 +79,8 @@ export const Root: React.FC = () => (
     <Composition id="GoalKick" component={GoalKick} width={1080} height={1920} fps={FPS}
       durationInFrames={Math.ceil(timing12.duration * FPS)} />
     <Still id="GoalKickThumb" component={ThumbnailGoalKick} width={1080} height={1920} />
+    <Composition id="ThreeV3" component={ThreeV3} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing13.duration * FPS)} />
+    <Still id="ThreeV3Thumb" component={ThumbnailThreeV3} width={1080} height={1920} />
   </>
 );

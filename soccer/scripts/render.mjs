@@ -1,5 +1,5 @@
 // 動画・サムネイル・確認用コマを書き出す
-//   node scripts/render.mjs [--ep throwin|offside|dango|handball|parent-voice|mirror|backpass|sidegate|line|linegoal|8aside-offside|goalkick]                 … outN/ に mp4 と thumbnail.png
+//   node scripts/render.mjs [--ep throwin|offside|dango|handball|parent-voice|mirror|backpass|sidegate|line|linegoal|8aside-offside|goalkick|3v3]                 … outN/ に mp4 と thumbnail.png
 //   node scripts/render.mjs [--ep offside] --frames 45,150 [--thumb] … 指定コマを PNG で書き出す（確認用）
 import path from 'node:path';
 import fs from 'node:fs';
@@ -21,6 +21,7 @@ const EPISODES = {
   linegoal: { comp: 'LineGoal', thumb: 'LineGoalThumb', out: 'out10', file: 'soccer-linegoal-shorts.mp4', timing: '10-linegoal' },
   '8aside-offside': { comp: 'EightOffside', thumb: 'EightOffsideThumb', out: 'out11', file: 'soccer-8aside-offside-shorts.mp4', timing: '11-8aside-offside' },
   goalkick: { comp: 'GoalKick', thumb: 'GoalKickThumb', out: 'out12', file: 'soccer-goalkick-shorts.mp4', timing: '12-goalkick' },
+  '3v3': { comp: 'ThreeV3', thumb: 'ThreeV3Thumb', out: 'out13', file: 'soccer-3v3-shorts.mp4', timing: '13-3v3' },
 };
 const browserExecutable = process.env.REMOTION_BROWSER
   || ['/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'].find((p) => fs.existsSync(p))

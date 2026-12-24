@@ -53,6 +53,10 @@ node scripts/render.mjs --ep 8aside-offside      # out11/
 # 12本目（ゴールキック）
 node scripts/synth.mjs episodes/12-goalkick.json
 node scripts/render.mjs --ep goalkick            # out12/
+
+# 13本目（3対3）
+node scripts/synth.mjs episodes/13-3v3.json
+node scripts/render.mjs --ep 3v3                 # out13/
 ```
 
 ## 構成
@@ -72,5 +76,6 @@ node scripts/render.mjs --ep goalkick            # out12/
 - `src/linegoalPitch.tsx` / `src/LineGoal.tsx` / `src/ThumbnailLineGoal.tsx` … 10本目「2対1、パスかドリブルか選べる？ラインゴール練習」（冒頭は試合の平面図で失敗→逆再生で巻き戻し→ねらい。練習は長方形のコート：上の辺＝攻撃の得点ライン、下の辺＝守備の得点ライン。ボールの持ち主の切り替えでパスを描く）
 - `src/eightPitch.tsx` / `src/EightOffside.tsx` / `src/ThumbnailEightOffside.tsx` … 11本目「8人制にオフサイドはある？」（8人制・11人制の全面コートをメートル座標で描画。カメラの拡大率を場面ごとに変え、オフサイドラインは選手配置から計算）
 - `src/goalPitch.tsx` / `src/GoalKick.tsx` / `src/ThumbnailGoalKick.tsx` … 12本目「ゴールキックはどこから蹴る？」（自陣ゴール前の平面図。ゴールエリア＝エメラルド、ペナルティーエリア＝イエロー。ボールがゴールエリア内、蹴る前の相手がペナルティーエリア外にいることをコードで検査）
+- `src/game3v3Pitch.tsx` / `src/ThreeV3.tsx` / `src/ThumbnailThreeV3.tsx` … 13本目「3対3、空いてる味方は見えてる？」（ミニゴール2つの小さなコート1枚で全場面を通す）
 - 冒頭ホイッスルは 4本目から実録音源（`assets/whistle/`、SpliceSound CC0）。エピソードJSONの `whistle.file` で指定すると合成音の代わりに使う
 - スタイル：ダークネイビー #0B132B、イエロー #FFE600、エメラルド #00D1B2、コーラル #FF5A5F、Noto Sans JP。セーフゾーン 上下250px・右160px
