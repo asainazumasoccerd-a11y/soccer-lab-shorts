@@ -128,3 +128,16 @@
 - Remotion: `RequestThumb`（サムネイル）, `Request`（動画）… `src/Request.tsx`（部品・字幕・SPEEDは8本目と同じ）
 - 字幕を出さない箇所（同じ文言を画面に大きく出すため）: 冒頭文、「ちょっと手伝って」と、s4の台詞（2つの箱）、まとめの一文、シリーズ表記・次回予告
 - 成果物: `out9/commulabo-request-shorts.mp4`, `out9/thumbnail.png`, `out9/description.txt`, `out9/brief.md`
+
+## 10本目: 相手が怒っている時の最初の一言（交渉術シリーズ #1）
+
+1080×1920 / 30fps / 34.1秒 / -15.6 LUFS（TP -1.3 dBFS）
+
+```bash
+./render10.sh
+```
+- 構成: 肩書き＋答え先出し（0秒〜「元保険会社の示談交渉担当が解説」「事実を1つだけ確認させてください」）→ 場面圧縮（謝り続ける自分に矛先が集中）→ 返し（分かった落ち度＝謝る／分からない分＝事実確認）→ 締め（矢印が人から事実へ）→ シリーズ表記と次回予告
+- 台本 `script10.json`（文言変更禁止。読みだけ「#1」→だいいっかい、「1つ」→ひとつ、「怒りの」→いかりの。話速は冒頭2文1.12、本文0.97、末尾2文1.3）→ `public/narration10.wav`, `src/timeline10.json`
+- Remotion: `AngerThumb`（サムネイル）, `Anger`（動画）… `src/Anger.tsx`
+- 肩書きの札（`Credential`）は交渉術シリーズの共通の軸。冒頭とサムネイルで最大の文字にする
+- 成果物: `out10/commulabo-negotiation1-shorts.mp4`, `out10/thumbnail.png`, `out10/description.txt`, `out10/brief.md`
