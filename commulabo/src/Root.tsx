@@ -8,6 +8,7 @@ import {BeforeDecline, BEFORE_DECLINE_FRAMES, BeforeDeclineThumb} from './Before
 import {OneQuestion, ONE_QUESTION_FRAMES, OneQuestionThumb} from './OneQuestion';
 import {Apology, APOLOGY_FRAMES, ApologyThumb} from './Apology';
 import {Request, REQUEST_FRAMES, RequestThumb} from './Request';
+import {Anger, ANGER_FRAMES, AngerThumb} from './Anger';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -39,5 +40,8 @@ export const RemotionRoot = () => (
     {/* 9本目: 頼みごとを断られにくくする一言 */}
     <Composition id="Request" component={Request} durationInFrames={REQUEST_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="RequestThumb" component={RequestThumb} width={W} height={H} />
+    {/* 10本目: 相手が怒っている時の最初の一言（交渉術シリーズ #1） */}
+    <Composition id="Anger" component={Anger} durationInFrames={ANGER_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="AngerThumb" component={AngerThumb} width={W} height={H} />
   </>
 );
