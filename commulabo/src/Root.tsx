@@ -9,6 +9,7 @@ import {OneQuestion, ONE_QUESTION_FRAMES, OneQuestionThumb} from './OneQuestion'
 import {Apology, APOLOGY_FRAMES, ApologyThumb} from './Apology';
 import {Request, REQUEST_FRAMES, RequestThumb} from './Request';
 import {Anger, ANGER_FRAMES, AngerThumb} from './Anger';
+import {BossCheck, BOSS_CHECK_FRAMES, BossCheckThumb} from './BossCheck';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot = () => (
@@ -43,5 +44,8 @@ export const RemotionRoot = () => (
     {/* 10本目: 相手が怒っている時の最初の一言（交渉術シリーズ #1） */}
     <Composition id="Anger" component={Anger} durationInFrames={ANGER_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="AngerThumb" component={AngerThumb} width={W} height={H} />
+    {/* 11本目: 「上司に確認します」が交渉を止める理由（交渉術シリーズ #2） */}
+    <Composition id="BossCheck" component={BossCheck} durationInFrames={BOSS_CHECK_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="BossCheckThumb" component={BossCheckThumb} width={W} height={H} />
   </>
 );
