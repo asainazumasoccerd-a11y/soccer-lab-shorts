@@ -1,0 +1,45 @@
+{
+  "id": "12-goalkick",
+  "title": "ゴールキックはどこから蹴る？",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2, "dur": 0.5, "gapAfter": 0.3, "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.25,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    { "scene": "hook", "text": "ゴールキックは、ゴールエリアの中ならどこから蹴ってもいいんです。",
+      "kanaFix": [["イ'イ/ン'デ_ス", "イ'インデ_ス"]],
+      "subs": [ { "text": "ゴールキックは、", "show": false }, { "text": "ゴールエリアの中なら", "show": false }, { "text": "どこから蹴ってもいいんです。", "show": false } ] },
+    { "scene": "question", "text": "真ん中に置かないとダメだと思いますか？", "preGap": 0.2,
+      "subs": [ { "text": "真ん中に", "show": false }, { "text": "置かないとダメだと思いますか？", "show": false } ] },
+    { "scene": "axis", "text": "ボールは止めて、ゴールエリア内の好きな場所から、守備側の選手が蹴ります。", "preGap": 0.4,
+      "subs": [
+        { "text": "ボールは止めて、" },
+        { "text": "ゴールエリア内の好きな場所から、", "lines": ["ゴールエリア内の", "好きな場所から、"] },
+        { "text": "守備側の選手が蹴ります。" }
+      ] },
+    { "scene": "anyone", "text": "キーパーじゃなくても大丈夫です。", "preGap": 0.3,
+      "subs": [ { "text": "キーパーじゃなくても", "show": false }, { "text": "大丈夫です。", "show": false } ] },
+    { "scene": "opponent", "text": "相手は、ボールが蹴られて明らかに動くまで、ペナルティーエリアの外で待ちます。", "preGap": 0.4,
+      "subs": [
+        { "text": "相手は、", "lines": ["相手は、ボールが蹴られて", "明らかに動くまで、"] },
+        { "text": "ボールが蹴られて", "lines": ["相手は、ボールが蹴られて", "明らかに動くまで、"] },
+        { "text": "明らかに動くまで、", "lines": ["相手は、ボールが蹴られて", "明らかに動くまで、"] },
+        { "text": "ペナルティーエリアの外で待ちます。", "lines": ["ペナルティーエリアの", "外で待ちます。"] }
+      ] },
+    { "scene": "mate", "text": "味方はペナルティーエリアの中にいてもいいので、短いパスでつなぐこともできます。", "preGap": 1.0,
+      "subs": [
+        { "text": "味方は", "show": false },
+        { "text": "ペナルティーエリアの中にいてもいいので、", "show": false },
+        { "text": "短いパスでつなぐこともできます。", "lines": ["短いパスで", "つなぐこともできます。"] }
+      ] },
+    { "scene": "summary", "text": "まとめると、置く場所はゴールエリアの中なら自由。相手は外で待つ、です。", "preGap": 0.4,
+      "subs": [ { "text": "まとめると、", "show": false }, { "text": "置く場所は", "show": false }, { "text": "ゴールエリアの中なら自由。", "show": false }, { "text": "相手は外で待つ、です。", "show": false } ] }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "09-line",
+  "title": "このボール、もう出た？ライン判定の見方",
+  "audio": "voice/09-line.wav",
+  "duration": 31.044,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [],
+  "sceneOrder": [
+    "hook",
+    "question",
+    "axis",
+    "inplay",
+    "air",
+    "feet",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 3.646
+    },
+    "question": {
+      "start": 3.646,
+      "end": 6.785
+    },
+    "axis": {
+      "start": 6.785,
+      "end": 11.671
+    },
+    "inplay": {
+      "start": 11.671,
+      "end": 15.533
+    },
+    "air": {
+      "start": 15.533,
+      "end": 20.792
+    },
+    "feet": {
+      "start": 20.792,
+      "end": 25.584
+    },
+    "summary": {
+      "start": 25.584,
+      "end": 31.044
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "ラインにかかってたら、まだ中です。",
+      "start": 0.92,
+      "speechStart": 0.993,
+      "end": 2.968
+    },
+    {
+      "index": 1,
+      "scene": "question",
+      "text": "このボール、もう出たと思いますか？",
+      "start": 3.868,
+      "speechStart": 3.946,
+      "end": 6.012
+    },
+    {
+      "index": 2,
+      "scene": "axis",
+      "text": "見るのは、ボールの全体がラインを越えたかどうかです。",
+      "start": 7.012,
+      "speechStart": 7.085,
+      "end": 9.999
+    },
+    {
+      "index": 3,
+      "scene": "inplay",
+      "text": "一部でもライン上にかかっていれば、まだインプレーです。",
+      "start": 11.899,
+      "speechStart": 11.971,
+      "end": 14.96
+    },
+    {
+      "index": 4,
+      "scene": "air",
+      "text": "空中でも同じです。真上から見て、全体が越えたかで決まります。",
+      "start": 15.76,
+      "speechStart": 15.833,
+      "end": 19.92
+    },
+    {
+      "index": 5,
+      "scene": "feet",
+      "text": "選手の足が外に出ていても、ボールが中ならプレーは続きます。",
+      "start": 21.02,
+      "speechStart": 21.092,
+      "end": 24.711
+    },
+    {
+      "index": 6,
+      "scene": "summary",
+      "text": "まとめると、ライン判定はボールの全体です。",
+      "start": 25.811,
+      "speechStart": 25.884,
+      "end": 28.744
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "ラインにかかってたら、",
+      "lines": [
+        "ラインにかかってたら、"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 2.282
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "まだ中です。",
+      "lines": [
+        "まだ中です。"
+      ],
+      "show": false,
+      "start": 2.282,
+      "end": 2.895
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "このボール、",
+      "lines": [
+        "このボール、"
+      ],
+      "show": false,
+      "start": 3.868,
+      "end": 4.818
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "もう出たと思いますか？",
+      "lines": [
+        "もう出たと思いますか？"
+      ],
+      "show": false,
+      "start": 4.818,
+      "end": 5.934
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "見るのは、",
+      "lines": [
+        "見るのは、"
+      ],
+      "show": true,
+      "start": 7.012,
+      "end": 7.857
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "ボールの全体が",
+      "lines": [
+        "ボールの全体が"
+      ],
+      "show": true,
+      "start": 7.857,
+      "end": 8.693
+    },
+    {
+      "sentence": 2,
+      "scene": "axis",
+      "text": "ラインを越えたかどうかです。",
+      "lines": [
+        "ラインを越えたか",
+        "どうかです。"
+      ],
+      "show": true,
+      "start": 8.693,
+      "end": 9.926
+    },
+    {
+      "sentence": 3,
+      "scene": "inplay",
+      "text": "一部でもライン上に",
+      "lines": [
+        "一部でもライン上に"
+      ],
+      "show": true,
+      "start": 11.899,
+      "end": 12.955
+    },
+    {
+      "sentence": 3,
+      "scene": "inplay",
+      "text": "かかっていれば、",
+      "lines": [
+        "かかっていれば、"
+      ],
+      "show": true,
+      "start": 12.955,
+      "end": 14
+    },
+    {
+      "sentence": 3,
+      "scene": "inplay",
+      "text": "まだインプレーです。",
+      "lines": [
+        "まだインプレーです。"
+      ],
+      "show": true,
+      "start": 14,
+      "end": 14.887
+    },
+    {
+      "sentence": 4,
+      "scene": "air",
+      "text": "空中でも同じです。",
+      "lines": [
+        "空中でも同じです。"
+      ],
+      "show": false,
+      "start": 15.76,
+      "end": 17.325
+    },
+    {
+      "sentence": 4,
+      "scene": "air",
+      "text": "真上から見て、",
+      "lines": [
+        "真上から見て、"
+      ],
+      "show": true,
+      "start": 17.325,
+      "end": 18.407
+    },
+    {
+      "sentence": 4,
+      "scene": "air",
+      "text": "全体が越えたかで決まります。",
+      "lines": [
+        "全体が越えたかで",
+        "決まります。"
+      ],
+      "show": true,
+      "start": 18.407,
+      "end": 19.847
+    },
+    {
+      "sentence": 5,
+      "scene": "feet",
+      "text": "選手の足が外に出ていても、",
+      "lines": [
+        "選手の足が",
+        "外に出ていても、"
+      ],
+      "show": true,
+      "start": 21.02,
+      "end": 22.99
+    },
+    {
+      "sentence": 5,
+      "scene": "feet",
+      "text": "ボールが中なら",
+      "lines": [
+        "ボールが中なら"
+      ],
+      "show": true,
+      "start": 22.99,
+      "end": 23.725
+    },
+    {
+      "sentence": 5,
+      "scene": "feet",
+      "text": "プレーは続きます。",
+      "lines": [
+        "プレーは続きます。"
+      ],
+      "show": true,
+      "start": 23.725,
+      "end": 24.638
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "まとめると、",
+      "lines": [
+        "まとめると、"
+      ],
+      "show": false,
+      "start": 25.811,
+      "end": 26.93
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "ライン判定はボールの全体です。",
+      "lines": [
+        "ライン判定はボールの全体です。"
+      ],
+      "show": false,
+      "start": 26.93,
+      "end": 28.671
+    }
+  ],
+  "warnings": []
+}
