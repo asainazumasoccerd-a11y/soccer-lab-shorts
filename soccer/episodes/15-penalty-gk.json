@@ -1,0 +1,42 @@
+{
+  "id": "15-penalty-gk",
+  "title": "ペナルティーキック、キーパーはどこまで出られる？",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2, "dur": 0.5, "gapAfter": 0.3, "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.3,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    { "scene": "hook", "text": "蹴られる前に前に出たら、反則です。",
+      "kanaFix": [["ケ'ラレル", "ケラレ'ル"], ["デタ'ラ", "デ'タラ"]],
+      "subs": [ { "text": "蹴られる前に", "show": false }, { "text": "前に出たら、", "show": false }, { "text": "反則です。", "show": false } ] },
+    { "scene": "question", "text": "ペナルティーキック、キーパーはどこまで出られる？", "preGap": 0.2,
+      "kanaFix": [["デラレル'", "デラレ'ル"]],
+      "subs": [ { "text": "ペナルティーキック、", "show": false }, { "text": "キーパーは", "show": false }, { "text": "どこまで出られる？", "show": false } ] },
+    { "scene": "answer", "text": "答えは、蹴られる瞬間まで、前に出られない。", "preGap": 0.4,
+      "kanaFix": [["ケ'ラレル", "ケラレ'ル"], ["デラレナイ'", "デラレ'ナイ"]],
+      "subs": [ { "text": "答えは、", "show": false }, { "text": "蹴られる瞬間まで、", "show": false }, { "text": "前に出られない。", "show": false } ] },
+    { "scene": "feet", "text": "少なくとも片足の一部が、ゴールラインに触れているか、その真上か、後方にあること。", "preGap": 0.5,
+      "subs": [
+        { "text": "少なくとも片足の一部が、", "lines": ["少なくとも", "片足の一部が、"] },
+        { "text": "ゴールラインに触れているか、", "lines": ["ゴールラインに", "触れているか、"] },
+        { "text": "その真上か、", "lines": ["その真上か、", "後方にあること。"] },
+        { "text": "後方にあること。", "lines": ["その真上か、", "後方にあること。"] }
+      ] },
+    { "scene": "ng", "text": "だから、蹴られる前に両足がラインより前に出ていたら反則。", "preGap": 0.6,
+      "kanaFix": [["ケ'ラレル", "ケラレ'ル"], ["デテ'/イタ'ラ", "デ'テイタラ"]],
+      "subs": [ { "text": "だから、", "lines": ["だから、", "蹴られる前に"] }, { "text": "蹴られる前に", "lines": ["だから、", "蹴られる前に"] }, { "text": "両足がラインより前に", "show": false }, { "text": "出ていたら", "show": false }, { "text": "反則。", "show": false } ] },
+    { "scene": "after", "text": "蹴られた後なら、前に出てセーブしに行ってよい。", "preGap": 0.5, "say": "蹴られたあとなら、前に出てセーブしに行ってよい。",
+      "kanaFix": [["ケ'ラレタ", "ケラレ'タ"], ["デテ'", "デ'テ"], ["イッテヨイ'", "イッテヨ'イ"]],
+      "subs": [ { "text": "蹴られた後なら、", "say": "蹴られたあとなら、", "show": false }, { "text": "前に出て", "lines": ["前に出て", "セーブしに行ってよい。"] }, { "text": "セーブしに行ってよい。", "lines": ["前に出て", "セーブしに行ってよい。"] } ] },
+    { "scene": "summary", "text": "まとめ：出られるのは、ボールが蹴られてから。", "preGap": 0.7, "say": "まとめ。出られるのは、ボールが蹴られてから。",
+      "kanaFix": [["デラレル'/ノワ'", "デラレ'ルノワ"], ["ケ'ラレテカラ", "ケラレ'テカラ"]],
+      "subs": [ { "text": "まとめ：", "say": "まとめ。", "show": false }, { "text": "出られるのは、", "show": false }, { "text": "ボールが蹴られてから。", "show": false } ] }
+  ]
+}

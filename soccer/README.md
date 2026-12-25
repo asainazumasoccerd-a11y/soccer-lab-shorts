@@ -61,6 +61,10 @@ node scripts/render.mjs --ep 3v3                 # out13/
 # 14本目（コーナーキック）
 node scripts/synth.mjs episodes/14-cornerkick.json
 node scripts/render.mjs --ep cornerkick          # out14/
+
+# 15本目（ペナルティーキックのキーパー）
+node scripts/synth.mjs episodes/15-penalty-gk.json
+node scripts/render.mjs --ep penalty-gk          # out15/
 ```
 
 ## 構成
@@ -82,5 +86,6 @@ node scripts/render.mjs --ep cornerkick          # out14/
 - `src/goalPitch.tsx` / `src/GoalKick.tsx` / `src/ThumbnailGoalKick.tsx` … 12本目「ゴールキックはどこから蹴る？」（自陣ゴール前の平面図。ゴールエリア＝エメラルド、ペナルティーエリア＝イエロー。ボールがゴールエリア内、蹴る前の相手がペナルティーエリア外にいることをコードで検査）
 - `src/game3v3Pitch.tsx` / `src/ThreeV3.tsx` / `src/ThumbnailThreeV3.tsx` … 13本目「3対3、空いてる味方は見えてる？」（ミニゴール2つの小さなコート1枚で全場面を通す）
 - `src/cornerPitch.tsx` / `src/CornerKick.tsx` / `src/ThumbnailCornerKick.tsx` … 14本目「コーナーキック、ボールはどこに置く？」（コーナー付近の拡大図。コーナーエリア半径1m・ボール22cm・ライン12cmの実寸比。OK/NG の位置と相手の9.15mをコードで検査）
+- `src/penaltyPitch.tsx` / `src/PenaltyGk.tsx` / `src/ThumbnailPenaltyGk.tsx` … 15本目「ペナルティーキック、キーパーはどこまで出られる？」（ゴールを奥、キッカーを手前に置いた平面図＋ゴール正面図＋足とゴールラインの拡大図。足がラインに触れる・真上・後方・両足とも前をコードで検査）
 - 冒頭ホイッスルは 4本目から実録音源（`assets/whistle/`、SpliceSound CC0）。エピソードJSONの `whistle.file` で指定すると合成音の代わりに使う
 - スタイル：ダークネイビー #0B132B、イエロー #FFE600、エメラルド #00D1B2、コーラル #FF5A5F、Noto Sans JP。セーフゾーン 上下250px・右160px

@@ -42,6 +42,9 @@ import timing13 from './timing/13-3v3.json';
 import { CornerKick } from './CornerKick';
 import { ThumbnailCornerKick } from './ThumbnailCornerKick';
 import timing14 from './timing/14-cornerkick.json';
+import { PenaltyGk } from './PenaltyGk';
+import { ThumbnailPenaltyGk } from './ThumbnailPenaltyGk';
+import timing15 from './timing/15-penalty-gk.json';
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -88,5 +91,8 @@ export const Root: React.FC = () => (
     <Composition id="CornerKick" component={CornerKick} width={1080} height={1920} fps={FPS}
       durationInFrames={Math.ceil(timing14.duration * FPS)} />
     <Still id="CornerKickThumb" component={ThumbnailCornerKick} width={1080} height={1920} />
+    <Composition id="PenaltyGk" component={PenaltyGk} width={1080} height={1920} fps={FPS}
+      durationInFrames={Math.ceil(timing15.duration * FPS)} />
+    <Still id="PenaltyGkThumb" component={ThumbnailPenaltyGk} width={1080} height={1920} />
   </>
 );
