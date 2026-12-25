@@ -141,3 +141,15 @@
 - Remotion: `AngerThumb`（サムネイル）, `Anger`（動画）… `src/Anger.tsx`
 - 肩書きの札（`Credential`）は交渉術シリーズの共通の軸。冒頭とサムネイルで最大の文字にする
 - 成果物: `out10/commulabo-negotiation1-shorts.mp4`, `out10/thumbnail.png`, `out10/description.txt`, `out10/brief.md`
+
+## 11本目: 「上司に確認します」が交渉を止める理由（交渉術シリーズ #2）
+
+1080×1920 / 30fps / 34.3秒 / -15.1 LUFS（TP -1.2 dBFS）
+
+```bash
+./render11.sh
+```
+- 構成: 肩書き＋答え先出し（0秒〜「決められる範囲と期限を先に言う」）→ 場面圧縮（相手側に「範囲？」「期限？」の空白、交渉の矢印が止まる）→ 返し（決められる範囲＝自分で判断／超える分＝確認＋期限）→ 締め（空白が埋まり矢印が動き直す）→ シリーズ表記と次回予告
+- 台本 `script11.json`（文言変更禁止。読みだけ「#2」→だいにかい、「○○」→まるまる。話速は冒頭文1.12、2文目1.03、本文0.92、末尾2文1.3）→ `public/narration11.wav`, `src/timeline11.json`
+- Remotion: `BossCheckThumb`（サムネイル）, `BossCheck`（動画）… `src/BossCheck.tsx`
+- 成果物: `out11/commulabo-negotiation2-shorts.mp4`, `out11/thumbnail.png`, `out11/description.txt`, `out11/brief.md`

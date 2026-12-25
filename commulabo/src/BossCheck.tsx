@@ -171,8 +171,17 @@ const RangeIcon: React.FC<{size: number}> = ({size}) => (
   </svg>
 );
 
+/** 「○○」。フォントの字形は線が細いので輪を描く */
+const Maru: React.FC<{size: number; color: string}> = ({size, color}) => (
+  <span style={{display: 'inline-flex', gap: size * 0.12, verticalAlign: '-0.08em'}}>
+    {[0, 1].map((k) => (
+      <span key={k} style={{width: size, height: size, boxSizing: 'border-box', borderRadius: '50%', border: `${size * 0.17}px solid ${color}`}} />
+    ))}
+  </span>
+);
+
 /** 相手に渡す札（範囲・期限）。白地に図と文字 */
-const Card: React.FC<{kind: 'range' | 'limit'; w: number; h: number; note?: string; turn?: number}> = ({kind, w, h, note, turn = 1}) => (
+const Card: React.FC<{kind: 'range' | 'limit'; w: number; h: number; note?: React.ReactNode; turn?: number}> = ({kind, w, h, note, turn = 1}) => (
   <div
     style={{
       width: w,
@@ -340,8 +349,8 @@ const Scene: React.FC<{t: number}> = ({t}) => {
         <Lane pos={run * FLOW} stop={stop} />
       </div>
       {/* 待つ: 止まったレーンの上で時計だけが回る */}
-      <div style={{position: 'absolute', left: 470 - 100, top: LANE.y - 22, opacity: clamp01(wait * 2), transform: `scale(${0.4 + 0.6 * wait})`, filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.6))'}}>
-        <Clock size={200} turn={(t - Q.matsu) * 0.8} />
+      <div style={{position: 'absolute', left: 690, top: LANE.y - 12, opacity: clamp01(wait * 2), transform: `scale(${0.4 + 0.6 * wait})`, filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.6))'}}>
+        <Clock size={174} turn={(t - Q.matsu) * 0.8} />
       </div>
     </Fill>
   );
@@ -389,9 +398,7 @@ const Boxes: React.FC<{t: number}> = ({t}) => {
         </Chip>
       </div>
       <div style={{position: 'absolute', left: SAFE.left, width: CW, top: 278, textAlign: 'center', ...show(cut)}}>
-        <Stroked size={76} color={C.yellow} stroke={C.navy} sw={14} style={{display: 'inline-block'}}>
-          ○○
-        </Stroked>
+        <Maru size={72} color={C.yellow} />
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <rect x={SAFE.left} y={400} width={CW * bar} height={76} rx={22} fill={C.navy3} />
@@ -410,7 +417,7 @@ const Boxes: React.FC<{t: number}> = ({t}) => {
           </Stroked>
           <div style={{position: 'relative', height: 304}}>
             <Person color={C.emerald} size={0.8} />
-            <div style={{position: 'absolute', right: -46, bottom: -8}}>
+            <div style={{position: 'absolute', right: -46, bottom: -8, height: 126, borderRadius: '50%', background: C.navy2, boxShadow: `0 0 0 ${10 * clamp01(ck)}px ${C.navy2}`, opacity: clamp01(ck * 2)}}>
               <Check size={126} p={ck} />
             </div>
           </div>
@@ -485,7 +492,7 @@ const Go: React.FC<{t: number}> = ({t}) => {
             </div>
             {p > 0.01 && (
               <div style={{position: 'absolute', left: x, top: y, transform: `scale(${0.4 + 0.6 * p})`, transformOrigin: '50% 50%', opacity: clamp01(p * 4)}}>
-                <Card kind={k} w={SLOT.w} h={SLOT.h} note={i ? '明日の午前中' : '○○まで'} turn={p} />
+                <Card kind={k} w={SLOT.w} h={SLOT.h} note={i ? '明日の午前中' : <><Maru size={36} color={C.navy} />まで</>} turn={p} />
               </div>
             )}
           </React.Fragment>
