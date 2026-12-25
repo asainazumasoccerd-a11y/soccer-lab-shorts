@@ -57,6 +57,10 @@ node scripts/render.mjs --ep goalkick            # out12/
 # 13本目（3対3）
 node scripts/synth.mjs episodes/13-3v3.json
 node scripts/render.mjs --ep 3v3                 # out13/
+
+# 14本目（コーナーキック）
+node scripts/synth.mjs episodes/14-cornerkick.json
+node scripts/render.mjs --ep cornerkick          # out14/
 ```
 
 ## 構成
@@ -77,5 +81,6 @@ node scripts/render.mjs --ep 3v3                 # out13/
 - `src/eightPitch.tsx` / `src/EightOffside.tsx` / `src/ThumbnailEightOffside.tsx` … 11本目「8人制にオフサイドはある？」（8人制・11人制の全面コートをメートル座標で描画。カメラの拡大率を場面ごとに変え、オフサイドラインは選手配置から計算）
 - `src/goalPitch.tsx` / `src/GoalKick.tsx` / `src/ThumbnailGoalKick.tsx` … 12本目「ゴールキックはどこから蹴る？」（自陣ゴール前の平面図。ゴールエリア＝エメラルド、ペナルティーエリア＝イエロー。ボールがゴールエリア内、蹴る前の相手がペナルティーエリア外にいることをコードで検査）
 - `src/game3v3Pitch.tsx` / `src/ThreeV3.tsx` / `src/ThumbnailThreeV3.tsx` … 13本目「3対3、空いてる味方は見えてる？」（ミニゴール2つの小さなコート1枚で全場面を通す）
+- `src/cornerPitch.tsx` / `src/CornerKick.tsx` / `src/ThumbnailCornerKick.tsx` … 14本目「コーナーキック、ボールはどこに置く？」（コーナー付近の拡大図。コーナーエリア半径1m・ボール22cm・ライン12cmの実寸比。OK/NG の位置と相手の9.15mをコードで検査）
 - 冒頭ホイッスルは 4本目から実録音源（`assets/whistle/`、SpliceSound CC0）。エピソードJSONの `whistle.file` で指定すると合成音の代わりに使う
 - スタイル：ダークネイビー #0B132B、イエロー #FFE600、エメラルド #00D1B2、コーラル #FF5A5F、Noto Sans JP。セーフゾーン 上下250px・右160px
