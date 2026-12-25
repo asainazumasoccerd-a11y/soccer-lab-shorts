@@ -1,0 +1,393 @@
+{
+  "id": "07-backpass",
+  "title": "バックパス、キーパーは手で取れる？",
+  "audio": "voice/07-backpass.wav",
+  "duration": 38.08,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sceneOrder": [
+    "hook",
+    "answer",
+    "ok",
+    "axis",
+    "throw",
+    "ifk",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 4.087
+    },
+    "answer": {
+      "start": 4.087,
+      "end": 12.244
+    },
+    "ok": {
+      "start": 12.244,
+      "end": 19.443
+    },
+    "axis": {
+      "start": 19.443,
+      "end": 23.405
+    },
+    "throw": {
+      "start": 23.405,
+      "end": 27.535
+    },
+    "ifk": {
+      "start": 27.535,
+      "end": 31.345
+    },
+    "summary": {
+      "start": 31.345,
+      "end": 38.08
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "味方からのバックパス、キーパーは手で取れる？",
+      "start": 0.92,
+      "speechStart": 0.997,
+      "end": 3.715
+    },
+    {
+      "index": 1,
+      "scene": "answer",
+      "text": "答えは、取れません。",
+      "start": 4.315,
+      "speechStart": 4.387,
+      "end": 5.797
+    },
+    {
+      "index": 2,
+      "scene": "answer",
+      "text": "味方が意図的にキックしたボールを、キーパーが手や腕で触ると反則です。",
+      "start": 6.047,
+      "speechStart": 6.121,
+      "end": 10.271
+    },
+    {
+      "index": 3,
+      "scene": "ok",
+      "text": "ただし、全部がダメなわけではありません。",
+      "start": 12.471,
+      "speechStart": 12.544,
+      "end": 14.978
+    },
+    {
+      "index": 4,
+      "scene": "ok",
+      "text": "相手のシュートや、味方に当たって跳ねたボールは、手で取れます。",
+      "start": 15.328,
+      "speechStart": 15.4,
+      "end": 19.072
+    },
+    {
+      "index": 5,
+      "scene": "axis",
+      "text": "見るのは一つです。",
+      "start": 19.672,
+      "speechStart": 19.743,
+      "end": 20.675
+    },
+    {
+      "index": 6,
+      "scene": "axis",
+      "text": "味方が意図的に蹴ったかどうか。",
+      "start": 20.925,
+      "speechStart": 20.997,
+      "end": 22.631
+    },
+    {
+      "index": 7,
+      "scene": "throw",
+      "text": "味方のスローインを直接受けて、手で触るのも反則です。",
+      "start": 23.631,
+      "speechStart": 23.705,
+      "end": 27.162
+    },
+    {
+      "index": 8,
+      "scene": "ifk",
+      "text": "反則したら、相手チームの間接フリーキックになります。",
+      "start": 27.762,
+      "speechStart": 27.835,
+      "end": 30.973
+    },
+    {
+      "index": 9,
+      "scene": "summary",
+      "text": "バックパスは足で受ける。",
+      "start": 31.573,
+      "speechStart": 31.645,
+      "end": 32.906
+    },
+    {
+      "index": 10,
+      "scene": "summary",
+      "text": "手で取れるのは、意図的なキックじゃないときです。",
+      "start": 33.156,
+      "speechStart": 33.228,
+      "end": 35.78
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "味方からのバックパス、",
+      "lines": [
+        "味方からのバックパス、"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 2.582
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "キーパーは手で取れる？",
+      "lines": [
+        "キーパーは手で取れる？"
+      ],
+      "show": false,
+      "start": 2.582,
+      "end": 3.638
+    },
+    {
+      "sentence": 1,
+      "scene": "answer",
+      "text": "答えは、",
+      "lines": [
+        "答えは、"
+      ],
+      "show": false,
+      "start": 4.315,
+      "end": 5.203
+    },
+    {
+      "sentence": 1,
+      "scene": "answer",
+      "text": "取れません。",
+      "lines": [
+        "取れません。"
+      ],
+      "show": false,
+      "start": 5.203,
+      "end": 5.725
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "味方が意図的にキックしたボールを、",
+      "lines": [
+        "味方が意図的に",
+        "キックしたボールを、"
+      ],
+      "show": true,
+      "start": 6.047,
+      "end": 8.204
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "キーパーが手や腕で触ると",
+      "lines": [
+        "キーパーが手や腕で触ると"
+      ],
+      "show": true,
+      "start": 8.204,
+      "end": 9.604
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "反則です。",
+      "lines": [
+        "反則です。"
+      ],
+      "show": true,
+      "start": 9.604,
+      "end": 10.198
+    },
+    {
+      "sentence": 3,
+      "scene": "ok",
+      "text": "ただし、",
+      "lines": [
+        "ただし、"
+      ],
+      "show": true,
+      "start": 12.471,
+      "end": 13.361
+    },
+    {
+      "sentence": 3,
+      "scene": "ok",
+      "text": "全部がダメなわけではありません。",
+      "lines": [
+        "全部がダメな",
+        "わけではありません。"
+      ],
+      "show": true,
+      "start": 13.361,
+      "end": 14.905
+    },
+    {
+      "sentence": 4,
+      "scene": "ok",
+      "text": "相手のシュートや、",
+      "lines": [
+        "相手のシュートや、"
+      ],
+      "show": true,
+      "start": 15.328,
+      "end": 16.549
+    },
+    {
+      "sentence": 4,
+      "scene": "ok",
+      "text": "味方に当たって跳ねたボールは、",
+      "lines": [
+        "味方に当たって",
+        "跳ねたボールは、"
+      ],
+      "show": true,
+      "start": 16.549,
+      "end": 18.374
+    },
+    {
+      "sentence": 4,
+      "scene": "ok",
+      "text": "手で取れます。",
+      "lines": [
+        "手で取れます。"
+      ],
+      "show": true,
+      "start": 18.374,
+      "end": 19
+    },
+    {
+      "sentence": 5,
+      "scene": "axis",
+      "text": "見るのは一つです。",
+      "lines": [
+        "見るのは一つです。"
+      ],
+      "show": true,
+      "start": 19.672,
+      "end": 20.604
+    },
+    {
+      "sentence": 6,
+      "scene": "axis",
+      "text": "味方が意図的に",
+      "lines": [
+        "味方が意図的に"
+      ],
+      "show": false,
+      "start": 20.925,
+      "end": 21.867
+    },
+    {
+      "sentence": 6,
+      "scene": "axis",
+      "text": "蹴ったかどうか。",
+      "lines": [
+        "蹴ったかどうか。"
+      ],
+      "show": false,
+      "start": 21.867,
+      "end": 22.559
+    },
+    {
+      "sentence": 7,
+      "scene": "throw",
+      "text": "味方のスローインを直接受けて、",
+      "lines": [
+        "味方のスローインを",
+        "直接受けて、"
+      ],
+      "show": true,
+      "start": 23.631,
+      "end": 25.783
+    },
+    {
+      "sentence": 7,
+      "scene": "throw",
+      "text": "手で触るのも反則です。",
+      "lines": [
+        "手で触るのも反則です。"
+      ],
+      "show": true,
+      "start": 25.783,
+      "end": 27.089
+    },
+    {
+      "sentence": 8,
+      "scene": "ifk",
+      "text": "反則したら、",
+      "lines": [
+        "反則したら、"
+      ],
+      "show": true,
+      "start": 27.762,
+      "end": 28.859
+    },
+    {
+      "sentence": 8,
+      "scene": "ifk",
+      "text": "相手チームの間接フリーキックになります。",
+      "lines": [
+        "相手チームの間接フリーキックになります。"
+      ],
+      "show": false,
+      "start": 28.859,
+      "end": 30.9
+    },
+    {
+      "sentence": 9,
+      "scene": "summary",
+      "text": "バックパスは足で受ける。",
+      "lines": [
+        "バックパスは足で受ける。"
+      ],
+      "show": false,
+      "start": 31.573,
+      "end": 32.834
+    },
+    {
+      "sentence": 10,
+      "scene": "summary",
+      "text": "手で取れるのは、",
+      "lines": [
+        "手で取れるのは、"
+      ],
+      "show": false,
+      "start": 33.156,
+      "end": 34.293
+    },
+    {
+      "sentence": 10,
+      "scene": "summary",
+      "text": "意図的なキックじゃないときです。",
+      "lines": [
+        "意図的なキックじゃないときです。"
+      ],
+      "show": false,
+      "start": 34.293,
+      "end": 35.708
+    }
+  ],
+  "warnings": []
+}
