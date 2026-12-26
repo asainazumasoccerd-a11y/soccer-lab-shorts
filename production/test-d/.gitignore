@@ -1,0 +1,5 @@
+node_modules/
+fonts/
+voice/
+.voicevox/
+__pycache__/
