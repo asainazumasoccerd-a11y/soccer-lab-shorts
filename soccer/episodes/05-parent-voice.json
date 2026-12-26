@@ -1,0 +1,228 @@
+{
+  "id": "05-parent-voice",
+  "title": "試合中の親の声かけ、NGとOK",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.15,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2,
+    "dur": 0.5,
+    "gapAfter": 0.3,
+    "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.2,
+  "gapBetweenScenes": 0.4,
+  "tail": 1.7,
+  "sentences": [
+    {
+      "scene": "hook",
+      "text": "「シュート！」その声で、子どもの足が止まることがあります。",
+      "subs": [
+        {
+          "text": "「シュート！」",
+          "show": false
+        },
+        {
+          "text": "その声で、",
+          "show": false
+        },
+        {
+          "text": "子どもの足が止まることがあります。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "reason",
+      "text": "ボールを持った瞬間、子どもが見ているのは、相手と、味方と、ゴールです。",
+      "subs": [
+        {
+          "text": "ボールを持った瞬間、"
+        },
+        {
+          "text": "子どもが見ているのは、"
+        },
+        {
+          "text": "相手と、",
+          "lines": [
+            "相手と、味方と、ゴールです。"
+          ]
+        },
+        {
+          "text": "味方と、",
+          "lines": [
+            "相手と、味方と、ゴールです。"
+          ]
+        },
+        {
+          "text": "ゴールです。",
+          "lines": [
+            "相手と、味方と、ゴールです。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "reason",
+      "text": "そこに大人の指示が重なると、自分の判断より、声の指示が先に来てしまいます。",
+      "subs": [
+        {
+          "text": "そこに大人の指示が重なると、",
+          "lines": [
+            "そこに大人の指示が",
+            "重なると、"
+          ]
+        },
+        {
+          "text": "自分の判断より、"
+        },
+        {
+          "text": "声の指示が先に来てしまいます。",
+          "lines": [
+            "声の指示が",
+            "先に来てしまいます。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "ng",
+      "text": "NGは、判断の答えを言う声かけです。",
+      "subs": [
+        {
+          "text": "NGは、",
+          "show": false
+        },
+        {
+          "text": "判断の答えを言う声かけです。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "ng",
+      "text": "「シュート！」「パス！」「下がれ！」。",
+      "subs": [
+        {
+          "text": "「シュート！」",
+          "show": false
+        },
+        {
+          "text": "「パス！」",
+          "show": false
+        },
+        {
+          "text": "「下がれ！」。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "ng",
+      "text": "子どもが選ぶ前に、大人が答えを決める形になります。",
+      "subs": [
+        {
+          "text": "子どもが選ぶ前に、"
+        },
+        {
+          "text": "大人が答えを決める形になります。",
+          "lines": [
+            "大人が答えを決める",
+            "形になります。"
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "ok",
+      "text": "OKは、終わったプレーへの声かけです。",
+      "preGap": 0.45,
+      "subs": [
+        {
+          "text": "OKは、",
+          "show": false
+        },
+        {
+          "text": "終わったプレーへの声かけです。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "ok",
+      "text": "「ナイスチャレンジ！」「次、切り替えよう」。",
+      "subs": [
+        {
+          "text": "「ナイスチャレンジ！」",
+          "show": false
+        },
+        {
+          "text": "「次、切り替えよう」。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "ok",
+      "text": "選んだことを認めて、次のプレーに向かわせます。",
+      "subs": [
+        {
+          "text": "選んだことを認めて、"
+        },
+        {
+          "text": "次のプレーに向かわせます。"
+        }
+      ]
+    },
+    {
+      "scene": "roles",
+      "text": "役割は3つです。",
+      "subs": [
+        {
+          "text": "役割は3つです。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "roles",
+      "text": "判断は子ども、指示はコーチ、応援は親。",
+      "subs": [
+        {
+          "text": "判断は子ども、",
+          "show": false
+        },
+        {
+          "text": "指示はコーチ、",
+          "show": false
+        },
+        {
+          "text": "応援は親。",
+          "show": false
+        }
+      ]
+    },
+    {
+      "scene": "summary",
+      "text": "声かけは、「シュート！」より「ナイスチャレンジ！」。",
+      "subs": [
+        {
+          "text": "声かけは、",
+          "show": false
+        },
+        {
+          "text": "「シュート！」より",
+          "show": false,
+          "say": "シュートより"
+        },
+        {
+          "text": "「ナイスチャレンジ！」。",
+          "show": false
+        }
+      ],
+      "say": "声かけは、シュートより、ナイスチャレンジ！。"
+    }
+  ]
+}

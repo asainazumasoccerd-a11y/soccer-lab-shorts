@@ -1,0 +1,409 @@
+{
+  "id": "02-offside",
+  "title": "オフサイドは、いつ決まる？",
+  "audio": "voice/02-offside.wav",
+  "duration": 41.825,
+  "sceneOrder": [
+    "hook",
+    "rewind",
+    "safe",
+    "ng",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 6.703
+    },
+    "rewind": {
+      "start": 6.703,
+      "end": 14.415
+    },
+    "safe": {
+      "start": 14.415,
+      "end": 20.682
+    },
+    "ng": {
+      "start": 20.682,
+      "end": 31.239
+    },
+    "summary": {
+      "start": 31.239,
+      "end": 41.825
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "パスを受けたとき、守備より前にいたらオフサイド。",
+      "start": 0.4,
+      "speechStart": 0.47,
+      "end": 3.184
+    },
+    {
+      "index": 1,
+      "scene": "hook",
+      "text": "…見る瞬間は、そこじゃないんです。",
+      "start": 3.884,
+      "speechStart": 3.954,
+      "end": 5.783
+    },
+    {
+      "index": 2,
+      "scene": "rewind",
+      "text": "判定するのは、味方がボールを蹴った瞬間。",
+      "start": 6.933,
+      "speechStart": 7.003,
+      "end": 9.578
+    },
+    {
+      "index": 3,
+      "scene": "rewind",
+      "text": "そのとき黄色の9番は、後方から2人目の相手と横並びです。",
+      "start": 10.128,
+      "speechStart": 10.198,
+      "end": 13.947
+    },
+    {
+      "index": 4,
+      "scene": "safe",
+      "text": "横並びならオフサイドポジションではありません。",
+      "start": 14.647,
+      "speechStart": 14.715,
+      "end": 16.833
+    },
+    {
+      "index": 5,
+      "scene": "safe",
+      "text": "そこから走ってパスに触れても、反則にはなりません。",
+      "start": 17.183,
+      "speechStart": 17.254,
+      "end": 20.213
+    },
+    {
+      "index": 6,
+      "scene": "ng",
+      "text": "では、蹴る瞬間に一歩前だったら。",
+      "start": 20.913,
+      "speechStart": 20.982,
+      "end": 23.142
+    },
+    {
+      "index": 7,
+      "scene": "ng",
+      "text": "相手陣内で、ボールよりも、後方から2人目の相手よりもゴールに近い位置です。",
+      "start": 23.592,
+      "speechStart": 23.662,
+      "end": 28.275
+    },
+    {
+      "index": 8,
+      "scene": "ng",
+      "text": "この位置にいるだけでは反則ではありません。",
+      "start": 28.625,
+      "speechStart": 28.695,
+      "end": 30.769
+    },
+    {
+      "index": 9,
+      "scene": "summary",
+      "text": "でも、そのパスに触れたらオフサイドです。",
+      "start": 31.469,
+      "speechStart": 31.539,
+      "end": 33.783
+    },
+    {
+      "index": 10,
+      "scene": "summary",
+      "text": "見るのは受けた瞬間じゃなく、蹴った瞬間。",
+      "start": 34.483,
+      "speechStart": 34.554,
+      "end": 37.043
+    },
+    {
+      "index": 11,
+      "scene": "summary",
+      "text": "試合で迷ったら、ここに戻ってください。",
+      "start": 37.493,
+      "speechStart": 37.564,
+      "end": 39.925
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "パスを受けたとき、守備より前にいたらオフサイド。",
+      "lines": [
+        "パスを受けたとき、守備より前にいたらオフサイド。"
+      ],
+      "show": false,
+      "start": 0.4,
+      "end": 3.114
+    },
+    {
+      "sentence": 1,
+      "scene": "hook",
+      "text": "…見る瞬間は、",
+      "lines": [
+        "…見る瞬間は、"
+      ],
+      "show": true,
+      "start": 3.884,
+      "end": 4.937
+    },
+    {
+      "sentence": 1,
+      "scene": "hook",
+      "text": "そこじゃないんです。",
+      "lines": [
+        "そこじゃないんです。"
+      ],
+      "show": true,
+      "start": 4.937,
+      "end": 5.712
+    },
+    {
+      "sentence": 2,
+      "scene": "rewind",
+      "text": "判定するのは、",
+      "lines": [
+        "判定するのは、"
+      ],
+      "show": true,
+      "start": 6.933,
+      "end": 8.063
+    },
+    {
+      "sentence": 2,
+      "scene": "rewind",
+      "text": "味方がボールを蹴った瞬間。",
+      "lines": [
+        "味方がボールを",
+        "蹴った瞬間。"
+      ],
+      "show": true,
+      "start": 8.063,
+      "end": 9.508
+    },
+    {
+      "sentence": 3,
+      "scene": "rewind",
+      "text": "そのとき黄色の9番は、",
+      "lines": [
+        "そのとき黄色の9番は、"
+      ],
+      "show": true,
+      "start": 10.128,
+      "end": 11.913
+    },
+    {
+      "sentence": 3,
+      "scene": "rewind",
+      "text": "後方から2人目の相手と",
+      "lines": [
+        "後方から2人目の",
+        "相手と"
+      ],
+      "show": true,
+      "start": 11.913,
+      "end": 13.218
+    },
+    {
+      "sentence": 3,
+      "scene": "rewind",
+      "text": "横並びです。",
+      "lines": [
+        "横並びです。"
+      ],
+      "show": true,
+      "start": 13.218,
+      "end": 13.877
+    },
+    {
+      "sentence": 4,
+      "scene": "safe",
+      "text": "横並びなら",
+      "lines": [
+        "横並びなら"
+      ],
+      "show": true,
+      "start": 14.647,
+      "end": 15.312
+    },
+    {
+      "sentence": 4,
+      "scene": "safe",
+      "text": "オフサイドポジションではありません。",
+      "lines": [
+        "オフサイドポジション",
+        "ではありません。"
+      ],
+      "show": true,
+      "start": 15.312,
+      "end": 16.765
+    },
+    {
+      "sentence": 5,
+      "scene": "safe",
+      "text": "そこから走ってパスに触れても、",
+      "lines": [
+        "そこから走って",
+        "パスに触れても、"
+      ],
+      "show": true,
+      "start": 17.183,
+      "end": 19.111
+    },
+    {
+      "sentence": 5,
+      "scene": "safe",
+      "text": "反則にはなりません。",
+      "lines": [
+        "反則にはなりません。"
+      ],
+      "show": true,
+      "start": 19.111,
+      "end": 20.142
+    },
+    {
+      "sentence": 6,
+      "scene": "ng",
+      "text": "では、蹴る瞬間に一歩前だったら。",
+      "lines": [
+        "では、蹴る瞬間に",
+        "一歩前だったら。"
+      ],
+      "show": true,
+      "start": 20.913,
+      "end": 23.072
+    },
+    {
+      "sentence": 7,
+      "scene": "ng",
+      "text": "相手陣内で、",
+      "lines": [
+        "相手陣内で、"
+      ],
+      "show": true,
+      "start": 23.592,
+      "end": 24.76
+    },
+    {
+      "sentence": 7,
+      "scene": "ng",
+      "text": "ボールよりも、",
+      "lines": [
+        "ボールよりも、"
+      ],
+      "show": true,
+      "start": 24.76,
+      "end": 25.71
+    },
+    {
+      "sentence": 7,
+      "scene": "ng",
+      "text": "後方から2人目の相手よりも",
+      "lines": [
+        "後方から2人目の",
+        "相手よりも"
+      ],
+      "show": true,
+      "start": 25.71,
+      "end": 27.216
+    },
+    {
+      "sentence": 7,
+      "scene": "ng",
+      "text": "ゴールに近い位置です。",
+      "lines": [
+        "ゴールに近い位置です。"
+      ],
+      "show": true,
+      "start": 27.216,
+      "end": 28.205
+    },
+    {
+      "sentence": 8,
+      "scene": "ng",
+      "text": "この位置にいるだけでは",
+      "lines": [
+        "この位置に",
+        "いるだけでは"
+      ],
+      "show": true,
+      "start": 28.625,
+      "end": 29.666
+    },
+    {
+      "sentence": 8,
+      "scene": "ng",
+      "text": "反則ではありません。",
+      "lines": [
+        "反則ではありません。"
+      ],
+      "show": true,
+      "start": 29.666,
+      "end": 30.699
+    },
+    {
+      "sentence": 9,
+      "scene": "summary",
+      "text": "でも、そのパスに触れたら",
+      "lines": [
+        "でも、",
+        "そのパスに触れたら"
+      ],
+      "show": true,
+      "start": 31.469,
+      "end": 33.05
+    },
+    {
+      "sentence": 9,
+      "scene": "summary",
+      "text": "オフサイドです。",
+      "lines": [
+        "オフサイドです。"
+      ],
+      "show": true,
+      "start": 33.05,
+      "end": 33.713
+    },
+    {
+      "sentence": 10,
+      "scene": "summary",
+      "text": "見るのは受けた瞬間じゃなく、",
+      "lines": [
+        "見るのは受けた瞬間じゃなく、"
+      ],
+      "show": false,
+      "start": 34.483,
+      "end": 36.286
+    },
+    {
+      "sentence": 10,
+      "scene": "summary",
+      "text": "蹴った瞬間。",
+      "lines": [
+        "蹴った瞬間。"
+      ],
+      "show": false,
+      "start": 36.286,
+      "end": 36.972
+    },
+    {
+      "sentence": 11,
+      "scene": "summary",
+      "text": "試合で迷ったら、ここに戻ってください。",
+      "lines": [
+        "試合で迷ったら、",
+        "ここに戻ってください。"
+      ],
+      "show": true,
+      "start": 37.493,
+      "end": 39.854
+    }
+  ],
+  "warnings": []
+}

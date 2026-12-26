@@ -1,0 +1,388 @@
+{
+  "id": "15-penalty-gk",
+  "title": "ペナルティーキック、キーパーはどこまで出られる？",
+  "audio": "voice/15-penalty-gk.wav",
+  "duration": 32.643,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [],
+  "sceneOrder": [
+    "hook",
+    "question",
+    "answer",
+    "feet",
+    "ng",
+    "after",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 3.909
+    },
+    "question": {
+      "start": 3.909,
+      "end": 7.635
+    },
+    "answer": {
+      "start": 7.635,
+      "end": 11.902
+    },
+    "feet": {
+      "start": 11.902,
+      "end": 18.542
+    },
+    "ng": {
+      "start": 18.542,
+      "end": 23.311
+    },
+    "after": {
+      "start": 23.311,
+      "end": 27.363
+    },
+    "summary": {
+      "start": 27.363,
+      "end": 32.643
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "蹴られる前に前に出たら、反則です。",
+      "start": 0.92,
+      "speechStart": 0.993,
+      "end": 3.331
+    },
+    {
+      "index": 1,
+      "scene": "question",
+      "text": "ペナルティーキック、キーパーはどこまで出られる？",
+      "start": 4.131,
+      "speechStart": 4.209,
+      "end": 6.861
+    },
+    {
+      "index": 2,
+      "scene": "answer",
+      "text": "答えは、蹴られる瞬間まで、前に出られない。",
+      "start": 7.861,
+      "speechStart": 7.935,
+      "end": 11.029
+    },
+    {
+      "index": 3,
+      "scene": "feet",
+      "text": "少なくとも片足の一部が、ゴールラインに触れているか、その真上か、後方にあること。",
+      "start": 12.129,
+      "speechStart": 12.202,
+      "end": 17.569
+    },
+    {
+      "index": 4,
+      "scene": "ng",
+      "text": "だから、蹴られる前に両足がラインより前に出ていたら反則。",
+      "start": 18.769,
+      "speechStart": 18.842,
+      "end": 22.439
+    },
+    {
+      "index": 5,
+      "scene": "after",
+      "text": "蹴られた後なら、前に出てセーブしに行ってよい。",
+      "start": 23.539,
+      "speechStart": 23.611,
+      "end": 26.291
+    },
+    {
+      "index": 6,
+      "scene": "summary",
+      "text": "まとめ：出られるのは、ボールが蹴られてから。",
+      "start": 27.591,
+      "speechStart": 27.663,
+      "end": 30.343
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "蹴られる前に",
+      "lines": [
+        "蹴られる前に"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 1.664
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "前に出たら、",
+      "lines": [
+        "前に出たら、"
+      ],
+      "show": false,
+      "start": 1.664,
+      "end": 2.647
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "反則です。",
+      "lines": [
+        "反則です。"
+      ],
+      "show": false,
+      "start": 2.647,
+      "end": 3.257
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "ペナルティーキック、",
+      "lines": [
+        "ペナルティーキック、"
+      ],
+      "show": false,
+      "start": 4.131,
+      "end": 5.435
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "キーパーは",
+      "lines": [
+        "キーパーは"
+      ],
+      "show": false,
+      "start": 5.435,
+      "end": 5.968
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "どこまで出られる？",
+      "lines": [
+        "どこまで出られる？"
+      ],
+      "show": false,
+      "start": 5.968,
+      "end": 6.783
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "答えは、",
+      "lines": [
+        "答えは、"
+      ],
+      "show": false,
+      "start": 7.861,
+      "end": 8.805
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "蹴られる瞬間まで、",
+      "lines": [
+        "蹴られる瞬間まで、"
+      ],
+      "show": false,
+      "start": 8.805,
+      "end": 10.17
+    },
+    {
+      "sentence": 2,
+      "scene": "answer",
+      "text": "前に出られない。",
+      "lines": [
+        "前に出られない。"
+      ],
+      "show": false,
+      "start": 10.17,
+      "end": 10.956
+    },
+    {
+      "sentence": 3,
+      "scene": "feet",
+      "text": "少なくとも片足の一部が、",
+      "lines": [
+        "少なくとも",
+        "片足の一部が、"
+      ],
+      "show": true,
+      "start": 12.129,
+      "end": 14.067
+    },
+    {
+      "sentence": 3,
+      "scene": "feet",
+      "text": "ゴールラインに触れているか、",
+      "lines": [
+        "ゴールラインに",
+        "触れているか、"
+      ],
+      "show": true,
+      "start": 14.067,
+      "end": 15.635
+    },
+    {
+      "sentence": 3,
+      "scene": "feet",
+      "text": "その真上か、",
+      "lines": [
+        "その真上か、",
+        "後方にあること。"
+      ],
+      "show": true,
+      "start": 15.635,
+      "end": 16.602
+    },
+    {
+      "sentence": 3,
+      "scene": "feet",
+      "text": "後方にあること。",
+      "lines": [
+        "その真上か、",
+        "後方にあること。"
+      ],
+      "show": true,
+      "start": 16.602,
+      "end": 17.496
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "だから、",
+      "lines": [
+        "だから、",
+        "蹴られる前に"
+      ],
+      "show": true,
+      "start": 18.769,
+      "end": 19.595
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "蹴られる前に",
+      "lines": [
+        "だから、",
+        "蹴られる前に"
+      ],
+      "show": true,
+      "start": 19.595,
+      "end": 20.278
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "両足がラインより前に",
+      "lines": [
+        "両足がラインより前に"
+      ],
+      "show": false,
+      "start": 20.278,
+      "end": 21.45
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "出ていたら",
+      "lines": [
+        "出ていたら"
+      ],
+      "show": false,
+      "start": 21.45,
+      "end": 21.901
+    },
+    {
+      "sentence": 4,
+      "scene": "ng",
+      "text": "反則。",
+      "lines": [
+        "反則。"
+      ],
+      "show": false,
+      "start": 21.901,
+      "end": 22.366
+    },
+    {
+      "sentence": 5,
+      "scene": "after",
+      "text": "蹴られた後なら、",
+      "lines": [
+        "蹴られた後なら、"
+      ],
+      "show": false,
+      "start": 23.539,
+      "end": 24.708
+    },
+    {
+      "sentence": 5,
+      "scene": "after",
+      "text": "前に出て",
+      "lines": [
+        "前に出て",
+        "セーブしに行ってよい。"
+      ],
+      "show": true,
+      "start": 24.708,
+      "end": 25.221
+    },
+    {
+      "sentence": 5,
+      "scene": "after",
+      "text": "セーブしに行ってよい。",
+      "lines": [
+        "前に出て",
+        "セーブしに行ってよい。"
+      ],
+      "show": true,
+      "start": 25.221,
+      "end": 26.218
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "まとめ：",
+      "lines": [
+        "まとめ："
+      ],
+      "show": false,
+      "start": 27.591,
+      "end": 28.401
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "出られるのは、",
+      "lines": [
+        "出られるのは、"
+      ],
+      "show": false,
+      "start": 28.401,
+      "end": 29.311
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "ボールが蹴られてから。",
+      "lines": [
+        "ボールが蹴られてから。"
+      ],
+      "show": false,
+      "start": 29.311,
+      "end": 30.271
+    }
+  ],
+  "warnings": []
+}

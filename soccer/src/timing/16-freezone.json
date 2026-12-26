@@ -1,0 +1,489 @@
+{
+  "id": "16-freezone",
+  "title": "3対3、空いてる味方をどうすれば使える？",
+  "audio": "voice/16-freezone.wav",
+  "duration": 39.533,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [
+    {
+      "type": "rewind",
+      "before": 2,
+      "lead": 0.1,
+      "dur": 0.8,
+      "peakDb": -12,
+      "start": 6.731,
+      "end": 7.531
+    }
+  ],
+  "sceneOrder": [
+    "fail",
+    "aim",
+    "setup",
+    "two",
+    "one",
+    "turn",
+    "win",
+    "talk",
+    "level",
+    "goal"
+  ],
+  "scenes": {
+    "fail": {
+      "start": 0,
+      "end": 7.438
+    },
+    "aim": {
+      "start": 7.438,
+      "end": 10.259
+    },
+    "setup": {
+      "start": 10.259,
+      "end": 15.477
+    },
+    "two": {
+      "start": 15.477,
+      "end": 18.19
+    },
+    "one": {
+      "start": 18.19,
+      "end": 20.454
+    },
+    "turn": {
+      "start": 20.454,
+      "end": 24.046
+    },
+    "win": {
+      "start": 24.046,
+      "end": 26.283
+    },
+    "talk": {
+      "start": 26.283,
+      "end": 29.891
+    },
+    "level": {
+      "start": 29.891,
+      "end": 33.243
+    },
+    "goal": {
+      "start": 33.243,
+      "end": 39.533
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "fail",
+      "text": "3対3で、ボールを持った子が一人で突っ込んでしまう。",
+      "start": 0.92,
+      "speechStart": 0.987,
+      "end": 3.811
+    },
+    {
+      "index": 1,
+      "scene": "fail",
+      "text": "逆サイドの味方は空いてるのに、使えずに取られる。",
+      "start": 3.911,
+      "speechStart": 3.977,
+      "end": 6.631
+    },
+    {
+      "index": 2,
+      "scene": "aim",
+      "text": "そこで、フリーゾーン3対3です。",
+      "start": 7.671,
+      "speechStart": 7.738,
+      "end": 10.252
+    },
+    {
+      "index": 3,
+      "scene": "setup",
+      "text": "コートの左右に、守備が入れないゾーンを作ります。",
+      "start": 10.492,
+      "speechStart": 10.559,
+      "end": 13.265
+    },
+    {
+      "index": 4,
+      "scene": "setup",
+      "text": "入れるのは、攻める側の1人だけ。",
+      "start": 13.365,
+      "speechStart": 13.432,
+      "end": 15.371
+    },
+    {
+      "index": 5,
+      "scene": "two",
+      "text": "ゾーンの味方を使って決めたら2点。",
+      "start": 15.711,
+      "speechStart": 15.777,
+      "end": 17.833
+    },
+    {
+      "index": 6,
+      "scene": "one",
+      "text": "使わずに決めたら1点。",
+      "start": 18.423,
+      "speechStart": 18.49,
+      "end": 20.098
+    },
+    {
+      "index": 7,
+      "scene": "turn",
+      "text": "奪ったら、すぐ逆のゴールへ。条件は同じです。",
+      "start": 20.688,
+      "speechStart": 20.754,
+      "end": 23.739
+    },
+    {
+      "index": 8,
+      "scene": "win",
+      "text": "2分で、点の多いチームが勝ち。",
+      "start": 24.279,
+      "speechStart": 24.346,
+      "end": 26.273
+    },
+    {
+      "index": 9,
+      "scene": "talk",
+      "text": "声かけは、受ける前に。「次、どこが空いてる？」",
+      "start": 26.513,
+      "speechStart": 26.583,
+      "end": 29.884
+    },
+    {
+      "index": 10,
+      "scene": "level",
+      "text": "慣れたら、守備もゾーンに入ってよいことにします。",
+      "start": 30.124,
+      "speechStart": 30.191,
+      "end": 33.036
+    },
+    {
+      "index": 11,
+      "scene": "goal",
+      "text": "目指すのは、この形。逆サイドの味方を使って、ゴールです。",
+      "start": 33.476,
+      "speechStart": 33.543,
+      "end": 37.433
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "3対3で、",
+      "lines": [
+        "3対3で、"
+      ],
+      "show": true,
+      "start": 0.92,
+      "end": 1.968
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "ボールを持った子が",
+      "lines": [
+        "ボールを持った子が"
+      ],
+      "show": true,
+      "start": 1.968,
+      "end": 2.732
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "一人で突っ込んでしまう。",
+      "lines": [
+        "一人で突っ込んでしまう。"
+      ],
+      "show": true,
+      "start": 2.732,
+      "end": 3.744
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "逆サイドの味方は",
+      "lines": [
+        "逆サイドの味方は"
+      ],
+      "show": true,
+      "start": 3.911,
+      "end": 4.923
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "空いてるのに、",
+      "lines": [
+        "空いてるのに、"
+      ],
+      "show": true,
+      "start": 4.923,
+      "end": 5.754
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "使えずに取られる。",
+      "lines": [
+        "使えずに取られる。"
+      ],
+      "show": true,
+      "start": 5.754,
+      "end": 6.564
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "そこで、",
+      "lines": [
+        "そこで、"
+      ],
+      "show": false,
+      "start": 7.671,
+      "end": 8.446
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "フリーゾーン3対3です。",
+      "lines": [
+        "フリーゾーン3対3です。"
+      ],
+      "show": false,
+      "start": 8.446,
+      "end": 10.185
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "コートの左右に、",
+      "lines": [
+        "コートの左右に、"
+      ],
+      "show": true,
+      "start": 10.492,
+      "end": 11.657
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "守備が入れない",
+      "lines": [
+        "守備が入れない"
+      ],
+      "show": true,
+      "start": 11.657,
+      "end": 12.427
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "ゾーンを作ります。",
+      "lines": [
+        "ゾーンを作ります。"
+      ],
+      "show": true,
+      "start": 12.427,
+      "end": 13.198
+    },
+    {
+      "sentence": 4,
+      "scene": "setup",
+      "text": "入れるのは、",
+      "lines": [
+        "入れるのは、"
+      ],
+      "show": true,
+      "start": 13.365,
+      "end": 14.276
+    },
+    {
+      "sentence": 4,
+      "scene": "setup",
+      "text": "攻める側の1人だけ。",
+      "lines": [
+        "攻める側の1人だけ。"
+      ],
+      "show": true,
+      "start": 14.276,
+      "end": 15.304
+    },
+    {
+      "sentence": 5,
+      "scene": "two",
+      "text": "ゾーンの味方を使って",
+      "lines": [
+        "ゾーンの味方を使って"
+      ],
+      "show": true,
+      "start": 15.711,
+      "end": 16.784
+    },
+    {
+      "sentence": 5,
+      "scene": "two",
+      "text": "決めたら2点。",
+      "lines": [
+        "決めたら2点。"
+      ],
+      "show": true,
+      "start": 16.784,
+      "end": 17.767
+    },
+    {
+      "sentence": 6,
+      "scene": "one",
+      "text": "使わずに決めたら1点。",
+      "lines": [
+        "使わずに決めたら1点。"
+      ],
+      "show": true,
+      "start": 18.423,
+      "end": 20.031
+    },
+    {
+      "sentence": 7,
+      "scene": "turn",
+      "text": "奪ったら、",
+      "lines": [
+        "奪ったら、"
+      ],
+      "show": true,
+      "start": 20.688,
+      "end": 21.517
+    },
+    {
+      "sentence": 7,
+      "scene": "turn",
+      "text": "すぐ逆のゴールへ。",
+      "lines": [
+        "すぐ逆のゴールへ。"
+      ],
+      "show": true,
+      "start": 21.517,
+      "end": 22.776
+    },
+    {
+      "sentence": 7,
+      "scene": "turn",
+      "text": "条件は同じです。",
+      "lines": [
+        "条件は同じです。"
+      ],
+      "show": true,
+      "start": 22.776,
+      "end": 23.673
+    },
+    {
+      "sentence": 8,
+      "scene": "win",
+      "text": "2分で、点の多いチームが勝ち。",
+      "lines": [
+        "2分で、点の多いチームが勝ち。"
+      ],
+      "show": false,
+      "start": 24.279,
+      "end": 26.206
+    },
+    {
+      "sentence": 9,
+      "scene": "talk",
+      "text": "声かけは、受ける前に。",
+      "lines": [
+        "声かけは、受ける前に。"
+      ],
+      "show": true,
+      "start": 26.513,
+      "end": 28.458
+    },
+    {
+      "sentence": 9,
+      "scene": "talk",
+      "text": "「次、どこが空いてる？」",
+      "lines": [
+        "「次、どこが空いてる？」"
+      ],
+      "show": false,
+      "start": 28.458,
+      "end": 29.814
+    },
+    {
+      "sentence": 10,
+      "scene": "level",
+      "text": "慣れたら、",
+      "lines": [
+        "慣れたら、"
+      ],
+      "show": true,
+      "start": 30.124,
+      "end": 30.866
+    },
+    {
+      "sentence": 10,
+      "scene": "level",
+      "text": "守備もゾーンに入って",
+      "lines": [
+        "守備もゾーンに入って"
+      ],
+      "show": true,
+      "start": 30.866,
+      "end": 32.21
+    },
+    {
+      "sentence": 10,
+      "scene": "level",
+      "text": "よいことにします。",
+      "lines": [
+        "よいことにします。"
+      ],
+      "show": true,
+      "start": 32.21,
+      "end": 32.969
+    },
+    {
+      "sentence": 11,
+      "scene": "goal",
+      "text": "目指すのは、この形。",
+      "lines": [
+        "目指すのは、この形。"
+      ],
+      "show": true,
+      "start": 33.476,
+      "end": 35.279
+    },
+    {
+      "sentence": 11,
+      "scene": "goal",
+      "text": "逆サイドの味方を使って、",
+      "lines": [
+        "逆サイドの味方を使って、"
+      ],
+      "show": true,
+      "start": 35.279,
+      "end": 36.906
+    },
+    {
+      "sentence": 11,
+      "scene": "goal",
+      "text": "ゴールです。",
+      "lines": [
+        "ゴールです。"
+      ],
+      "show": true,
+      "start": 36.906,
+      "end": 37.367
+    }
+  ],
+  "warnings": []
+}

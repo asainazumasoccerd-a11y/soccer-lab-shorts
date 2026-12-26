@@ -1,0 +1,43 @@
+{
+  "id": "11-8aside-offside",
+  "title": "8人制にオフサイドはある？",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2, "dur": 0.5, "gapAfter": 0.3, "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.25,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    { "scene": "hook", "text": "8人制でも、オフサイドはあります。",
+      "subs": [ { "text": "8人制でも、", "show": false }, { "text": "オフサイドはあります。", "show": false } ] },
+    { "scene": "question", "text": "8人制にオフサイドはあると思いますか？", "preGap": 0.3,
+      "subs": [ { "text": "8人制に", "show": false }, { "text": "オフサイドはあると思いますか？", "show": false } ] },
+    { "scene": "changes", "text": "8人制で変えているのは、人数、コートの大きさ、交代、試合時間などです。", "preGap": 0.5,
+      "subs": [
+        { "text": "8人制で変えているのは、", "lines": ["8人制で", "変えているのは、"] },
+        { "text": "人数、", "lines": ["人数、", "コートの大きさ、"] },
+        { "text": "コートの大きさ、", "lines": ["人数、", "コートの大きさ、"] },
+        { "text": "交代、", "lines": ["交代、", "試合時間などです。"] },
+        { "text": "試合時間などです。", "lines": ["交代、", "試合時間などです。"] }
+      ] },
+    { "scene": "axis", "text": "オフサイドは、変えている部分に入っていません。", "preGap": 0.2,
+      "subs": [
+        { "text": "オフサイドは、" },
+        { "text": "変えている部分に入っていません。", "lines": ["変えている部分に", "入っていません。"] }
+      ] },
+    { "scene": "same", "text": "だから判定は、11人制と同じです。", "preGap": 1.3,
+      "subs": [ { "text": "だから判定は、", "show": false }, { "text": "11人制と同じです。", "show": false } ] },
+    { "scene": "caveat", "text": "ただし低学年や地域の大会では、要項でなしにしている場合があります。", "preGap": 0.5,
+      "subs": [
+        { "text": "ただし低学年や地域の大会では、", "lines": ["ただし低学年や", "地域の大会では、"] },
+        { "text": "要項でなしにしている場合があります。", "lines": ["要項でなしに", "している場合があります。"] }
+      ] },
+    { "scene": "summary", "text": "まとめると、原則あり。大会要項を確認です。", "preGap": 0.4,
+      "subs": [ { "text": "まとめると、", "show": false }, { "text": "原則あり。", "show": false }, { "text": "大会要項を確認です。", "show": false } ] }
+  ]
+}
