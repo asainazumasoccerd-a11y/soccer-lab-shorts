@@ -15,6 +15,7 @@ const patch = <M extends THREE.Material>(m: M, extra?: (s: any) => void): M => {
       { float v = seen(); vec3 c = gl_FragColor.rgb; float l = dot(c, vec3(0.3, 0.59, 0.11)); vec3 dk = vec3(0.05, 0.09, 0.2) * uGhost * (l * 5.0 + 0.12); gl_FragColor.rgb = mix(c, mix(dk, c * 1.12, v), uDark); }`);
     extra?.(s);
   };
+  m.customProgramCacheKey = () => (extra ? extra.toString() : 'base'); // 差し込みの違うシェーダが使い回されないように
   return m;
 };
 const std = (c: string, r = 0.75) => patch(new THREE.MeshStandardMaterial({ color: c, roughness: r }));
@@ -60,7 +61,7 @@ const figure = (shirt: string, hair: string, skin: string, shoe: string, k = 1):
     const th = new THREE.Group(), sh = new THREE.Group(), ft = new THREE.Group();
     const a = cap(0.088, TH - 0.08, mK); a.position.y = -TH / 2; th.add(a); const sho = cap(0.122, 0.12, mP); sho.position.y = -0.1; th.add(sho);
     const b = cap(0.076, SH - 0.1, mSo); b.position.y = -SH / 2 - 0.02; sh.add(b); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.084, 14, 12), mK); sh.add(kn);
-    const f = cap(0.078, 0.15, mB); f.rotation.x = Math.PI / 2; f.position.set(0, 0.0, 0.055); ft.add(f); const so = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.03, 0.27), mW); so.position.set(0, -0.066, 0.055); ft.add(so);
+    const f = cap(0.078, 0.15, mB); f.rotation.x = Math.PI / 2; f.position.set(0, 0.0, 0.055); ft.add(f); const so = cap(0.08, 0.15, mW); so.rotation.x = Math.PI / 2; so.scale.set(1, 1, 0.3); so.position.set(0, -0.06, 0.055); ft.add(so);
     g.add(th, sh, ft); return { th, sh, ft };
   });
   const arms = [-1, 1].map((q) => { const l = new THREE.Group(); l.position.set(0.255 * q, 0.56, 0); const a = cap(0.07, 0.12, mS); a.position.y = -0.07; l.add(a); const b = cap(0.054, 0.32, mK); b.position.y = -0.27; l.add(b); body.add(l); return l; });
@@ -72,7 +73,7 @@ const bone = (o: THREE.Group, from: THREE.Vector3, to: THREE.Vector3) => { o.pos
 export type Face = { look?: number; mouth?: number; brow?: number }; // look: 目の上下（-1=足元のボール … 0=正面）
 export type State = {
   clip: ClipId; ct: number; cam: THREE.PerspectiveCamera; now: number; dark: number; ghost?: number; s1?: [number, number, number, number]; s2?: [number, number, number, number];
-  hideA?: boolean; faceA?: Face; faceD?: Face; headA?: number; yawA?: number; door?: number; open?: number; side?: 1 | -1; path?: number; shock?: number; foot?: number; coach?: number; coachTalk?: number; mega?: number; kidsUp?: number; lineA?: number; lineD?: number;
+  hideA?: boolean; hideD?: boolean; coachX?: number; faceA?: Face; faceD?: Face; headA?: number; yawA?: number; door?: number; open?: number; side?: 1 | -1; path?: number; shock?: number; foot?: number; coach?: number; coachTalk?: number; mega?: number; kidsUp?: number; lineA?: number; lineD?: number;
 };
 const DOOR = { w: 1.5, h: 1.95 };
 export const doorAt = (clip: ClipId, side: number): V => { const s = CLIPS[clip].steps, e = s[s.length - 1]; const z = posAt(CLIPS[clip], 1, e[1])[1]; return [side * 1.2, z]; };
@@ -137,10 +138,10 @@ export class World {
       // 踏み出した瞬間は、体が踏み出した足のほうへ傾く
       let lean = 0; for (const [a, b, k, x] of i ? c.steps : []) lean += clamp((t - a) / (b - a)) * (1 - clamp((t - b - 0.18) / 0.3)) * (k ? -1 : 1) * 0.17 * clamp((Math.abs(x) - 0.3) * 2);
       const low = i ? 0.68 : 0.76; this.pose(f, { x: p[0], z: p[1], yaw, feet, hip: mix(low, 0.79, run) + 0.008 * Math.sin(s.now * 4 + i * 2), roll: lean - clamp(lx * 0.035, -0.16, 0.16) * (i ? 0.4 : 1), pitch: mix(i ? 0.24 : 0.16, 0.2 + 0.02 * fz, run),
-        head: i ? [-0.14, 0] : [s.headA ?? 0.32, 0], face: i ? s.faceD ?? { look: -0.5 } : s.faceA ?? { look: -0.9 }, arms: [[swing * run - 0.2, mix(i ? 0.85 : 0.5, 0.22, run)], [-swing * run - 0.2, mix(i ? 0.85 : 0.5, 0.22, run)]] }); if (!i) f.g.visible = !s.hideA;
+        head: i ? [-0.14, 0] : [s.headA ?? 0.32, 0], face: i ? s.faceD ?? { look: -0.5 } : s.faceA ?? { look: -0.9 }, arms: [[swing * run - 0.2, mix(i ? 0.85 : 0.5, 0.22, run)], [-swing * run - 0.2, mix(i ? 0.85 : 0.5, 0.22, run)]] }); f.g.visible = !(i ? s.hideD : s.hideA);
     });
     const std2 = (x: number, z: number, k: number, yaw: number) => [-1, 1].map((q) => ({ x: x + Math.cos(yaw) * 0.14 * q * k, y: 0, z: z - Math.sin(yaw) * 0.14 * q * k })); const m = s.mega ?? 0;
-    this.coach.g.visible = (s.coach ?? 1) > 0; this.pose(this.coach, { x: 1.75, z: -7.7, yaw: -0.2, feet: std2(1.75, -7.7, 1.3, -0.2), hip: 0.79, pitch: 0.05 + 0.1 * m, face: { look: 0, mouth: Math.max(m, (s.coachTalk ?? 0) * 0.6) * (0.6 + 0.4 * Math.sin(s.now * 26)), brow: Math.max(m, s.coachTalk ?? 0) }, arms: [[mix(-0.1, -2.5, m), mix(0.2, -0.32, m)], [mix(-0.1, -2.5, m), mix(0.2, -0.32, m)]] });
+    this.coach.g.visible = (s.coach ?? 1) > 0; this.pose(this.coach, { x: s.coachX ?? 0.95, z: -7.7, yaw: -0.2, feet: std2(s.coachX ?? 0.95, -7.7, 1.3, -0.2), hip: 0.79, pitch: 0.05 + 0.1 * m, face: { look: 0, mouth: Math.max(m, (s.coachTalk ?? 0) * 0.6) * (0.6 + 0.4 * Math.sin(s.now * 26)), brow: Math.max(m, s.coachTalk ?? 0) }, arms: [[mix(-0.1, -2.5, m), mix(0.2, -0.32, m)], [mix(-0.1, -2.5, m), mix(0.2, -0.32, m)]] });
     this.kids.forEach((f, i) => { const x = -3.3 - i * 0.85, z = -8.6 + i * 0.5, y = 0.35, u = s.kidsUp ?? 0, j = u * Math.abs(Math.sin(s.now * 9 + i)) * 0.16; this.pose(f, { x, z, yaw: y, feet: std2(x, z, 0.97, y).map((q) => ({ ...q, y: j })), hip: 0.78 + j + 0.008 * Math.sin(s.now * 3 + i * 2), arms: [[mix(-0.1, 0, u), mix(0.18, 2.6, u)], [mix(-0.1, 0, u), mix(0.18, 2.6, u)]], face: { look: -0.1, mouth: 0.8 * u } }); });
     const b = ballAt(c, t); this.ball.position.set(b[0], 0.15, b[1]); this.ball.rotation.set(b[1] / 0.15 + 0.4, 0, -b[0] / 0.15);
     U.uDark.value = s.dark; U.uGhost.value = s.ghost ?? 0.12; U.uS1.value.set(...(s.s1 ?? [0, 0, 0, 0.001])); U.uS2.value.set(...(s.s2 ?? [0, 0, 0, 0.001]));

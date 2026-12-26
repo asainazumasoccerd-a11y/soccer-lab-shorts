@@ -27,21 +27,21 @@ const stealMap: [number, number][] = [[S.steal, 1.5], [T_STEAL2, 2.28], [T_LINE3
 export const T_FAKE = cap2('feint') + 0.12, T_REAL = E.feint + 0.42, T_LINE4 = S.after - 0.5;
 const feintMap: [number, number][] = [[S.feint, 0.1], [cap2('feint') - 0.1, 0.55], [T_FAKE, 0.76], [E.feint - 0.05, 1.05], [T_REAL, 1.81], [T_LINE4, 3.77], [S.after, 4.2]];
 
-const HOOK: Cam = { p: [1.9, 2.35, 6.1], l: [0.0, 1.0, -1.2], f: 45 };
+const HOOK: Cam = { p: [1.35, 3.45, 6.7], l: [-0.12, 1.0, -0.8], f: 45 };
 export type Shot = State & { id: string };
 export const stateAt = (t: number): Shot => {
   const cam = new THREE.PerspectiveCamera(45, 1080 / 1920, 0.05, 200);
   const put = (c: Cam) => { cam.fov = c.f; cam.position.set(...c.p); cam.lookAt(...c.l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
   const base = { cam, now: t, dark: 0 };
   if (t < S.sign - 0.25) { // 声が届くころには、扉は閉まっている
-    const ct = pw(t, badMap); const u = ramp(t, E.shout, S.shut); put(keys(t, [[0, HOOK], [E.shout, { ...HOOK, p: [1.75, 2.25, 5.75] }], [T_SHUT, { p: [1.0, 1.95, 4.9], l: [-0.35, 1.05, -1.2], f: 45 }], [S.shut + 0.3, { p: [1.1, 2.1, 5.2], l: [-0.35, 0.95, -0.9], f: 45 }], [S.sign - 0.25, { p: [1.6, 2.7, 6.2], l: [-0.3, 0.8, -0.2], f: 47 }]]));
+    const ct = pw(t, badMap); const u = ramp(t, E.shout, S.shut); put(keys(t, [[0, HOOK], [E.shout, { ...HOOK, p: [1.25, 3.3, 6.4] }], [T_SHUT, { p: [1.1, 3.0, 5.9], l: [-0.25, 0.97, -0.8], f: 45 }], [S.shut + 0.3, { p: [1.2, 3.1, 6.1], l: [-0.3, 0.95, -0.7], f: 45 }], [S.sign - 0.25, { p: [1.6, 2.7, 6.2], l: [-0.3, 0.8, -0.2], f: 47 }]]));
     const open = t < E.shout ? ramp(t, T_STEP0 - 0.06, T_STEP0 + 0.2) : 1 - Math.pow(clamp((t - E.shout - 0.2) / (T_SHUT - E.shout - 0.2)), 1.7);
     return { ...base, id: 'hook', clip: 'bad', ct, dark: 0.55 * u * (1 - ramp(t, T_STEAL - 0.4, T_STEAL)), ghost: 0.5, s1: [0, 0.8, 0.4, 3.4], door: ramp(t, T_STEP0 - 0.1, T_STEP0 + 0.08) * (1 - ramp(t, T_STEAL - 0.15, T_STEAL + 0.3)), open, path: open * 0.8 * ramp(t, T_STEP0, T_STEP0 + 0.25),
       coach: 1, mega: ramp(t, S.shout - 0.3, S.shout) * (1 - ramp(t, E.shout, E.shout + 0.5)), faceA: { look: mix(-0.9, 0, ramp(t, T_SHUT - 0.1, T_SHUT + 0.1)), brow: 0 }, headA: mix(0.4, 0.05, ramp(t, T_SHUT - 0.1, T_SHUT + 0.2)) };
   }
   if (t < S.feet - 0.16) { // 巻き戻す
-    const ct = pw(t, [[S.sign - 0.25, 3.3], [S.sign + 1.25, 0.5], [S.feet, 0.35]]); const u = smooth((t - S.sign - 0.2) / (S.feet - S.sign)); put(go({ p: [1.6, 2.7, 6.2], l: [-0.3, 0.8, -0.2], f: 47 }, { p: [0.9, 1.0, 3.2], l: [0, 0.35, -0.4], f: 40 }, u));
-    return { ...base, id: 'rewind', clip: 'bad', ct, dark: ramp(t, S.sign - 0.2, S.sign + 0.9), ghost: 0.35, s1: [0, 0.3, -0.45, mix(4, 1.0, u)], coach: 1 };
+    const ct = pw(t, [[S.sign - 0.25, 3.3], [S.sign + 1.25, 0.5], [S.feet, 0.35]]); const u = smooth((t - S.sign - 0.2) / (S.feet - S.sign)); put(go({ p: [1.6, 2.7, 6.2], l: [-0.3, 0.8, -0.2], f: 47 }, { p: [1.0, 1.0, 3.0], l: [0, 1.12, -0.4], f: 44 }, u));
+    return { ...base, id: 'rewind', clip: 'bad', ct, dark: ramp(t, S.sign - 0.2, S.sign + 0.9), ghost: 0.35, s1: [0, 0.3, -0.45, mix(4, 1.0, u)], coach: 1, hideA: u > 0.7 };
   }
   if (t < S.only - 0.12) { // 相手の足だけ
     const ct = pw(t, [[S.feet - 0.16, -0.75], [S.only - 0.12, 0.62]]), d = posAt(CLIPS.good, 1, ct), u = (t - S.feet + 0.16) / (S.only - S.feet); put({ p: [mix(0.75, 0.35, u), 0.3, d[1] + mix(2.0, 1.75, u)], l: [0, 0.42, d[1]], f: 40 });
@@ -50,12 +50,12 @@ export const stateAt = (t: number): Shot => {
   if (t < T_OPEN - 0.55) { // その子の目：ボールだけ → 少し上げると足が見える → 1歩出る
     const ct = pw(t, [[S.only - 0.12, -0.9], [E.miss, 0.0], [S.step, 0.95], [T_FOOT, 1.26], [T_FOOT + 0.3, 1.36], [S.now, 1.39]]), a = posAt(CLIPS.good, 0, ct), b = ballAt(CLIPS.good, ct), d = posAt(CLIPS.good, 1, ct); const up = ramp(t, cap2('up') - 0.15, cap2('up') + 0.65), out = 0;
     const n = t - S.only, bob = 0.025 * Math.sin(n * 7) * (1 - ramp(t, T_FOOT - 0.3, T_FOOT)); void out;
-    const eye: P3 = [a[0] + 0.03 + bob * 0.6, 1.55 + Math.abs(bob), a[1] - 0.12]; put({ p: eye, l: [mix(b[0], b[0] * 0.3 + d[0] * 0.35, up), mix(0.1, 0.42, up), mix(b[1], d[1] + 0.55, up)], f: mix(56, 60, up) });
+    const eye: P3 = [a[0] + 0.03 + bob * 0.6, 1.55 + Math.abs(bob), a[1] - 0.12]; put({ p: eye, l: [mix(b[0], b[0] * 0.3 + d[0] * 0.85, up), mix(0.1, 0.42, up), mix(b[1], d[1] + 0.55, up)], f: mix(56, 63, up) });
     return { ...base, id: 'pov', clip: 'good', ct, dark: 1, ghost: mix(0.02, 0.1, up), hideA: true, s1: [b[0], 0.1, b[1], mix(0.62, 0.7, up)], s2: [d[0], 0.3, d[1] + 0.05, 0.05 + 1.2 * up], coach: 1, shock: (t - T_FOOT) / 0.8, foot: ramp(t, T_FOOT - 0.1, T_FOOT + 0.1), faceD: { look: -0.6 } };
   }
   if (t < S.now - 0.1) { // 止まった時間の中で視点が抜け出し、扉があく
     const ct = pw(t, [[S.open, 1.37], [S.now, 1.39]]), a = posAt(CLIPS.good, 0, ct), T0 = T_OPEN - 0.55, u = ramp(t, T0, T_OPEN + 0.35);
-    const A: Cam = { p: [a[0] + 0.03, 1.55, a[1] - 0.12], l: [0.2, 0.42, -0.1], f: 60 }, B: Cam = { p: [0.95, 2.25, 5.3], l: [-0.35, 0.95, -0.9], f: 45 }; const c = go(A, B, u); c.p[1] += Math.sin(Math.PI * u) * 0.5; c.p[0] += Math.sin(Math.PI * u) * 0.5; put(c); const op = ramp(t, T_OPEN, T_OPEN + 0.3);
+    const A: Cam = { p: [a[0] + 0.03, 1.55, a[1] - 0.12], l: [0.42, 0.42, -0.07], f: 63 }, B: Cam = { p: [1.25, 3.2, 6.3], l: [-0.15, 1.0, -0.8], f: 45 }; const c = go(A, B, u); c.p[1] += Math.sin(Math.PI * u) * 0.5; c.p[0] += Math.sin(Math.PI * u) * 0.5; put(c); const op = ramp(t, T_OPEN, T_OPEN + 0.3);
     return { ...base, id: 'freeze', clip: 'good', ct, dark: 1 - 0.35 * ramp(t, T_OPEN, T_OPEN + 0.6), ghost: 0.3, hideA: u < 0.3, s1: [a[0], 0.8, a[1], mix(0.4, 1.7, u)], s2: [0.3, 0.35, -0.55, 1.3], coach: 1, foot: 1, door: ramp(t, T_OPEN - 0.3, T_OPEN - 0.05), open: op, path: op, faceA: { look: -0.1, brow: 0.5 }, headA: 0.12 };
   }
   if (t < S.drill) { // 声を出すのは、足を見たその子
@@ -64,8 +64,8 @@ export const stateAt = (t: number): Shot => {
     return { ...base, id: 'now', clip: 'good', ct, dark: 0.6 * (1 - ramp(t, S.now + 0.1, T_RUN + 0.4)), ghost: 0.35, s1: [0, 1, 1.4, 2], coach: 0, door: 1 - ramp(t, T_RUN + 1.0, T_RUN + 1.4), open: 1, path: 1 - ramp(t, T_RUN + 0.7, T_RUN + 1.2), faceA: { look: 0.2, mouth: ramp(t, S.now - 0.05, S.now + 0.08) * (1 - ramp(t, E.now, E.now + 0.4)) + ramp(t, T_LINE, T_LINE + 0.2), brow: 1 }, headA: 0.0, lineA: ramp(t, T_LINE - 0.05, T_LINE + 0.05), kidsUp: ramp(t, T_LINE, T_LINE + 0.3) };
   }
   if (t < S.steal) { // 練習：守る子は、まず右か左に1歩
-    const ct = pw(t, drillMap); const W: Cam = { p: [0, 14.2, 10.4], l: [0, 0, -0.75], f: 47 }; const C: Cam = { p: [2.5, 3.5, 5.4], l: [-0.1, 0.55, -0.75], f: 43 };
-    put(keys(t, [[S.drill, W], [E.drill - 0.2, { ...W, p: [0, 13.3, 9.8] }], [S.rule + 0.7, C], [S.one, { ...C, p: [2.3, 3.3, 5.1] }], [T_LINE2, { p: [2.3, 3.7, 2.8], l: [-0.7, 0.5, -4.6], f: 46 }], [S.steal, { p: [2.2, 3.6, 2.4], l: [-0.7, 0.5, -5.0], f: 46 }]])); const op = ramp(t, T_FOOT2 - 0.03, T_FOOT2 + 0.2);
+    const ct = pw(t, drillMap); const W: Cam = { p: [0, 14.2, 10.4], l: [0, 0, -0.75], f: 47 }; const C: Cam = { p: [2.5, 3.5, 5.4], l: [-0.1, 0.8, -0.75], f: 48 };
+    put(keys(t, [[S.drill, W], [E.drill - 0.2, { ...W, p: [0, 13.3, 9.8] }], [S.rule + 0.7, C], [S.one, { ...C, p: [2.3, 3.3, 5.1] }], [S.one + 0.75, { p: [1.7, 4.4, 5.0], l: [-0.6, 0.6, -1.4], f: 48 }], [T_LINE2, { p: [1.1, 6.6, 1.6], l: [-0.8, 0.4, -5.2], f: 46 }], [S.steal, { p: [1.0, 6.4, 1.2], l: [-0.8, 0.4, -5.6], f: 46 }]])); const op = ramp(t, T_FOOT2 - 0.03, T_FOOT2 + 0.2);
     return { ...base, id: 'drill', clip: 'good', ct, coach: 1, foot: op * (1 - ramp(t, S.one + 0.3, S.one + 0.6)), shock: (t - T_FOOT2) / 0.8, door: op * (1 - ramp(ct, 2.6, 3)), open: op, path: op * (1 - ramp(ct, 2.6, 3)), lineA: Math.max(ramp(t, S.one, S.one + 0.2) * 0.45, ramp(t, T_LINE2 - 0.05, T_LINE2 + 0.05)), faceA: { look: -0.2 }, headA: 0.15, kidsUp: ramp(t, T_LINE2, T_LINE2 + 0.3) };
   }
   if (t < S.feint) { // 守る子も、奪って逆の線へ
@@ -73,15 +73,15 @@ export const stateAt = (t: number): Shot => {
     return { ...base, id: 'steal', clip: 'bad', ct, coach: 1, lineD: Math.max(0.45, ramp(t, T_LINE3 - 0.05, T_LINE3 + 0.05)), faceD: { look: 0, mouth: ramp(t, T_LINE3, T_LINE3 + 0.2), brow: 1 }, faceA: { look: -0.2 }, headA: 0.1 };
   }
   if (t < S.after) { // 慣れたら、フリもあり
-    const ct = pw(t, feintMap), real = ct > 1.5; const op = ramp(t, T_REAL - 0.03, T_REAL + 0.2); put(keys(t, [[S.feint, { p: [-1.7, 2.3, 5.4], l: [0.1, 0.85, -0.9], f: 43 }], [T_REAL, { p: [-1.4, 2.1, 4.9], l: [0.15, 0.85, -0.9], f: 43 }], [T_LINE4, { p: [-1.3, 2.8, 1.6], l: [0.7, 0.7, -5.4], f: 46 }], [S.after, { p: [-1.2, 2.7, 0.8], l: [0.8, 0.7, -5.8], f: 46 }]]));
-    return { ...base, id: 'feint', clip: 'feint', ct, coach: 1, side: real ? 1 : -1, door: real ? op * (1 - ramp(ct, 3.2, 3.6)) : ramp(t, T_FAKE - 0.15, T_FAKE) * (1 - ramp(t, E.feint, E.feint + 0.2)), open: real ? op : 0.32 * ramp(t, T_FAKE - 0.1, T_FAKE + 0.05) * (1 - ramp(t, T_FAKE + 0.1, T_FAKE + 0.35)), path: real ? op * (1 - ramp(ct, 3, 3.4)) : 0, shock: real ? (t - T_REAL) / 0.8 : -1, foot: real ? op * (1 - ramp(ct, 2.3, 2.6)) : 0, lineA: ramp(t, T_LINE4 - 0.05, T_LINE4 + 0.05), kidsUp: ramp(t, T_LINE4, T_LINE4 + 0.3), faceA: { look: -0.1 }, headA: 0.12 };
+    const ct = pw(t, feintMap), real = ct > 1.5; const op = ramp(t, T_REAL - 0.03, T_REAL + 0.2); put(keys(t, [[S.feint, { p: [-1.2, 3.3, 6.6], l: [0.05, 1.0, -0.8], f: 46 }], [T_REAL, { p: [-1.15, 3.2, 6.3], l: [0.12, 1.0, -0.8], f: 45 }], [T_REAL + 0.45, { p: [-1.2, 4.4, 5.2], l: [0.6, 0.6, -1.4], f: 48 }], [T_LINE4, { p: [-1.0, 6.6, 1.6], l: [0.8, 0.4, -5.2], f: 46 }], [S.after, { p: [-0.9, 6.4, 1.2], l: [0.8, 0.4, -5.6], f: 46 }]]));
+    return { ...base, id: 'feint', clip: 'feint', ct, coach: 1, coachX: 2.1, side: real ? 1 : -1, door: real ? op * (1 - ramp(ct, 3.2, 3.6)) : ramp(t, T_FAKE - 0.15, T_FAKE) * (1 - ramp(t, E.feint, E.feint + 0.2)), open: real ? op : 0.32 * ramp(t, T_FAKE - 0.1, T_FAKE + 0.05) * (1 - ramp(t, T_FAKE + 0.1, T_FAKE + 0.35)), path: real ? op * (1 - ramp(ct, 3, 3.4)) : 0, shock: real ? (t - T_REAL) / 0.8 : -1, foot: real ? op * (1 - ramp(ct, 2.3, 2.6)) : 0, lineA: ramp(t, T_LINE4 - 0.05, T_LINE4 + 0.05), kidsUp: ramp(t, T_LINE4, T_LINE4 + 0.3), faceA: { look: -0.1 }, headA: 0.12 };
   }
   if (t < S.again - 0.3) { // コーチは終わってから聞く
-    const u = ramp(t, S.after, S.again); put(go({ p: [-0.5, 1.75, -4.1], l: [1.05, 1.35, -8.0], f: 40 }, { p: [-0.2, 1.7, -4.5], l: [1.1, 1.35, -8.0], f: 40 }, u)); const q = ramp(t, S.ask - 0.05, S.ask + 0.1) * (1 - ramp(t, E.ask, E.ask + 0.2));
-    return { ...base, id: 'ask', clip: 'feint', ct: 4.86, coach: 1, yawA: 0.95, faceA: { look: 0.5, brow: 0.4 + 0.6 * q, mouth: 0.15 }, headA: -0.18, mega: 0, coachTalk: q } as Shot;
+    const u = ramp(t, S.after, S.again); put(go({ p: [0.5, 1.9, -1.6], l: [1.35, 1.8, -8.0], f: 37 }, { p: [0.6, 1.85, -2.0], l: [1.35, 1.8, -8.0], f: 37 }, u)); const q = ramp(t, S.ask - 0.05, S.ask + 0.1) * (1 - ramp(t, E.ask, E.ask + 0.2));
+    return { ...base, id: 'ask', clip: 'feint', ct: 4.86, coach: 1, coachX: 1.85, hideD: true, yawA: 0.95, faceA: { look: 0.5, brow: 0.4 + 0.6 * q, mouth: 0.15 }, headA: -0.18, mega: 0, coachTalk: q } as Shot;
   }
   // 冒頭へ戻る。最後のコマの次が、最初のコマ
-  const ct = pw(t, [[S.again - 0.3, -0.9], [S.watch, 0.0], [DUR, CT0]]), d = posAt(CLIPS.bad, 1, ct); const k = ramp(t, S.again - 0.3, S.watch + 0.6); put(go({ p: [2.1, 2.9, 7.2], l: [0, 1.0, -1.0], f: 45 }, HOOK, k)); const g = ramp(t, cap2('watch') - 0.1, cap2('watch') + 0.2) * (1 - ramp(t, DUR - 0.4, DUR - 0.03));
+  const ct = pw(t, [[S.again - 0.3, -0.9], [S.watch, 0.0], [DUR, CT0]]), d = posAt(CLIPS.bad, 1, ct); const k = ramp(t, S.again - 0.3, S.watch + 0.6); put(go({ p: [1.6, 4.1, 7.7], l: [-0.05, 0.9, -0.8], f: 45 }, HOOK, k)); const g = ramp(t, cap2('watch') - 0.1, cap2('watch') + 0.2) * (1 - ramp(t, DUR - 0.4, DUR - 0.03));
   return { ...base, id: 'loop', clip: 'bad', ct, coach: 1, dark: 0.8 * g, ghost: 0.35, s1: [d[0], 0.25, d[1], 1.35], faceA: { look: -0.9, brow: 0 }, headA: 0.4 };
 };
 
@@ -105,7 +105,7 @@ const proj = (s: Shot, x: number, y: number, z: number) => { const v = new THREE
 const Pop: React.FC<{ x: number; y: number; t: number; at: number; dur: number; size: number; color?: string; children: React.ReactNode; m?: number }> = ({ x, y, t, at, dur, size, color = '#FFE14A', children, m = 200 }) => { if (t < at || t > at + dur) return null; const u = clamp((t - at) / 0.2), e = (0.5 + 0.5 * u) * (1 + 0.3 * Math.sin(Math.PI * u)); return <div style={{ position: 'absolute', left: clamp(x, m, 940 - m + 60), top: y, transform: `translate(-50%,-50%) scale(${e})`, opacity: u * (1 - ramp(t, at + dur - 0.2, at + dur)), fontFamily: 'Dela', fontSize: size, lineHeight: 1.1, textAlign: 'center', whiteSpace: 'pre', color, WebkitTextStroke: `${Math.round(size * 0.13)}px #10142a`, paintOrder: 'stroke fill' }}>{children}</div>; };
 // コーチの声：飛んでいって、扉が閉まるころに届く
 const Voice: React.FC<{ t: number; s: Shot }> = ({ t, s }) => {
-  if (s.id !== 'hook' || t < S.shout - 0.02) return null; const w = L('shout').cap, a = proj(s, 1.75, 2.5, -7.7), h = posAt(CLIPS.bad, 0, s.ct), b = proj(s, h[0], 1.75, h[1]); const fly = Math.pow(clamp((t - E.shout - 0.05) / (T_SHUT + 0.12 - E.shout - 0.05)), 1.4), gone = ramp(t, T_SHUT + 0.12, T_SHUT + 0.3);
+  if (s.id !== 'hook' || t < S.shout - 0.02) return null; const w = L('shout').cap, a = proj(s, 1.75, 2.5, -7.7), h = posAt(CLIPS.bad, 0, s.ct), b = proj(s, h[0], 1.75, h[1]); const fly = Math.pow(clamp((t - E.shout - 0.05) / (T_SHUT + 0.12 - E.shout - 0.05)), 0.85), gone = ramp(t, T_SHUT + 0.12, T_SHUT + 0.3);
   if (gone >= 1) return null; const x = mix(500, b.x, fly), y = mix(455, b.y - 60, fly) - Math.sin(Math.PI * fly) * 60, z = mix(1, 0.4, fly); void a;
   return <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${z * (1 + 0.5 * gone)})`, opacity: 1 - gone, fontFamily: 'Dela', fontSize: 188, lineHeight: 1.1, textAlign: 'center', whiteSpace: 'pre', color: '#fff', WebkitTextStroke: '22px #10142a', paintOrder: 'stroke fill' }}>{w.map((c, k) => { const u = clamp((t - c.start + 0.03) / 0.14); return <div key={k} style={{ opacity: u, transform: `scale(${1.5 - 0.5 * (1 - Math.pow(1 - u, 3))}) translateX(${Math.sin(t * 90) * 5 * (1 - fly) * (t < E.shout ? 1 : 0)}px)` }}>{c.text}</div>; })}</div>;
 };
@@ -119,7 +119,7 @@ export const FilmV17: React.FC = () => {
   fonts(); const f = useCurrentFrame(), t = f / 30, ref = useRef<HTMLCanvasElement>(null), s = stateAt(t);
   useLayoutEffect(() => { if (!world || worldCanvas !== ref.current) { world = new World(ref.current!); worldCanvas = ref.current; } world.draw(s); });
   const cut = Math.max(...[S.steal, S.feint, S.after, S.again - 0.3].map((a) => flash(t, a, 0.13))) * 0.3, slam = flash(t, T_SHUT, 0.35), steal = flash(t, T_STEAL, 0.4), shake = Math.max(slam * 0.8, steal);
-  const score = (at: number, c: string) => <Pop x={500} y={1290} t={t} at={at} dur={1.1} size={270} color={c}>+1</Pop>; const ap = posAt(CLIPS.good, 0, 1.39), nq = s.id === 'now' ? proj(s, ap[0], 1.85, ap[1]) : null;
+  const score = (id: string, at: number, c: string) => s.id === id && <Pop x={500} y={1290} t={t} at={at} dur={1.1} size={270} color={c}>+1</Pop>; const ap = posAt(CLIPS.good, 0, 1.39), nq = s.id === 'now' ? proj(s, ap[0], 1.85, ap[1]) : null;
   return <AbsoluteFill style={{ background: '#04060e' }}>
     <canvas ref={ref} width={1080} height={1920} style={{ width: 1080, height: 1920, transform: shake > 0 ? `translate(${Math.sin(f * 2.4) * 15 * shake}px, ${Math.cos(f * 3.1) * 11 * shake}px) scale(1.02)` : undefined }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(6,9,26,.5) 0%, rgba(6,9,26,.3) 22%, rgba(5,8,20,0) 40%)' }} />
@@ -129,10 +129,10 @@ export const FilmV17: React.FC = () => {
     {cut > 0 && <AbsoluteFill style={{ background: '#DCEBFF', opacity: cut }} />}
     {flash(t, T_OPEN, 0.4) > 0 && <AbsoluteFill style={{ background: COL.mint, opacity: flash(t, T_OPEN, 0.4) * 0.22 }} />}
     <Voice t={t} s={s} />
-    {nq && <Pop x={500} y={470} t={t} at={S.now - 0.04} dur={0.85} size={250} color={COL.atk} m={300}>今だ！</Pop>}
-    <Tag s={s} i={0} n="攻める子" o={s.id === 'drill' ? ramp(t, S.drill + 0.9, S.drill + 1.1) * (1 - ramp(t, S.one, S.one + 0.2)) : 0} /><Tag s={s} i={1} n="守る子" o={s.id === 'drill' ? ramp(t, S.drill + 0.9, S.drill + 1.1) * (1 - ramp(t, S.one, S.one + 0.2)) : 0} />
+    {nq && <Pop x={500} y={1330} t={t} at={S.now - 0.04} dur={0.85} size={250} color={COL.atk} m={300}>今だ！</Pop>}
+    <Tag s={s} i={0} n="攻める子" o={s.id === 'drill' ? ramp(t, S.drill + 0.9, S.drill + 1.1) * (1 - ramp(t, cap2('rule') - 0.2, cap2('rule') - 0.05)) : 0} /><Tag s={s} i={1} n="守る子" o={s.id === 'drill' ? ramp(t, S.drill + 0.9, S.drill + 1.1) * (1 - ramp(t, cap2('rule') - 0.2, cap2('rule') - 0.05)) : 0} />
     <Arrows s={s} t={t} />
-    {score(T_LINE, COL.atk)}{score(T_LINE2, COL.atk)}{score(T_LINE3, '#A79BFF')}{score(T_LINE4, COL.atk)}
+    {score('now', T_LINE, COL.atk)}{score('drill', T_LINE2, COL.atk)}{score('steal', T_LINE3, '#A79BFF')}{score('feint', T_LINE4, COL.atk)}
     {s.id === 'ask' && <Pop x={500} y={420} t={t} at={S.ask - 0.03} dur={E.ask - S.ask + 0.4} size={124} color="#FFFFFF" m={430}>{'どっちの足が\n出た？'}</Pop>}
     <Caption t={t} />
     <Audio src={staticFile('voice/17-feet.wav')} />
@@ -141,8 +141,8 @@ export const FilmV17: React.FC = () => {
 
 // サムネイル：踏み出した足と、反対側にあいた扉
 export const ThumbV17: React.FC = () => {
-  fonts(); const ref = useRef<HTMLCanvasElement>(null); const cam = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.05, 200); cam.position.set(0.75, 1.75, 4.9); cam.lookAt(-0.25, 1.28, -0.6); cam.updateMatrixWorld();
-  const s: Shot = { id: 'thumb', cam, now: 0.3, clip: 'good', ct: 1.37, dark: 0.75, ghost: 0.35, s1: [0, 0.8, 1.45, 1.6], s2: [0.4, 0.5, -0.6, 1.7], door: 1, open: 1, path: 1, foot: 1, shock: 0.45, coach: 0, headA: 0.1 };
+  fonts(); const ref = useRef<HTMLCanvasElement>(null); const cam = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.05, 200); cam.position.set(0.0, 1.0, 3.75); cam.lookAt(0.06, 1.2, -0.6); cam.updateMatrixWorld();
+  const s: Shot = { id: 'thumb', cam, now: 0.3, clip: 'good', ct: 1.37, dark: 0.7, ghost: 0.35, hideA: true, s1: [0.1, 0.2, 0.9, 1.1], s2: [0.4, 0.7, -0.6, 2.0], door: 1, open: 1, path: 1, foot: 1, shock: 0.45, coach: 0, headA: 0.1 };
   useLayoutEffect(() => { new World(ref.current!).draw(s); });
   return <AbsoluteFill style={{ background: '#04060e' }}><canvas ref={ref} width={1080} height={1920} />
     <div style={{ position: 'absolute', left: 60, top: 235, fontFamily: 'Dela', whiteSpace: 'pre', lineHeight: 1.14 }}><div style={{ fontSize: 118, color: '#fff', textShadow: SH }}>抜く合図は</div><div style={{ fontSize: 188, color: COL.mint, textShadow: SH }}>相手の足</div></div>
