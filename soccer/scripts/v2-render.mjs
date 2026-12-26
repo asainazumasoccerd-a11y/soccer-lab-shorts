@@ -13,6 +13,6 @@ if (a.includes('--thumb')) { await renderStill({ ...o, composition: await select
   await b.close({ silent: true });
 } else {
   const range = val('--range')?.split('-').map(Number); let last = -1;
-  await renderMedia({ ...o, composition: comp, codec: 'h264', crf: 17, imageFormat: 'jpeg', jpegQuality: 95, pixelFormat: 'yuv420p', audioCodec: 'aac', audioBitrate: '192k', concurrency: Number(process.env.CONCURRENCY) || 3, frameRange: range ?? null, outputLocation: path.join(ROOT, val('--out') || 'out16/soccer-3v3-vision-shorts_v2.mp4'), onProgress: ({ progress }) => { const p = Math.floor(progress * 20) * 5; if (p !== last) console.log(`${(last = p)}%`); } });
+  await renderMedia({ ...o, composition: comp, codec: 'h264', crf: 22, imageFormat: 'jpeg', jpegQuality: 95, pixelFormat: 'yuv420p', audioCodec: 'aac', audioBitrate: '192k', concurrency: Number(process.env.CONCURRENCY) || 3, frameRange: range ?? null, outputLocation: path.join(ROOT, val('--out') || 'out16/soccer-3v3-vision-shorts_v2.mp4'), onProgress: ({ progress }) => { const p = Math.floor(progress * 20) * 5; if (p !== last) console.log(`${(last = p)}%`); } });
 }
 process.exit(0);

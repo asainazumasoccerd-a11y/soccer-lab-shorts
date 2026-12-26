@@ -23,7 +23,7 @@ const goodMap: [number, number][] = [[S.before, -0.95], [S.look, -0.8], [T_REVEA
 export const T_PASS = L('ready').cap[1].start + 0.1, T_GOAL = S.drill - 1.0;
 const c1Map: [number, number][] = [[S.name, -0.95], [S.haru, 0.55], [E.haru, 1.0], [L('two').cap[1].start - 0.05, 3.6], [S.read, 4.4]];
 export const T_GOAL1 = L('two').cap[1].start - 0.05;
-const c2Map: [number, number][] = [[S.read, -0.6], [L('read').cap[1].start, 1.0], [S.sota, 1.25], [E.sota, 1.45], [S.cant - 0.15, 3.05], [S.cant, 3.2]];
+const c2Map: [number, number][] = [[S.read, -0.6], [L('read').cap[1].start, 1.0], [S.sota, 1.25], [E.sota, 1.45], [E.sota + 1.05, 3.05], [S.cant, 3.2]];
 export const T_GOAL2 = pw(2.97, c2Map.map(([a, b]) => [b, a] as [number, number]));
 
 export type Shot = State & { id: string };
@@ -55,7 +55,7 @@ export const stateAt = (t: number): Shot => {
     const near: Cam = { p: [a[0] + 2.6, 1.3, a[1] + 4.4], l: [a[0] + 0.1, 1.75, a[1]], f: 34 }, near2: Cam = { p: [a[0] + 2.2, 1.35, a[1] + 3.7], l: [a[0] + 0.05, 1.8, a[1]], f: 34 };
     const wide: Cam = { p: [-5.4, 6.0, 9.6], l: [0.9, 0.2, -0.6], f: 46 }, wide2: Cam = { p: [-4.7, 5.0, 9.4], l: [0.7, 0.3, -0.6], f: 46 };
     const b = posAt(c, 2, 3.3); const chase: Cam = { p: [7.4, 3.9, 1.6], l: [b[0] * 0.55, 1.5, -7.0], f: 52 };
-    put(keys(t, [[S.before, near], [T_REVEAL - 0.1, near2], [T_REVEAL + 1.15, wide], [S.ready + 0.9, wide2], [T_PASS + 0.15, wide2], [T_GOAL - 0.25, chase], [S.drill, { ...chase, p: [6.6, 3.3, 0.2] }]]));
+    put(keys(t, [[S.before, near], [T_REVEAL - 0.1, near2], [T_REVEAL + 1.15, wide], [S.ready + 0.9, wide2], [T_PASS + 0.05, wide2], [T_PASS + 0.62, { p: [1.4, 6.0, 7.0], l: [2.7, 1.1, -3], f: 50 }], [T_GOAL - 0.1, chase], [S.drill, { ...chase, p: [6.6, 3.3, 0.2] }]]));
     const mem = ramp(t, T_REVEAL + 0.25, T_REVEAL + 0.6) * (1 - ramp(t, T_PASS + 0.3, T_PASS + 0.9)); const fog = 1 - ramp(t, T_PASS + 0.1, T_PASS + 0.8);
     return { ...base, id: 'fix', clip, ct, fog, ghost: 0.2, yaw: Math.max(up, open) * r, range: mix(8.5, 15, up), half: mix(0.42, 0.55, up), pitch: mix(0.3, -0.02, up), mem, ring: mem, lift: ramp(t, T_REVEAL + 0.45, T_REVEAL + 0.9) * mem };
   }
@@ -64,7 +64,7 @@ export const stateAt = (t: number): Shot => {
   if (t < S.read) { // 名前を呼ぶ → 使って決めたら2点
     const ct = pw(t, c1Map), c = CLIPS.call1, a = posAt(c, 0, ct), up = ramp(t, L('name').cap[1].start - 0.2, L('name').cap[1].start + 0.4), open = ramp(ct, 0.8, 1.3); const look = Math.max(up * (1 - 0.0 * open), open);
     const k0: Cam = { p: [6.6, 4.6, 8.6], l: [-0.6, 1.9, -0.2], f: 50 }, k1: Cam = { p: [5.0, 3.1, 7.0], l: [-0.6, 2.2, -0.6], f: 52 }, k2: Cam = { p: [-7.4, 3.9, 1.6], l: [-1.8, 1.8, -7.0], f: 54 };
-    put(keys(t, [[S.name, k0], [S.haru, k1], [E.haru + 0.25, k1], [T_GOAL1 - 0.1, k2], [S.read, { ...k2, p: [-6.6, 3.3, 0.2] }]]));
+    put(keys(t, [[S.name, k0], [S.haru, k1], [E.haru + 0.15, k1], [E.haru + 0.85, { p: [-0.6, 5.6, 6.2], l: [-3.1, 1.7, -3.2], f: 54 }], [T_GOAL1 - 0.05, k2], [S.read, { ...k2, p: [-6.6, 3.3, 0.2] }]]));
     void a; const q = t - S.haru; return { ...base, id: 'call1', clip: 'call1', ct, fog: 0, golden: 0.25, yaw: look * rel('call1', ct, 2), pitch: mix(0.3, 0, look), ring: ramp(t, S.haru - 0.1, S.haru + 0.1) * (1 - ramp(ct, 2.3, 2.7)), wave: ramp(t, S.haru, S.haru + 0.2) * (1 - ramp(ct, 1.3, 1.6)), call: waves(q, 0) };
   }
   if (t < S.cant) { // 読まれたら別の味方へ
@@ -112,7 +112,7 @@ const At: React.FC<{ s: Shot; i: number; h?: number; o: number; children: React.
   return <div style={{ position: 'absolute', left: clamp(q.x, m, 1010 - m), top: q.y, transform: `translate(-50%,-100%) scale(${scale})`, transformOrigin: '50% 100%', opacity: o, whiteSpace: 'pre' }}>{children}</div>;
 };
 const Name: React.FC<{ s: Shot; i: number; o: number; n: string }> = ({ s, i, o, n }) => <At s={s} i={i} o={o}><div style={{ fontFamily: 'Zen', fontSize: 38, color: '#fff', background: 'rgba(12,16,30,.72)', borderRadius: 30, padding: '4px 22px 7px' }}>{n}</div></At>;
-const Call: React.FC<{ s: Shot; t: number; at: number; n: string; size?: number }> = ({ s, t, at, n, size = 170 }) => { const u = clamp((t - at) / 0.18), e = 1 + 0.35 * Math.sin(Math.PI * Math.min(1, u)) * (1 - u); return <At s={s} i={0} h={2.35} m={n.length * size * 0.42} o={u * (1 - ramp(t, at + 1.0, at + 1.25))} scale={(0.4 + 0.6 * u) * e}><div style={{ fontFamily: 'Dela', fontSize: size, color: '#FFE14A', WebkitTextStroke: '20px #14182a', paintOrder: 'stroke fill', lineHeight: 1.05 }}>{n}</div></At>; };
+const Call: React.FC<{ s: Shot; t: number; at: number; n: string; size?: number }> = ({ s, t, at, n, size = 170 }) => { const u = clamp((t - at) / 0.18), e = 1 + 0.35 * Math.sin(Math.PI * Math.min(1, u)) * (1 - u); return <At s={s} i={0} h={2.35} m={n.length * size * 0.56} o={u * (1 - ramp(t, at + 1.0, at + 1.25))} scale={(0.4 + 0.6 * u) * e}><div style={{ fontFamily: 'Dela', fontSize: size, color: '#FFE14A', WebkitTextStroke: '20px #14182a', paintOrder: 'stroke fill', lineHeight: 1.05 }}>{n}</div></At>; };
 const Pts: React.FC<{ t: number; at: number; n: string; y?: number }> = ({ t, at, n, y = 1230 }) => { const u = clamp((t - at) / 0.2); if (t < at || t > at + 1.2) return null; return <div style={{ position: 'absolute', left: 70, width: 850, top: y, textAlign: 'center', fontFamily: 'Dela', fontSize: 260, color: '#FFE14A', WebkitTextStroke: '26px #14182a', paintOrder: 'stroke fill', transform: `scale(${1.7 - 0.7 * (1 - Math.pow(1 - u, 3))})`, opacity: u * (1 - ramp(t, at + 0.95, at + 1.2)) }}>{n}</div>; };
 const flash = (t: number, a: number, d: number) => (t < a ? 0 : Math.max(0, 1 - (t - a) / d));
 
@@ -134,12 +134,12 @@ export const Film: React.FC = () => {
     {steal > 0 && <AbsoluteFill style={{ background: '#FF4A22', opacity: steal * 0.38 }} />}
     {cut > 0 && <AbsoluteFill style={{ background: '#FFE9C8', opacity: cut }} />}
     {(s.id === 'bench') && <At s={s} i={2} h={2.75} o={ramp(t, E.shout + 0.2, E.shout + 0.4) * (1 - ramp(t, S.kid + 0.5, S.kid + 0.9))}><div style={{ fontFamily: 'Zen', fontSize: 40, color: '#1a1205', background: '#FFE9B0', borderRadius: 30, padding: '4px 22px 8px' }}>フリー</div></At>}
-    {(s.id === 'late') && <At s={s} i={2} h={2.4} o={ramp(t, S.late + 0.1, S.late + 0.35)}><div style={{ fontFamily: 'Zen', fontSize: 40, color: '#FFE9B0' }}>ここにいる</div></At>}
+    {(s.id === 'late') && <At s={s} i={2} h={2.4} o={ramp(t, S.late + 0.1, S.late + 0.35)}><div style={{ fontFamily: 'Zen', fontSize: 40, color: '#FFE9B0', transform: 'translateY(190px)' }}>ここにいる</div></At>}
     <Name s={s} i={1} o={s.id === 'call1' || t > S.sota - 0.1 ? 0 : names} n="ソウタ" /><Name s={s} i={2} o={s.id === 'call1' && t > S.haru - 0.05 ? 0 : names} n="ハル" />
     <Call s={s} t={s.id === 'call1' ? t : -9} at={S.haru} n="ハル！" /><Call s={s} t={s.id === 'call2' ? t : -9} at={S.sota} n="ソウタ！" />
     {s.id === 'why' && <At s={s} i={0} h={2.15} o={ramp(t, S.cant + 0.5, S.cant + 0.7) * (1 - ramp(t, S.voice + 0.2, S.voice + 0.4))}><div style={{ fontFamily: 'Dela', fontSize: 96, color: '#aab4d6' }}>……？</div></At>}
     <Call s={s} t={s.id === 'why' ? t : -9} at={S.voice + 1.0} n="ハル！" size={130} />
-    <Pts t={t} at={T_GOAL1} n="+2" /><Pts t={t} at={T_GOAL2} n="+2" />
+    <Pts t={s.id === 'call1' ? t : -9} at={T_GOAL1} n="+2" /><Pts t={s.id === 'call2' ? t : -9} at={T_GOAL2} n="+2" />
     <Clock t={t} s={s} />
     <Caption t={t} />
     <Audio src={staticFile('voice/16-v2.wav')} />

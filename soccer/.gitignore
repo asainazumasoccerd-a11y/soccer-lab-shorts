@@ -2,3 +2,4 @@ node_modules/
 public/fonts/
 public/voice/
 frames/
+out16/.seg.*
