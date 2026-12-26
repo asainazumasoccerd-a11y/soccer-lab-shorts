@@ -1,0 +1,118 @@
+<!doctype html><meta charset="utf-8">
+<!-- iPhone風の画面。1画面 = 393pt幅を基準に、?s=状態名 で中身を切り替える。製品名・ロゴは使わない -->
+<style>
+@font-face{font-family:NJ;font-weight:400;src:url(fonts/NotoSansJP-Medium.otf)}
+@font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{width:473px;height:900px;font-family:NJ,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+b,.b{font-weight:700}
+#ph{position:absolute;left:40px;top:30px;width:393px;height:770px;border-radius:62px;background:#0b0b0d;
+ box-shadow:0 0 0 2px #3b3c40,0 0 0 4.5px #8d8f95,0 0 0 5.5px #2a2b2e,0 16px 26px rgba(0,0,0,.55)}
+.btn{position:absolute;background:linear-gradient(90deg,#55575c,#a3a5aa,#55575c);width:4px;border-radius:2px}
+#sc{position:absolute;inset:10px;border-radius:52px;overflow:hidden;background:#fff}
+#sb{position:absolute;z-index:9;left:0;right:0;top:0;height:50px;color:var(--sb,#000)}
+#sb .t{position:absolute;left:36px;top:16px;font-weight:700;font-size:17px}
+#sb svg{position:absolute;right:26px;top:18px}
+#isl{position:absolute;z-index:10;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:16px;background:#000}
+#hi{position:absolute;z-index:9;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--sb,#000)}
+/* 共通 */
+.pg{background:#f2f2f7;position:absolute;inset:0}
+.hd{position:absolute;left:0;right:0;top:56px;height:46px;text-align:center;font-weight:700;font-size:20px;line-height:46px}
+.cd{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px}
+.row{height:52px;display:flex;align-items:center;padding:0 16px;font-size:21px;border-bottom:.7px solid #dcdce0}
+.row:last-child{border:0}.row em{margin-left:auto;font-style:normal;font-weight:700;color:#009d86;font-size:19px}.row svg{margin-right:11px}
+.ic{border-radius:13px;display:grid;place-items:center;flex:none}
+/* ロック画面 */
+.lk{position:absolute;inset:0;background:linear-gradient(165deg,#16284f 0%,#1f4f73 45%,#1d8a86 100%);color:#fff}
+.lk .dt{position:absolute;left:0;right:0;top:58px;text-align:center;font-size:20px;font-weight:700}
+.lk .ck{position:absolute;left:0;right:0;top:74px;text-align:center;font-size:76px;line-height:92px;font-weight:700}
+.ntf{position:absolute;left:12px;right:12px;top:184px;background:rgba(246,248,251,.96);color:#111;border-radius:24px;padding:13px 15px 13px 68px;height:138px}
+.ntf .ic{position:absolute;left:13px;top:15px;width:44px;height:44px}
+.ntf .t{font-size:19px;font-weight:700;line-height:1.3}.ntf .w{position:absolute;right:15px;top:15px;font-size:14px;color:#6d6d72}
+.ntf .b{font-size:21px;line-height:1.4;font-weight:400;white-space:nowrap}
+/* 予定表 */
+.sh{position:absolute;inset:0;background:#fff}
+.sh .top{position:absolute;left:0;right:0;top:0;height:104px;background:#f4f7f4}
+.sh .nm{position:absolute;left:58px;top:62px;font-size:21px;font-weight:700}.sh .ic{position:absolute;left:14px;top:59px;width:34px;height:34px;border-radius:8px}
+.sh .fx{position:absolute;left:0;right:0;top:104px;height:32px;border:solid #d6d9d6;border-width:.7px 0;font-size:16px;line-height:31px;padding-left:46px;color:#333}
+.sh .fx i{position:absolute;left:14px;color:#80868b;font-family:serif}
+table{position:absolute;left:0;top:136px;width:373px;border-collapse:collapse;table-layout:fixed;font-size:19.5px}
+td,th{border:.7px solid #d3d6d3;height:36px;padding:0 8px;white-space:nowrap;overflow:hidden;font-weight:400;text-align:left}
+th{height:22px;background:#f1f3f4;color:#5f6368;font-size:13px;text-align:center;padding:0}td:first-child{background:#f1f3f4;color:#5f6368;font-size:13px;text-align:center;padding:0}
+tr.h td:not(:first-child){background:#188038;color:#fff;font-weight:700;font-size:17px}
+tr.on td:not(:first-child){background:#FFF3A0;font-weight:700}tr.off td:not(:first-child){color:#b9bcc0}
+.tab{position:absolute;left:0;right:0;bottom:0;height:84px;background:#f1f3f4;border-top:.7px solid #d3d6d3}.tab b{position:absolute;left:20px;top:0;background:#fff;color:#188038;padding:9px 18px;font-size:17px;border-bottom:3px solid #188038}
+/* トーク */
+.tk{position:absolute;inset:0;background:#8fadd6}
+.nav{position:absolute;left:0;right:0;top:0;height:104px;background:#86a5cf}
+.nav .bk{position:absolute;left:14px;top:67px}.nav .nm{position:absolute;left:40px;top:62px;font-size:21px;font-weight:700}.nav .r{position:absolute;right:16px;top:66px}
+.day{position:absolute;left:50%;transform:translateX(-50%);top:114px;background:rgba(40,60,95,.38);color:#fff;font-size:14.5px;padding:2px 13px;border-radius:12px}
+.m{position:absolute;padding:10px 14px;border-radius:19px;font-size:21px;line-height:1.42;white-space:nowrap}
+.me{right:13px;background:#8ee06a}.ot{left:58px;background:#fff}
+.tm{position:absolute;font-size:13px;color:#33476b;line-height:1.25}
+.inp{position:absolute;left:0;right:0;background:#fff}
+.inp .f{position:absolute;left:48px;right:54px;top:9px;bottom:9px;border-radius:19px;background:#f0f1f4;font-size:21px;line-height:1.42;padding:5px 14px;white-space:pre}
+.inp .f i{display:inline-block;width:2px;height:22px;background:#0a7cff;vertical-align:-4px}
+.inp svg{position:absolute;bottom:13px}
+.kb{position:absolute;left:0;right:0;bottom:0;background:#d2d5db;padding:9px 5px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.kb b{height:47px;border-radius:7px;background:#fff;box-shadow:0 1px 0 #898b90;display:grid;place-items:center;font-size:21px;font-weight:400}.kb b.g{background:#adb3bd;font-size:16px}
+/* 流れ図 */
+.nd{position:absolute;left:14px;width:232px;height:88px;border-radius:18px;background:#fff;border:3px solid #dcdfe6;display:flex;align-items:center;gap:12px;padding:0 12px}
+.nd .ic{width:54px;height:54px}.nd .t{font-size:22px;font-weight:700;line-height:1.3;white-space:nowrap}.nd .s{font-size:16.5px;color:#5c6170;line-height:1.3;white-space:nowrap}
+.nd.on{border-color:#00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.22)}.nd.dim{opacity:.38}
+.ar{position:absolute;left:124px;width:12px;height:32px}
+.sp{height:104px;display:flex;align-items:center;gap:14px;padding:0 15px}.sp .ic{width:62px;height:62px;border-radius:17px}.sp .s{font-size:18px;color:#5c6170}.sp .t{font-size:25px;font-weight:700;line-height:1.35}
+</style><body><script>
+const S=new URLSearchParams(location.search).get('s'),[scr,st='']=S.split('.'),n=+st.slice(1)||0;
+const svg=(w,h,b,vb)=>`<svg width="${w}" height="${h}" viewBox="${vb||`0 0 ${w} ${h}`}" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const ico=(bg,b,k=32)=>`<div class="ic" style="background:${bg}">${svg(k,k,b,'0 0 32 32')}</div>`;
+const P={
+ talk:'<path d="M16 5C9 5 4 9.300 4 14.700c0 4.800 4 8.700 9.500 9.500V28l6-4.200C25 22.700 28 19 28 14.700 28 9.300 23 5 16 5z" fill="#fff"/>',
+ sheet:'<rect x="5" y="4" width="22" height="24" rx="3" fill="#fff"/><path d="M9 11h14M9 16.500h14M9 22h14M15 11v11" stroke="#188038" stroke-width="2.200"/>',
+ clock:'<circle cx="16" cy="16" r="11" stroke="#0B132B" stroke-width="3"/><path d="M16 9.500V16l4.500 3" stroke="#0B132B" stroke-width="3"/>',
+ cal:'<rect x="5" y="7" width="22" height="20" rx="4" stroke="#fff" stroke-width="2.800"/><path d="M5 13h22M11 4v5M21 4v5" stroke="#fff" stroke-width="2.800"/>',
+ loop:'<path d="M6 15a10 10 0 0 1 18-5l2 2.500M26 6v6.500h-6.500M26 17a10 10 0 0 1-18 5l-2-2.500M6 26v-6.500h6.500" stroke="#0B132B" stroke-width="3"/>',
+ man:'<circle cx="16" cy="10" r="5.500" fill="#0B132B"/><path d="M5 28c0-7 5-10.500 11-10.500S27 21 27 28z" fill="#0B132B"/>'};
+const ok=svg(26,26,'<circle cx="12" cy="12" r="11.500" fill="#00b89c"/><path d="m6.800 12.400 3.600 3.600 7-7.600" stroke="#fff" stroke-width="2.600"/>','0 0 24 24');
+const no=svg(26,26,'<circle cx="12" cy="12" r="10.500" stroke="#b4b4b9" stroke-width="2"/>','0 0 24 24');
+const stat=c=>svg(76,14,`<g fill="${c}"><rect x="0" y="9" width="3.4" height="4" rx="1"/><rect x="5" y="6.5" width="3.4" height="6.5" rx="1"/><rect x="10" y="3.7" width="3.4" height="9.3" rx="1"/><rect x="15" y="1" width="3.4" height="12" rx="1"/><path d="M33 13l-2.6-3.1a3.9 3.9 0 0 1 5.2 0z"/><rect x="50" y="3" width="18" height="8" rx="2"/><path d="M73 5v4c1.600-.5 1.600-3.500 0-4z"/></g><g stroke="${c}"><path d="M27.900 7.200a7.300 7.300 0 0 1 10.200 0M25 4a11.500 11.500 0 0 1 16 0" stroke-width="1.900"/><rect x="48" y="1" width="22.500" height="12" rx="3.700" stroke-opacity=".45"/></g>`);
+let time='7:00',light=0,h='';
+const MSG='今週の予定です\n土曜 9:00〜 練習\n日曜 13:00〜 練習試合';
+const br=s=>s.replace(/\n/g,'<br>');
+// 1a. ロック画面の通知: p0 通知なし / p1 出かけ / p2 届いた（thumb はサムネイル用）
+if(scr=='lock'||scr=='thumb'){light=1;const k=scr=='thumb'?2:n;
+ h=`<div class="lk"><div class="dt">金曜日</div><div class="ck">7:00</div>${k?`<div class="ntf" style="${k==1?'opacity:.6;transform:translateY(-16px) scale(.94)':''}">${ico('#06c755',P.talk)}<div class="t">クラブの予定</div><div class="w">今</div><div class="b">${br(MSG)}</div></div>`:''}</div>`}
+// 1b. 仕組みを1回作る: n = 済んだ数
+if(scr=='once'){time='20:00';h=`<div class="pg"><div class="hd">自動送信の設定</div><div class="cd" style="top:106px">${['予定表をつなぐ','送り先をつなぐ','毎週 金曜 7:00'].map((t,i)=>`<div class="row" style="height:56px;font-size:22px">${i<n?ok:no}${t}</div>`).join('')}</div>
+ ${n>3?`<div class="cd" style="top:288px;height:60px;background:#0B132B;color:#fff;font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:center;gap:10px">${ok}作るのは1回だけ</div>`:''}</div>`}
+// 2a. 予定表: p0 / p1 土曜を見る / p2 日曜を見る / p3 その週だけ
+if(scr=='sheet'||scr=='pick'){time=scr=='pick'?'7:00':'20:00';const R=[['先週','土','9:00','練習'],['今週','土','9:00','練習'],['今週','日','13:00','練習試合'],['来週','土','9:00','練習'],['来週','日','—','休み']];
+ const c=i=>scr=='pick'?(i==1||i==2?'on':n?'off':''):i==n&&n?'on':'';
+ h=`<div class="sh"><div class="top">${ico('#188038',P.sheet,28)}<div class="nm">クラブ予定表</div></div><div class="fx"><i>fx</i>${n?R[n][3]:'週'}</div>
+ <table><colgroup><col style="width:30px"><col style="width:76px"><col style="width:62px"><col style="width:87px"><col></colgroup><tr><th></th>${[...'ABCD'].map(x=>`<th>${x}</th>`).join('')}</tr>
+ <tr class="h"><td>1</td>${['週','曜日','時間','内容'].map(x=>`<td>${x}</td>`).join('')}</tr>${R.map((r,i)=>`<tr class="${c(i)}"><td>${i+2}</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>
+ <div class="tab"><b>予定</b></div></div>`}
+const nav=`<div class="nav"><div class="bk">${svg(12,22,'<path d="M10 2 2 11l8 9" stroke="#13213c" stroke-width="3"/>')}</div><div class="nm">保護者グループ</div><div class="r">${svg(62,26,'<circle cx="11" cy="11" r="8" stroke="#13213c" stroke-width="2.600"/><path d="m17 17 6 6M38 6h22M38 13h22M38 20h22" stroke="#13213c" stroke-width="2.600"/>')}</div></div>`;
+const send=c=>svg(30,30,`<path d="M4 4l23 11L4 26l3-11z" fill="${c}"/>`).replace('<svg','<svg style="right:13px"');
+const plus=svg(26,26,'<path d="M13 4v18M4 13h18" stroke="#33415c" stroke-width="2.600"/>').replace('<svg','<svg style="left:13px;bottom:15px"');
+// 2b. 手で書く: n = 入力した文字数
+if(scr=='write'){time='20:10';h=`<div class="tk">${nav}<div class="day">先週</div><div class="m me" style="top:150px">今週の予定です<br>土曜 9:00〜 練習</div><div class="tm" style="right:13px;top:235px">金曜 20:10</div>
+ <div class="inp" style="top:371px;height:112px">${plus}<div class="f">${MSG.slice(0,n)}<i></i></div>${send(n?'#3b7bf0':'#b9bfca')}</div>
+ <div class="kb" style="top:483px">${['☆123','あ','か','さ','⌫','ABC','た','な','は','空白','あいう','ま','や','ら','改行','','','わ','、。',''].map((x,i)=>`<b class="${i%5==0||i%5==4?'g':''}">${x}</b>`).join('')}</div></div>`}
+// 4a. 自動で届いた: p0 まだ / p1 届いた
+if(scr=='talk'){h=`<div class="tk">${nav}<div class="day">今日</div>${n?`<div class="ic" style="position:absolute;left:10px;top:150px;width:40px;height:40px;border-radius:50%;background:#0B132B">${svg(24,24,P.cal,'0 0 32 32')}</div><div class="tm" style="left:60px;top:147px;font-size:15px">予定のお知らせ</div>
+ <div class="m ot" style="top:169px">おはようございます！<br>今週の予定です<br><b>土曜 9:00〜 練習<br>日曜 13:00〜 練習試合</b></div><div class="tm" style="left:308px;top:288px">7:00</div>`:''}
+ <div class="inp" style="bottom:0;height:88px">${plus.replace('bottom:15px','bottom:46px')}<div class="f" style="bottom:39px;color:#9aa0ab;font-size:18px">メッセージ</div>${send('#b9bfca').replace('right:13px','right:13px;bottom:43px')}</div></div>`}
+// 3. 流れ図: p0 予定表 / p1 予定表とLINE / p2 金曜の朝 / p3 送った
+if(scr=='flow'){const N=(top,i,t,s,c)=>`<div class="nd ${c}" style="top:${top}px">${i}<div><div class="t">${t}</div><div class="s">${s}</div></div></div>`,ar=(t,o)=>`<div class="ar" style="top:${t}px">${svg(12,32,`<path d="M6 3v25" stroke="${o?'#00b89c':'#c3c8d2'}" stroke-width="6"/>`)}</div>`;
+ h=`<div class="pg"><div class="hd">自動送信の流れ</div>${ar(194,n>0)}${ar(314,n>0)}${N(106,ico('#188038',P.sheet,38),'予定表','その週の予定',n<2?'on':'')}${N(226,ico('#FFE600',P.clock,38),'金曜の朝',n>1?'7:00に自動で動く':'時間が来たら',n==2?'on':n<2?'dim':'')}${N(346,ico('#06c755',P.talk,38),'LINE',n>2?'送信しました':'保護者グループ',n==1||n==3?'on':n?'':'dim')}</div>`}
+// 4b. 何もしていないのに済んでいる
+if(scr=='done'){time='7:05';h=`<div class="pg"><div class="hd">今週の連絡</div><div class="cd" style="top:106px">${['予定を見る','文にまとめる','グループに送る'].map(t=>`<div class="row">${ok}${t}<em>自動</em></div>`).join('')}</div>
+ <div class="cd" style="top:274px;height:66px;display:flex;align-items:center;padding:0 18px;font-size:22px;font-weight:700">僕の作業<span style="margin-left:auto;font-size:32px;color:#009d86">${n?'なし':'…'}</span></div></div>`}
+// 5. 分け方: n = 出ている数
+if(scr=='split'||scr=='end'){time='21:00';const k=scr=='end'?2:n,C=(top,i,s,t)=>`<div class="cd sp" style="top:${top}px">${i}<div><div class="s">${s}</div><div class="t">${t}</div></div></div>`;
+ h=`<div class="pg"><div class="hd">作業の分け方</div>${k>0?C(106,ico('#00D1B2',P.loop,42),'毎週の決まった作業','仕組みに任せる'):''}${k>1?C(222,ico('#FFE600',P.man,42),'人にしかできないこと','時間を使う'):''}</div>`}
+{const c=light?'#fff':'#000';document.body.innerHTML=`<div id="ph"><div class="btn" style="left:-8px;top:150px;height:30px"></div><div class="btn" style="left:-8px;top:205px;height:58px"></div><div class="btn" style="left:-8px;top:277px;height:58px"></div><div class="btn" style="right:-8px;top:225px;height:92px"></div>
+<div id="sc" style="--sb:${c}">${h}<div id="sb">${light?'':`<div class="t">${time}</div>`}${stat(c)}</div><div id="isl"></div><div id="hi"></div></div></div>`}
+</script>
