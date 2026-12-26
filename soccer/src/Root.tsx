@@ -48,6 +48,7 @@ import timing15 from './timing/15-penalty-gk.json';
 import { FreeZone } from './FreeZone';
 import { ThumbnailFreeZone } from './ThumbnailFreeZone';
 import timing16 from './timing/16-freezone.json';
+import { Film, ThumbV2, DUR as V2_DUR } from './v2/Film';
 
 const FPS = 30;
 export const Root: React.FC = () => (
@@ -100,5 +101,7 @@ export const Root: React.FC = () => (
     <Composition id="FreeZone" component={FreeZone} width={1080} height={1920} fps={FPS}
       durationInFrames={Math.ceil(timing16.duration * FPS)} />
     <Still id="FreeZoneThumb" component={ThumbnailFreeZone} width={1080} height={1920} />
+    <Composition id="FilmV2" component={Film} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(V2_DUR * FPS)} />
+    <Still id="ThumbV2" component={ThumbV2} width={1080} height={1920} />
   </>
 );
