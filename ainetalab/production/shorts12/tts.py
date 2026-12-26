@@ -14,7 +14,7 @@ with VoiceModelFile.open(os.path.join(vv, "vvms/4.vvm")) as m:
 
 SR = 24000
 def synth(text):
-    q = syn.create_audio_query(text, S.SPEAKER_STYLE)
+    q = syn.create_audio_query_from_kana(text[5:], S.SPEAKER_STYLE) if text.startswith("kana:") else syn.create_audio_query(text, S.SPEAKER_STYLE)
     q.speed_scale = S.SPEED
     q.pre_phoneme_length = 0.02
     q.post_phoneme_length = 0.04
