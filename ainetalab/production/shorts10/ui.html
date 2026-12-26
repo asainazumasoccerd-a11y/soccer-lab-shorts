@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8">
+<!-- iPhone風の画面。1画面 = 393pt幅を基準に、?s=状態名 で中身を切り替える。製品名・ロゴは使わない -->
+<style>
+@font-face{font-family:NJ;font-weight:400;src:url(fonts/NotoSansJP-Medium.otf)}
+@font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{width:473px;height:900px;font-family:NJ,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+b,.b{font-weight:700}
+#ph{position:absolute;left:40px;top:30px;width:393px;height:770px;border-radius:62px;background:#0b0b0d;
+ box-shadow:0 0 0 2px #3b3c40,0 0 0 4.5px #8d8f95,0 0 0 5.5px #2a2b2e,0 16px 26px rgba(0,0,0,.55)}
+.btn{position:absolute;background:linear-gradient(90deg,#55575c,#a3a5aa,#55575c);width:4px;border-radius:2px}
+#sc{position:absolute;inset:10px;border-radius:52px;overflow:hidden;background:#fff}
+#sb{position:absolute;z-index:9;left:0;right:0;top:0;height:50px;color:var(--sb,#000)}
+#sb .t{position:absolute;left:36px;top:16px;font-weight:700;font-size:17px}
+#sb svg{position:absolute;right:26px;top:18px}
+#isl{position:absolute;z-index:10;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:16px;background:#000}
+#hi{position:absolute;z-index:9;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--sb,#000)}
+/* チャット */
+.nav{position:absolute;z-index:5;left:0;right:0;top:0;height:112px;background:#f7f7f8;border-bottom:.7px solid #c9c9ce}
+.nav .bk{position:absolute;left:14px;top:68px}
+.nav .av{position:absolute;left:44px;top:58px;width:44px;height:44px;border-radius:50%;background:#d9f5ef url(jolly/face.png) center/cover}
+.nav .nm{position:absolute;left:98px;top:60px;font-size:20px;font-weight:700}
+.nav .st{position:absolute;left:98px;top:85px;font-size:14.5px;color:#6d6d72}
+.nav .st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30c85e;margin-right:5px}
+.nav .r{position:absolute;right:18px;top:66px}
+#log{position:absolute;left:0;right:0;top:112px;padding:10px 13px}
+.d{text-align:center;color:#7a7a80;font-size:15px;margin:2px 0 7px;font-weight:700}
+.m{display:table;max-width:312px;padding:9px 14px;border-radius:21px;font-size:22px;line-height:1.33;margin-bottom:9px;position:relative}
+.u{margin-left:auto;background:#0a7cff;color:#fff;border-bottom-right-radius:6px}
+.a{background:#e9e9eb;border-bottom-left-radius:6px}
+.a h4{font-size:19px;margin:8px 0 2px;display:flex;align-items:center;gap:7px}
+.a h4 svg{flex:none}
+.li{padding-left:16px;position:relative;font-size:22px;line-height:1.33;white-space:nowrap}
+.li:before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:50%;background:#111}
+.red{color:#e0282e;font-weight:700}
+.dots{display:flex;width:fit-content;gap:6px;padding:16px 16px}
+.tight .d{margin:0 0 4px}.tight .m{font-size:20.5px;margin-bottom:6px;padding:7px 13px}.tight .ck{font-size:20.5px;line-height:1.6}
+.dots i{width:10px;height:10px;border-radius:50%;background:#b4b4b9}
+.dots i.on{background:#6f6f75}
+.inp{position:absolute;left:0;right:0;bottom:0;height:84px;background:#f7f7f8;border-top:.7px solid #d5d5d9}
+.inp .f{position:absolute;left:54px;right:54px;top:9px;height:38px;border-radius:19px;border:1px solid #c7c7cc;background:#fff;color:#a5a5aa;font-size:17px;padding:8px 14px}
+.inp svg{position:absolute;top:12px}
+.ck{display:flex;align-items:center;gap:9px;font-size:22px;line-height:1.75}
+/* 動画確認 */
+.pg{background:#f2f2f7;position:absolute;inset:0}
+.hd{position:absolute;left:0;right:0;top:56px;height:46px;text-align:center;font-weight:700;font-size:20px;line-height:46px}
+.hd svg{position:absolute;left:16px;top:12px}
+.hd span{position:absolute;right:18px;font-weight:400;font-size:17px;color:#0a7cff}
+.cd{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px}
+.row{height:52px;display:flex;align-items:center;padding:0 16px;font-size:20.5px;border-bottom:.7px solid #dcdce0}
+.row:last-child{border:0}.row em{margin-left:auto;font-style:normal;color:#77777d;font-size:18.5px}
+.row.ok em{color:#12a150;font-weight:700}
+.row svg{margin-right:11px}
+.pv{position:absolute;width:158px;height:254px;border-radius:13px;overflow:hidden;background:#e4e4ea}
+.pv img{position:absolute;width:100%;height:100%;object-fit:cover}
+.lb{position:absolute;font-size:17px;font-weight:700;width:158px;text-align:center}
+.bar{position:absolute;left:10px;right:10px;bottom:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.bar i{position:absolute;left:0;top:0;height:4px;width:38%;background:#fff;border-radius:2px}
+.tm{position:absolute;right:9px;bottom:21px;color:#fff;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);padding:2px 5px;border-radius:4px}
+.pl{position:absolute;left:50%;top:50%;margin:-27px}
+.pub{position:absolute;left:14px;right:14px;height:54px;border-radius:15px;background:#0a7cff;color:#fff;font-weight:700;font-size:21px;text-align:center;line-height:54px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #d5d5da;border-top-color:#0a7cff;margin-right:12px}
+/* #10 で足した部品 */
+.apv{position:absolute;left:14px;right:14px;height:74px;border-radius:20px;background:#00D1B2;color:#0B132B;font-weight:700;font-size:31px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 5px 14px rgba(0,160,136,.35)}
+.apv.dn{background:#0B132B;color:#fff;box-shadow:none}.apv.pr{transform:scale(.96);background:#00b39a}
+.tr{height:64px;display:flex;align-items:center;padding:0 16px;border-bottom:.7px solid #dcdce0;font-size:21px;font-weight:700}
+.tr:last-child{border:0}.tr em{margin-left:auto;font-style:normal;font-size:17px;color:#6d6d72;margin-right:10px}
+.tg{width:56px;height:33px;border-radius:17px;background:#d3d3d8;position:relative;flex:none}.tg:after{content:"";position:absolute;left:2.500px;top:2.500px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.tg.on{background:#00D1B2}.tg.on:after{left:25.500px}.tg.ng{background:#FF5A5F}
+.no{width:38px;height:38px;border-radius:50%;background:#0B132B;color:#FFE600;font-weight:700;font-size:22px;display:grid;place-items:center;flex:none}
+.jb{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px;padding:0 14px;display:flex;align-items:center;gap:13px}
+</style><body><script>
+const S=new URLSearchParams(location.search).get('s'),[scr,st='']=S.split('.');
+const svg=(w,h,b,vb)=>`<svg width="${w}" height="${h}" viewBox="${vb||`0 0 ${w} ${h}`}" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const I={
+ back:svg(12,22,'<path d="M10 2 2 11l8 9" stroke="#0a7cff" stroke-width="3"/>'),
+ menu:svg(26,26,'<circle cx="13" cy="13" r="11.5" stroke="#0a7cff" stroke-width="2"/><g fill="#0a7cff"><circle cx="8" cy="13" r="1.7"/><circle cx="13" cy="13" r="1.7"/><circle cx="18" cy="13" r="1.7"/></g>'),
+ cal:svg(20,20,'<rect x="1.5" y="3" width="17" height="15.5" rx="3" stroke="#0a7cff" stroke-width="2"/><path d="M2 8h16M6 1v4M14 1v4" stroke="#0a7cff" stroke-width="2"/>'),
+ clk:svg(20,20,'<circle cx="10" cy="10" r="8.5" stroke="#e0282e" stroke-width="2"/><path d="M10 5v5l3.5 2" stroke="#e0282e" stroke-width="2"/>'),
+ cart:svg(20,20,'<path d="M1 2h3l2.4 11h9.2L18 5.5H5" stroke="#12a150" stroke-width="2"/><circle cx="7.5" cy="17" r="1.6" fill="#12a150"/><circle cx="14.5" cy="17" r="1.6" fill="#12a150"/>'),
+ ok:svg(24,24,'<circle cx="12" cy="12" r="11.5" fill="#1db954"/><path d="m6.8 12.4 3.6 3.6 7-7.6" stroke="#fff" stroke-width="2.6"/>'),
+ no:svg(24,24,'<circle cx="12" cy="12" r="10.5" stroke="#b4b4b9" stroke-width="2"/>'),
+ play:svg(54,54,'<circle cx="27" cy="27" r="27" fill="#000" fill-opacity=".55"/><path d="M21 16v22l18-11z" fill="#fff"/>'),
+ bell:svg(26,26,'<path d="M13 2a7 7 0 0 0-7 7c0 7-3 9-3 9h20s-3-2-3-9a7 7 0 0 0-7-7zM10.5 22a2.7 2.7 0 0 0 5 0z" fill="#fff"/>'),
+ flag:svg(26,26,'<circle cx="13" cy="13" r="10" stroke="#fff" stroke-width="2.6"/><path d="M13 7v6l4 3" stroke="#fff" stroke-width="2.6"/>')};
+const stat=c=>svg(76,14,`<g fill="${c}"><rect x="0" y="9" width="3.4" height="4" rx="1"/><rect x="5" y="6.5" width="3.4" height="6.5" rx="1"/><rect x="10" y="3.7" width="3.4" height="9.3" rx="1"/><rect x="15" y="1" width="3.4" height="12" rx="1"/><path d="M33 13l-2.6-3.1a3.9 3.9 0 0 1 5.2 0z"/><rect x="50" y="3" width="18" height="8" rx="2"/><path d="M73 5v4c1.600-.5 1.600-3.500 0-4z"/></g><g stroke="${c}"><path d="M27.900 7.200a7.300 7.300 0 0 1 10.200 0M25 4a11.500 11.500 0 0 1 16 0" stroke-width="1.900"/><rect x="48" y="1" width="22.500" height="12" rx="3.700" stroke-opacity=".45"/></g>`);
+const u=t=>`<div class="m u">${t}</div>`,a=t=>`<div class="m a">${t}</div>`,d=t=>`<div class="d">${t}</div>`,li=t=>`<div class="li">${t}</div>`;
+const dots=k=>`<div class="m a dots">${[0,1,2].map(i=>`<i class="${i==k?'on':''}"></i>`).join('')}</div>`;
+const ck=(t,o)=>`<div class="ck">${o?I.ok:I.no}${t}</div>`;
+const plan=n=>a('はい、任せてください！')+a(['朝のまとめ','動画作りの手配','締め切りの声かけ'].map((t,i)=>ck(t,i<n)).join(''));
+const chat=h=>`<div class="nav"><div class="bk">${I.back}</div><div class="av"></div><div class="nm">台本のAI</div><div class="st"><i></i>オンライン</div><div class="r">${I.menu}</div></div><div id="log">${h}</div>
+<div class="inp"><svg style="left:14px" width="30" height="30"><circle cx="15" cy="15" r="14" fill="#dcdce1"/><path d="M15 9v12M9 15h12" stroke="#66666c" stroke-width="2.500"/></svg><div class="f">メッセージ</div><svg style="right:14px" width="30" height="30"><circle cx="15" cy="15" r="14" fill="#0a7cff"/><path d="M15 22V9M9.500 14 15 8.500l5.500 5.500" stroke="#fff" stroke-width="2.600" fill="none"/></svg></div>`;
+const n=+st.slice(1)||0,ty=st[0]=='t';
+let time='20:00',light=0,h='';
+const T10='この動画、僕が<br>やったのは<br>承認タップだけ';
+const chk=(s,c)=>svg(s,s,`<path d="M${s*.16} ${s*.54}l${s*.24} ${s*.24} ${s*.46}-${s*.52}" stroke="${c}" stroke-width="${s*.15}"/>`);
+const apv=(top,k,small)=>`<div class="apv ${k==1?'pr':k==2?'dn':''}" style="top:${top}px;${small||''}">${k==2?chk(30,'#00D1B2')+'承認しました':'承認する'}</div>`;
+// 1. 動画確認: p0 待ち / p1 押した瞬間 / p2 承認済み（thumb はサムネイル用）
+if(scr=='review'||scr=='thumb'){time='21:00';const f=scr=='thumb'?'video.png':'thumb_small.png';h=`<div class="pg"><div class="hd">${I.back}動画の確認</div><div class="cd" style="top:106px;height:270px"></div>
+ <div class="pv" style="left:24px;top:116px;width:141px;height:250px"><img src="${f}"><div class="pl">${I.play}</div><div class="tm">0:42</div><div class="bar"><i style="width:100%"></i></div></div>
+ <div class="b" style="position:absolute;left:177px;top:119px;font-size:20.5px;line-height:1.36;white-space:nowrap">${scr=='thumb'?'':T10}</div>${apv(390,n,scr=='thumb'?'justify-content:flex-start;padding-left:22px;font-size:36px;':'')}</div>`}
+// 2a. 台本の相談
+if(scr=='plan'){time='20:00';h=chat(d('今日 20:00')+u('次の台本、相談したい')+(ty?dots(n):st=='p0'?'':a('この動画の作り方、<br>そのまま見せませんか？')+(n>1?u('それでいこう！'):'')+(n>2?a('台本にまとめました'):'')))}
+// 2b. 別のAIが組み立て: n = 終わった数
+if(scr=='make'){time='20:15';const L=['台本','字幕','音声','図','動画の組み立て'],r=(t,k)=>`<div class="row ${n>k?'ok':''}" style="height:46px">${n>k?I.ok.replace('<svg','<svg style="margin-right:11px"'):n==k?'<div class="spin"></div>':I.no.replace('<svg','<svg style="margin-right:11px"')}<span>${t}</span><em>${n>k?'完了':n==k?'作成中…':'待ち'}</em></div>`;
+ h=`<div class="pg"><div class="hd">${I.back}動画の制作</div><div class="cd" style="top:104px;height:112px;padding:12px 16px"><div style="font-size:16px;color:#6d6d72">担当</div><div class="b" style="font-size:24px;line-height:1.35">制作のAI</div>
+ <div style="position:relative;margin-top:11px;width:205px;height:10px;border-radius:5px;background:#e3e3e8"><div style="height:10px;border-radius:5px;background:#00D1B2;width:${n*20}%"></div></div></div>
+ <div class="cd" style="top:228px">${L.map(r).join('')}</div></div>`}
+// 3. 僕の仕事: p0 空 / p1 テーマ / p2 動画 / p3 公開の判断 / p4 チェック
+if(scr=='jobs'){time='21:00';const g=k=>n>3?`<div style="margin-left:auto">${I.ok.replace('width="24" height="24"','width="36" height="36"')}</div>`:'';
+ h=`<div class="pg"><div class="hd">僕の仕事</div>${n>0?`<div class="jb" style="top:106px;height:84px"><div class="no">1</div><div class="b" style="font-size:24px">テーマを決める</div>${g()}</div>`:''}
+ ${n>1?`<div class="jb" style="top:202px;height:136px"><div class="no">2</div><div class="pv" style="position:relative;width:65px;height:116px;flex:none;border-radius:9px"><img src="thumb_small.png"></div><div class="b" style="font-size:23px;line-height:1.34;white-space:nowrap">${n>2?'公開して<br>いいか決める':'<span style="color:#77777d">動画を見る</span>'}</div>${g()}</div>`:''}</div>`}
+// 4. 任せる範囲: set / risk(もし公開まで任せたら)
+if(scr=='set'||scr=='risk'){time='21:10';const k=scr=='risk',r=(t,e,c)=>`<div class="tr">${t}<em style="${c=='ng'?'color:#d93a40;font-weight:700':''}">${e}</em><div class="tg ${c}"></div></div>`;
+ h=`<div class="pg"><div class="hd">AIに任せる範囲</div><div class="cd" style="top:106px">${r('台本づくり','AI','on')+r('組み立て','AI','on')+r('公開の判断',k?'AI':'自分',k?'on ng':'')}</div>
+ ${k&&n?`<div class="cd" style="top:312px;right:auto;width:212px;height:128px;padding:13px 16px;border:3px solid #FF5A5F"><div class="b" style="font-size:18px;line-height:1.35">間違いに気づく人</div><div class="b" style="font-size:41px;line-height:1.5;color:#d93a40">${n>1?'0人':'…'}</div></div>`:''}</div>`}
+// 5. 締めのチャット: p0 / p1 押した / p2 承認 / p3 / p4
+if(scr=='end'){time='21:30';h=chat(d('今日 21:30')+`<div class="m a" style="width:290px">できました！<br>確認をお願いします<div class="apv ${n==1?'pr':n>1?'dn':''}" style="position:static;height:52px;font-size:23px;border-radius:14px;margin:7px 0 3px">${n>1?chk(24,'#00D1B2')+'承認しました':'承認する'}</div></div>`+(n>2?u('この分け方で続けよう'):'')+(n>3?a('次の実験へ！'):''))}
+{const c=light?'#fff':'#000';document.body.innerHTML=`<div id="ph"><div class="btn" style="left:-8px;top:150px;height:30px"></div><div class="btn" style="left:-8px;top:205px;height:58px"></div><div class="btn" style="left:-8px;top:277px;height:58px"></div><div class="btn" style="right:-8px;top:225px;height:92px"></div>
+<div id="sc" style="--sb:${c}">${h}<div id="sb">${light?'':`<div class="t">${time}</div>`}${stat(c)}</div><div id="isl"></div><div id="hi"></div></div></div>`}
+</script>
