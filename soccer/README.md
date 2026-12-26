@@ -76,6 +76,7 @@ python3 scripts/v2-voice.py                      # 声とタイミング（VOICE
 node scripts/v2-check.mjs                        # 動きの検査
 node scripts/v2-events.mjs && python3 scripts/v2-mix.py  # 絵に合わせた効果音・音楽
 node scripts/v2-render.mjs                       # out16/soccer-3v3-vision-shorts_v2.mp4
+node scripts/v2-render.mjs --thumb               # out16/thumbnail_v2.png
 ```
 
 ## 構成
