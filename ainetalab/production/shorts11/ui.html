@@ -82,7 +82,7 @@ const MSG='今週の予定です\n土曜 9:00〜 練習\n日曜 13:00〜 練習�
 const br=s=>s.replace(/\n/g,'<br>');
 // 1a. ロック画面の通知: p0 通知なし / p1 出かけ / p2 届いた（thumb はサムネイル用）
 if(scr=='lock'||scr=='thumb'){light=1;const k=scr=='thumb'?2:n;
- h=`<div class="lk"><div class="dt">金曜日</div><div class="ck">7:00</div>${k?`<div class="ntf" style="${k==1?'opacity:.6;transform:translateY(-16px) scale(.94)':''}">${ico('#06c755',P.talk)}<div class="t">クラブの予定</div><div class="w">今</div><div class="b">${br(MSG)}</div></div>`:''}</div>`}
+ h=`<div class="lk"><div class="dt">金曜日</div><div class="ck">7:00</div>${k?`<div class="ntf" style="${k==1?'opacity:.6;transform:translateY(-16px) scale(.94)':''}">${ico('#06c755',P.talk)}<div class="t">クラブの予定</div>${scr=='thumb'?'':'<div class="w">今</div>'}<div class="b"${scr=='thumb'?' style="font-size:27px;font-weight:700"':''}>${scr=='thumb'?'土曜 9:00〜<br>日曜 13:00〜':br(MSG)}</div></div>`:''}</div>`}
 // 1b. 仕組みを1回作る: n = 済んだ数
 if(scr=='once'){time='20:00';h=`<div class="pg"><div class="hd">自動送信の設定</div><div class="cd" style="top:106px">${['予定表をつなぐ','送り先をつなぐ','毎週 金曜 7:00'].map((t,i)=>`<div class="row" style="height:56px;font-size:22px">${i<n?ok:no}${t}</div>`).join('')}</div>
  ${n>3?`<div class="cd" style="top:288px;height:60px;background:#0B132B;color:#fff;font-weight:700;font-size:23px;display:flex;align-items:center;justify-content:center;gap:10px">${ok}作るのは1回だけ</div>`:''}</div>`}
@@ -98,14 +98,14 @@ const send=c=>svg(30,30,`<path d="M4 4l23 11L4 26l3-11z" fill="${c}"/>`).replace
 const plus=svg(26,26,'<path d="M13 4v18M4 13h18" stroke="#33415c" stroke-width="2.600"/>').replace('<svg','<svg style="left:13px;bottom:15px"');
 // 2b. 手で書く: n = 入力した文字数
 if(scr=='write'){time='20:10';h=`<div class="tk">${nav}<div class="day">先週</div><div class="m me" style="top:150px">今週の予定です<br>土曜 9:00〜 練習</div><div class="tm" style="right:13px;top:235px">金曜 20:10</div>
- <div class="inp" style="top:371px;height:112px">${plus}<div class="f">${MSG.slice(0,n)}<i></i></div>${send(n?'#3b7bf0':'#b9bfca')}</div>
+ <div class="inp" style="top:363px;height:120px">${plus}<div class="f">${MSG.slice(0,n)}<i></i></div>${send(n?'#3b7bf0':'#b9bfca')}</div>
  <div class="kb" style="top:483px">${['☆123','あ','か','さ','⌫','ABC','た','な','は','空白','あいう','ま','や','ら','改行','','','わ','、。',''].map((x,i)=>`<b class="${i%5==0||i%5==4?'g':''}">${x}</b>`).join('')}</div></div>`}
 // 4a. 自動で届いた: p0 まだ / p1 届いた
 if(scr=='talk'){h=`<div class="tk">${nav}<div class="day">今日</div>${n?`<div class="ic" style="position:absolute;left:10px;top:150px;width:40px;height:40px;border-radius:50%;background:#0B132B">${svg(24,24,P.cal,'0 0 32 32')}</div><div class="tm" style="left:60px;top:147px;font-size:15px">予定のお知らせ</div>
  <div class="m ot" style="top:169px">おはようございます！<br>今週の予定です<br><b>土曜 9:00〜 練習<br>日曜 13:00〜 練習試合</b></div><div class="tm" style="left:308px;top:288px">7:00</div>`:''}
  <div class="inp" style="bottom:0;height:88px">${plus.replace('bottom:15px','bottom:46px')}<div class="f" style="bottom:39px;color:#9aa0ab;font-size:18px">メッセージ</div>${send('#b9bfca').replace('right:13px','right:13px;bottom:43px')}</div></div>`}
 // 3. 流れ図: p0 予定表 / p1 予定表とLINE / p2 金曜の朝 / p3 送った
-if(scr=='flow'){const N=(top,i,t,s,c)=>`<div class="nd ${c}" style="top:${top}px">${i}<div><div class="t">${t}</div><div class="s">${s}</div></div></div>`,ar=(t,o)=>`<div class="ar" style="top:${t}px">${svg(12,32,`<path d="M6 3v25" stroke="${o?'#00b89c':'#c3c8d2'}" stroke-width="6"/>`)}</div>`;
+if(scr=='flow'){time=n>1?'7:00':'20:30';const N=(top,i,t,s,c)=>`<div class="nd ${c}" style="top:${top}px">${i}<div><div class="t">${t}</div><div class="s">${s}</div></div></div>`,ar=(t,o)=>`<div class="ar" style="top:${t}px">${svg(12,32,`<path d="M6 3v25" stroke="${o?'#00b89c':'#c3c8d2'}" stroke-width="6"/>`)}</div>`;
  h=`<div class="pg"><div class="hd">自動送信の流れ</div>${ar(194,n>0)}${ar(314,n>0)}${N(106,ico('#188038',P.sheet,38),'予定表','その週の予定',n<2?'on':'')}${N(226,ico('#FFE600',P.clock,38),'金曜の朝',n>1?'7:00に自動で動く':'時間が来たら',n==2?'on':n<2?'dim':'')}${N(346,ico('#06c755',P.talk,38),'LINE',n>2?'送信しました':'保護者グループ',n==1||n==3?'on':n?'':'dim')}</div>`}
 // 4b. 何もしていないのに済んでいる
 if(scr=='done'){time='7:05';h=`<div class="pg"><div class="hd">今週の連絡</div><div class="cd" style="top:106px">${['予定を見る','文にまとめる','グループに送る'].map(t=>`<div class="row">${ok}${t}<em>自動</em></div>`).join('')}</div>
