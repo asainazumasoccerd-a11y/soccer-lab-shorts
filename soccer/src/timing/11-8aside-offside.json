@@ -1,0 +1,322 @@
+{
+  "id": "11-8aside-offside",
+  "title": "8人制にオフサイドはある？",
+  "audio": "voice/11-8aside-offside.wav",
+  "duration": 33.807,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [],
+  "sceneOrder": [
+    "hook",
+    "question",
+    "changes",
+    "axis",
+    "same",
+    "caveat",
+    "summary"
+  ],
+  "scenes": {
+    "hook": {
+      "start": 0,
+      "end": 3.996
+    },
+    "question": {
+      "start": 3.996,
+      "end": 7.482
+    },
+    "changes": {
+      "start": 7.482,
+      "end": 14.02
+    },
+    "axis": {
+      "start": 14.02,
+      "end": 18.63
+    },
+    "same": {
+      "start": 18.63,
+      "end": 22.461
+    },
+    "caveat": {
+      "start": 22.461,
+      "end": 27.685
+    },
+    "summary": {
+      "start": 27.685,
+      "end": 33.807
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "hook",
+      "text": "8人制でも、オフサイドはあります。",
+      "start": 0.92,
+      "speechStart": 0.993,
+      "end": 3.32
+    },
+    {
+      "index": 1,
+      "scene": "question",
+      "text": "8人制にオフサイドはあると思いますか？",
+      "start": 4.22,
+      "speechStart": 4.296,
+      "end": 6.609
+    },
+    {
+      "index": 2,
+      "scene": "changes",
+      "text": "8人制で変えているのは、人数、コートの大きさ、交代、試合時間などです。",
+      "start": 7.709,
+      "speechStart": 7.782,
+      "end": 13.448
+    },
+    {
+      "index": 3,
+      "scene": "axis",
+      "text": "オフサイドは、変えている部分に入っていません。",
+      "start": 14.248,
+      "speechStart": 14.32,
+      "end": 16.957
+    },
+    {
+      "index": 4,
+      "scene": "same",
+      "text": "だから判定は、11人制と同じです。",
+      "start": 18.857,
+      "speechStart": 18.93,
+      "end": 21.588
+    },
+    {
+      "index": 5,
+      "scene": "caveat",
+      "text": "ただし低学年や地域の大会では、要項でなしにしている場合があります。",
+      "start": 22.688,
+      "speechStart": 22.761,
+      "end": 26.912
+    },
+    {
+      "index": 6,
+      "scene": "summary",
+      "text": "まとめると、原則あり。大会要項を確認です。",
+      "start": 27.912,
+      "speechStart": 27.985,
+      "end": 31.507
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "8人制でも、",
+      "lines": [
+        "8人制でも、"
+      ],
+      "show": false,
+      "start": 0.92,
+      "end": 2.278
+    },
+    {
+      "sentence": 0,
+      "scene": "hook",
+      "text": "オフサイドはあります。",
+      "lines": [
+        "オフサイドはあります。"
+      ],
+      "show": false,
+      "start": 2.278,
+      "end": 3.247
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "8人制に",
+      "lines": [
+        "8人制に"
+      ],
+      "show": false,
+      "start": 4.22,
+      "end": 5.042
+    },
+    {
+      "sentence": 1,
+      "scene": "question",
+      "text": "オフサイドはあると思いますか？",
+      "lines": [
+        "オフサイドはあると思いますか？"
+      ],
+      "show": false,
+      "start": 5.042,
+      "end": 6.533
+    },
+    {
+      "sentence": 2,
+      "scene": "changes",
+      "text": "8人制で変えているのは、",
+      "lines": [
+        "8人制で",
+        "変えているのは、"
+      ],
+      "show": true,
+      "start": 7.709,
+      "end": 9.499
+    },
+    {
+      "sentence": 2,
+      "scene": "changes",
+      "text": "人数、",
+      "lines": [
+        "人数、",
+        "コートの大きさ、"
+      ],
+      "show": true,
+      "start": 9.499,
+      "end": 10.335
+    },
+    {
+      "sentence": 2,
+      "scene": "changes",
+      "text": "コートの大きさ、",
+      "lines": [
+        "人数、",
+        "コートの大きさ、"
+      ],
+      "show": true,
+      "start": 10.335,
+      "end": 11.527
+    },
+    {
+      "sentence": 2,
+      "scene": "changes",
+      "text": "交代、",
+      "lines": [
+        "交代、",
+        "試合時間などです。"
+      ],
+      "show": true,
+      "start": 11.527,
+      "end": 12.385
+    },
+    {
+      "sentence": 2,
+      "scene": "changes",
+      "text": "試合時間などです。",
+      "lines": [
+        "交代、",
+        "試合時間などです。"
+      ],
+      "show": true,
+      "start": 12.385,
+      "end": 13.375
+    },
+    {
+      "sentence": 3,
+      "scene": "axis",
+      "text": "オフサイドは、",
+      "lines": [
+        "オフサイドは、"
+      ],
+      "show": true,
+      "start": 14.248,
+      "end": 15.306
+    },
+    {
+      "sentence": 3,
+      "scene": "axis",
+      "text": "変えている部分に入っていません。",
+      "lines": [
+        "変えている部分に",
+        "入っていません。"
+      ],
+      "show": true,
+      "start": 15.306,
+      "end": 16.885
+    },
+    {
+      "sentence": 4,
+      "scene": "same",
+      "text": "だから判定は、",
+      "lines": [
+        "だから判定は、"
+      ],
+      "show": false,
+      "start": 18.857,
+      "end": 20.141
+    },
+    {
+      "sentence": 4,
+      "scene": "same",
+      "text": "11人制と同じです。",
+      "lines": [
+        "11人制と同じです。"
+      ],
+      "show": false,
+      "start": 20.141,
+      "end": 21.515
+    },
+    {
+      "sentence": 5,
+      "scene": "caveat",
+      "text": "ただし低学年や地域の大会では、",
+      "lines": [
+        "ただし低学年や",
+        "地域の大会では、"
+      ],
+      "show": true,
+      "start": 22.688,
+      "end": 24.998
+    },
+    {
+      "sentence": 5,
+      "scene": "caveat",
+      "text": "要項でなしにしている場合があります。",
+      "lines": [
+        "要項でなしに",
+        "している場合があります。"
+      ],
+      "show": true,
+      "start": 24.998,
+      "end": 26.839
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "まとめると、",
+      "lines": [
+        "まとめると、"
+      ],
+      "show": false,
+      "start": 27.912,
+      "end": 29.013
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "原則あり。",
+      "lines": [
+        "原則あり。"
+      ],
+      "show": false,
+      "start": 29.013,
+      "end": 30.019
+    },
+    {
+      "sentence": 6,
+      "scene": "summary",
+      "text": "大会要項を確認です。",
+      "lines": [
+        "大会要項を確認です。"
+      ],
+      "show": false,
+      "start": 30.019,
+      "end": 31.434
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,43 @@
+{
+  "id": "14-cornerkick",
+  "title": "コーナーキック、ボールはどこに置く？",
+  "speaker": 11,
+  "speakerName": "玄野武宏",
+  "speedScale": 1.1,
+  "whistle": {
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "lead": 0.2, "dur": 0.5, "gapAfter": 0.3, "peakDb": -2.2
+  },
+  "leadIn": 0,
+  "gapInScene": 0.3,
+  "gapBetweenScenes": 0.6,
+  "tail": 2.3,
+  "sentences": [
+    { "scene": "hook", "text": "アークの外に置いたら、やり直しです。",
+      "subs": [ { "text": "アークの外に置いたら、", "show": false }, { "text": "やり直しです。", "show": false } ] },
+    { "scene": "question", "text": "コーナーキック、ボールはどこに置く？", "preGap": 0.2,
+      "subs": [ { "text": "コーナーキック、", "show": false }, { "text": "ボールは", "show": false }, { "text": "どこに置く？", "show": false } ] },
+    { "scene": "answer", "text": "答えは、コーナーエリアの中。", "preGap": 0.4,
+      "subs": [ { "text": "答えは、", "show": false }, { "text": "コーナーエリアの中。", "show": false } ] },
+    { "scene": "answer", "text": "アークの外は置き直し。", "preGap": 0.2,
+      "subs": [ { "text": "アークの外は" , "lines": ["アークの外は置き直し。"] }, { "text": "置き直し。", "lines": ["アークの外は置き直し。"] } ] },
+    { "scene": "line", "text": "ボールの一部がアークのラインにかかっていればOK。", "preGap": 0.6, "say": "ボールの一部がアークのラインにかかっていればオーケー。",
+      "subs": [ { "text": "ボールの一部が", "show": false }, { "text": "アークのラインに", "show": false }, { "text": "かかっていればOK。", "say": "かかっていればオーケー。", "show": false } ] },
+    { "scene": "line", "text": "ラインはエリアの一部。", "preGap": 0.3,
+      "subs": [ { "text": "ラインはエリアの一部。" } ] },
+    { "scene": "opponent", "text": "相手は、ボールが動くまでアークから9.15m以上離れる。", "preGap": 0.6, "say": "相手は、ボールが動くまでアークから9.15メートル以上離れる。",
+      "kanaFix": [["イチ'/ゴオメ'エトル", "イチゴオメ'エトル"]],
+      "subs": [
+        { "text": "相手は、", "lines": ["相手は、", "ボールが動くまで"] },
+        { "text": "ボールが動くまで", "lines": ["相手は、", "ボールが動くまで"] },
+        { "text": "アークから9.15m以上離れる。", "say": "アークから9.15メートル以上離れる。", "lines": ["アークから", "9.15m以上離れる。"] }
+      ] },
+    { "scene": "inplay", "text": "蹴って明らかに動けばインプレー。", "preGap": 0.4,
+      "subs": [ { "text": "蹴って", "show": false }, { "text": "明らかに動けば", "show": false }, { "text": "インプレー。", "show": false } ] },
+    { "scene": "inplay", "text": "エリアを出なくても始まる。", "preGap": 0.2,
+      "subs": [ { "text": "エリアを出なくても始まる。", "lines": ["エリアを出なくても", "始まる。"] } ] },
+    { "scene": "summary", "text": "まとめ：置くのはエリアの中、ボールが動けば開始。", "preGap": 0.6, "say": "まとめ。置くのはエリアの中、ボールが動けば開始。",
+      "kanaFix": [["オク'/ノワ'", "オクノ'ワ"]],
+      "subs": [ { "text": "まとめ：", "say": "まとめ。", "show": false }, { "text": "置くのはエリアの中、", "show": false }, { "text": "ボールが動けば開始。", "show": false } ] }
+  ]
+}

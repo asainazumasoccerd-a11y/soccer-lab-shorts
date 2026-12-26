@@ -1,0 +1,591 @@
+{
+  "id": "13-3v3",
+  "title": "3対3、空いてる味方は見えてる？",
+  "audio": "voice/13-3v3.wav",
+  "duration": 51.923,
+  "whistle": {
+    "start": 0.2,
+    "end": 0.7,
+    "peakDb": -2.2,
+    "source": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "file": "assets/whistle/218318_splicesound_referee-whistle-blow-gymnasium.wav",
+    "onsetSec": 0.108,
+    "srcDurSec": 3.329
+  },
+  "sfx": [
+    {
+      "type": "rewind",
+      "before": 2,
+      "lead": 0.12,
+      "dur": 1.1,
+      "peakDb": -12,
+      "start": 7.709,
+      "end": 8.809
+    }
+  ],
+  "sceneOrder": [
+    "fail",
+    "aim",
+    "setup",
+    "how",
+    "how2",
+    "win",
+    "talk",
+    "level",
+    "summary"
+  ],
+  "scenes": {
+    "fail": {
+      "start": 0,
+      "end": 9.111
+    },
+    "aim": {
+      "start": 9.111,
+      "end": 13.177
+    },
+    "setup": {
+      "start": 13.177,
+      "end": 16.196
+    },
+    "how": {
+      "start": 16.196,
+      "end": 25.869
+    },
+    "how2": {
+      "start": 25.869,
+      "end": 29.744
+    },
+    "win": {
+      "start": 29.744,
+      "end": 33.87
+    },
+    "talk": {
+      "start": 33.87,
+      "end": 39.406
+    },
+    "level": {
+      "start": 39.406,
+      "end": 44.646
+    },
+    "summary": {
+      "start": 44.646,
+      "end": 51.923
+    }
+  },
+  "sentences": [
+    {
+      "index": 0,
+      "scene": "fail",
+      "text": "3対3で全員がボールに集まると、空いてる味方が消えます。",
+      "start": 0.92,
+      "speechStart": 0.992,
+      "end": 4.621
+    },
+    {
+      "index": 1,
+      "scene": "fail",
+      "text": "相手も集まり、パス先がなく、取られる。",
+      "start": 4.741,
+      "speechStart": 4.813,
+      "end": 7.589
+    },
+    {
+      "index": 2,
+      "scene": "aim",
+      "text": "ねらいは、離れて空きを作り、空いてる味方を見てつなぐ判断。",
+      "start": 9.339,
+      "speechStart": 9.411,
+      "end": 13.105
+    },
+    {
+      "index": 3,
+      "scene": "setup",
+      "text": "6人なら3対3。両端にミニゴール。",
+      "start": 13.405,
+      "speechStart": 13.477,
+      "end": 16.125
+    },
+    {
+      "index": 4,
+      "scene": "how",
+      "text": "キーパーなしで、両チームが相手のゴールを攻める。",
+      "start": 16.425,
+      "speechStart": 16.496,
+      "end": 19.23
+    },
+    {
+      "index": 5,
+      "scene": "how",
+      "text": "味方2人が左右に離れて異なる受け場所を作り、ボールを持った子が相手の寄り方を見直す。",
+      "start": 19.35,
+      "speechStart": 19.422,
+      "end": 24.598
+    },
+    {
+      "index": 6,
+      "scene": "how2",
+      "text": "守備が奪ったあとは、そのまま反対のゴールを攻める。",
+      "start": 26.098,
+      "speechStart": 26.169,
+      "end": 29.074
+    },
+    {
+      "index": 7,
+      "scene": "win",
+      "text": "2分で得点が多いチームが勝ち。",
+      "start": 29.974,
+      "speechStart": 30.044,
+      "end": 31.862
+    },
+    {
+      "index": 8,
+      "scene": "win",
+      "text": "同点なら次の1点で決着。",
+      "start": 31.982,
+      "speechStart": 32.053,
+      "end": 33.795
+    },
+    {
+      "index": 9,
+      "scene": "talk",
+      "text": "「受ける前と後で、相手はどう動いた？」",
+      "start": 34.095,
+      "speechStart": 34.17,
+      "end": 36.581
+    },
+    {
+      "index": 10,
+      "scene": "talk",
+      "text": "次に「それを見て、何を選んだ？」",
+      "start": 36.701,
+      "speechStart": 36.777,
+      "end": 39.335
+    },
+    {
+      "index": 11,
+      "scene": "level",
+      "text": "両チームが点を取れたら、ゴールの幅をせまくし、横のスペースも見られるか確認する。",
+      "start": 39.635,
+      "speechStart": 39.706,
+      "end": 44.574
+    },
+    {
+      "index": 12,
+      "scene": "summary",
+      "text": "まとめると、離れて受け場所を作り、出す前に見直し、空いた別の味方へ。",
+      "start": 44.874,
+      "speechStart": 44.946,
+      "end": 49.823
+    }
+  ],
+  "subs": [
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "3対3で",
+      "lines": [
+        "3対3で"
+      ],
+      "show": true,
+      "start": 0.92,
+      "end": 1.655
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "全員がボールに集まると、",
+      "lines": [
+        "全員がボールに集まると、"
+      ],
+      "show": true,
+      "start": 1.655,
+      "end": 3.396
+    },
+    {
+      "sentence": 0,
+      "scene": "fail",
+      "text": "空いてる味方が消えます。",
+      "lines": [
+        "空いてる味方が消えます。"
+      ],
+      "show": true,
+      "start": 3.396,
+      "end": 4.55
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "相手も集まり、",
+      "lines": [
+        "相手も集まり、"
+      ],
+      "show": true,
+      "start": 4.741,
+      "end": 6.021
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "パス先がなく、",
+      "lines": [
+        "パス先がなく、"
+      ],
+      "show": true,
+      "start": 6.021,
+      "end": 7.121
+    },
+    {
+      "sentence": 1,
+      "scene": "fail",
+      "text": "取られる。",
+      "lines": [
+        "取られる。"
+      ],
+      "show": true,
+      "start": 7.121,
+      "end": 7.518
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "ねらいは、",
+      "lines": [
+        "ねらいは、"
+      ],
+      "show": true,
+      "start": 9.339,
+      "end": 10.136
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "離れて空きを作り、",
+      "lines": [
+        "離れて空きを作り、"
+      ],
+      "show": true,
+      "start": 10.136,
+      "end": 11.472
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "空いてる味方を見て",
+      "lines": [
+        "空いてる味方を見て"
+      ],
+      "show": true,
+      "start": 11.472,
+      "end": 12.366
+    },
+    {
+      "sentence": 2,
+      "scene": "aim",
+      "text": "つなぐ判断。",
+      "lines": [
+        "つなぐ判断。"
+      ],
+      "show": true,
+      "start": 12.366,
+      "end": 13.033
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "6人なら3対3。",
+      "lines": [
+        "6人なら3対3。"
+      ],
+      "show": false,
+      "start": 13.405,
+      "end": 15.054
+    },
+    {
+      "sentence": 3,
+      "scene": "setup",
+      "text": "両端にミニゴール。",
+      "lines": [
+        "両端にミニゴール。"
+      ],
+      "show": true,
+      "start": 15.054,
+      "end": 16.052
+    },
+    {
+      "sentence": 4,
+      "scene": "how",
+      "text": "キーパーなしで、",
+      "lines": [
+        "キーパーなしで、"
+      ],
+      "show": true,
+      "start": 16.425,
+      "end": 17.559
+    },
+    {
+      "sentence": 4,
+      "scene": "how",
+      "text": "両チームが",
+      "lines": [
+        "両チームが"
+      ],
+      "show": true,
+      "start": 17.559,
+      "end": 18.148
+    },
+    {
+      "sentence": 4,
+      "scene": "how",
+      "text": "相手のゴールを攻める。",
+      "lines": [
+        "相手のゴールを攻める。"
+      ],
+      "show": true,
+      "start": 18.148,
+      "end": 19.159
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "味方2人が左右に離れて",
+      "lines": [
+        "味方2人が左右に離れて"
+      ],
+      "show": true,
+      "start": 19.35,
+      "end": 20.867
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "異なる受け場所を作り、",
+      "lines": [
+        "異なる受け場所を作り、"
+      ],
+      "show": true,
+      "start": 20.867,
+      "end": 22.439
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "ボールを持った子が",
+      "lines": [
+        "ボールを持った子が"
+      ],
+      "show": true,
+      "start": 22.439,
+      "end": 23.289
+    },
+    {
+      "sentence": 5,
+      "scene": "how",
+      "text": "相手の寄り方を見直す。",
+      "lines": [
+        "相手の寄り方を見直す。"
+      ],
+      "show": true,
+      "start": 23.289,
+      "end": 24.526
+    },
+    {
+      "sentence": 6,
+      "scene": "how2",
+      "text": "守備が奪ったあとは、",
+      "lines": [
+        "守備が奪ったあとは、"
+      ],
+      "show": true,
+      "start": 26.098,
+      "end": 27.455
+    },
+    {
+      "sentence": 6,
+      "scene": "how2",
+      "text": "そのまま反対の",
+      "lines": [
+        "そのまま反対の"
+      ],
+      "show": true,
+      "start": 27.455,
+      "end": 28.337
+    },
+    {
+      "sentence": 6,
+      "scene": "how2",
+      "text": "ゴールを攻める。",
+      "lines": [
+        "ゴールを攻める。"
+      ],
+      "show": true,
+      "start": 28.337,
+      "end": 29.003
+    },
+    {
+      "sentence": 7,
+      "scene": "win",
+      "text": "2分で",
+      "lines": [
+        "2分で"
+      ],
+      "show": false,
+      "start": 29.974,
+      "end": 30.422
+    },
+    {
+      "sentence": 7,
+      "scene": "win",
+      "text": "得点が多いチームが勝ち。",
+      "lines": [
+        "得点が多いチームが勝ち。"
+      ],
+      "show": false,
+      "start": 30.422,
+      "end": 31.792
+    },
+    {
+      "sentence": 8,
+      "scene": "win",
+      "text": "同点なら次の1点で決着。",
+      "lines": [
+        "同点なら次の1点で決着。"
+      ],
+      "show": false,
+      "start": 31.982,
+      "end": 33.725
+    },
+    {
+      "sentence": 9,
+      "scene": "talk",
+      "text": "「受ける前と後で、",
+      "lines": [
+        "「受ける前と後で、"
+      ],
+      "show": false,
+      "start": 34.095,
+      "end": 35.483
+    },
+    {
+      "sentence": 9,
+      "scene": "talk",
+      "text": "相手はどう動いた？」",
+      "lines": [
+        "相手はどう動いた？」"
+      ],
+      "show": false,
+      "start": 35.483,
+      "end": 36.506
+    },
+    {
+      "sentence": 10,
+      "scene": "talk",
+      "text": "次に",
+      "lines": [
+        "次に"
+      ],
+      "show": false,
+      "start": 36.701,
+      "end": 37.552
+    },
+    {
+      "sentence": 10,
+      "scene": "talk",
+      "text": "「それを見て、何を選んだ？」",
+      "lines": [
+        "「それを見て、何を選んだ？」"
+      ],
+      "show": false,
+      "start": 37.552,
+      "end": 39.259
+    },
+    {
+      "sentence": 11,
+      "scene": "level",
+      "text": "両チームが点を取れたら、",
+      "lines": [
+        "両チームが点を取れたら、"
+      ],
+      "show": true,
+      "start": 39.635,
+      "end": 41.282
+    },
+    {
+      "sentence": 11,
+      "scene": "level",
+      "text": "ゴールの幅をせまくし、",
+      "lines": [
+        "ゴールの幅をせまくし、"
+      ],
+      "show": false,
+      "start": 41.282,
+      "end": 42.747
+    },
+    {
+      "sentence": 11,
+      "scene": "level",
+      "text": "横のスペースも",
+      "lines": [
+        "横のスペースも"
+      ],
+      "show": true,
+      "start": 42.747,
+      "end": 43.484
+    },
+    {
+      "sentence": 11,
+      "scene": "level",
+      "text": "見られるか確認する。",
+      "lines": [
+        "見られるか確認する。"
+      ],
+      "show": true,
+      "start": 43.484,
+      "end": 44.503
+    },
+    {
+      "sentence": 12,
+      "scene": "summary",
+      "text": "まとめると、",
+      "lines": [
+        "まとめると、"
+      ],
+      "show": false,
+      "start": 44.874,
+      "end": 45.889
+    },
+    {
+      "sentence": 12,
+      "scene": "summary",
+      "text": "離れて受け場所を作り、",
+      "lines": [
+        "離れて受け場所を作り、"
+      ],
+      "show": false,
+      "start": 45.889,
+      "end": 47.5
+    },
+    {
+      "sentence": 12,
+      "scene": "summary",
+      "text": "出す前に見直し、",
+      "lines": [
+        "出す前に見直し、"
+      ],
+      "show": false,
+      "start": 47.5,
+      "end": 48.771
+    },
+    {
+      "sentence": 12,
+      "scene": "summary",
+      "text": "空いた別の味方へ。",
+      "lines": [
+        "空いた別の味方へ。"
+      ],
+      "show": false,
+      "start": 48.771,
+      "end": 49.751
+    }
+  ],
+  "warnings": []
+}
