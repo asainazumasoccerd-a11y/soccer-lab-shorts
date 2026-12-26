@@ -8,9 +8,9 @@ const C=h=>{const n=parseInt(h.slice(1),16);return new T.Color((n>>16)/255,((n>>
 export const col=C;
 // ---- 素材 ----
 export const boil={value:0}, LW={value:1};
-export function toon(fill,shade,{face=null,band=null,thr=.02}={}){
-  return new T.ShaderMaterial({uniforms:{a:{value:C(fill)},b:{value:C(shade)},L:{value:LIGHT},map:{value:face},hasMap:{value:face?1:0},band:{value:C(band||fill)},hasBand:{value:band?1:0},thr:{value:thr}},
-  vertexShader:`varying vec3 n,vn,op,on;void main(){op=position;on=normal;n=normalize(mat3(modelMatrix)*normal);vn=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+export function toon(fill,shade,{face=null,band=null,thr=.02,bias=0}={}){
+  return new T.ShaderMaterial({uniforms:{a:{value:C(fill)},b:{value:C(shade)},L:{value:LIGHT},map:{value:face},hasMap:{value:face?1:0},band:{value:C(band||fill)},hasBand:{value:band?1:0},thr:{value:thr},bias:{value:bias}},
+  vertexShader:`uniform float bias;varying vec3 n,vn,op,on;void main(){op=position;on=normal;n=normalize(mat3(modelMatrix)*normal);vn=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*q;vec4 r=projectionMatrix*(q+vec4(0.,0.,bias,0.));gl_Position.z=r.z/r.w*gl_Position.w;}`,
   fragmentShader:`uniform vec3 a,b,L,band;uniform float hasMap,hasBand,thr;uniform sampler2D map;varying vec3 n,vn,op,on;
   void main(){float d=dot(normalize(n),L);float k=smoothstep(thr-.018,thr+.018,d);vec3 c=mix(b,a,k);
   if(hasBand>.5){float h=normalize(vn).y;float s=sin(op.x*95.+op.z*70.)*.035;float w=smoothstep(.42+s,.44+s,h)*(1.-smoothstep(.56-s,.58-s,h))*step(.25,vn.z);c=mix(c,band,w*k);}
@@ -86,7 +86,7 @@ function drawFace(g,f,look){const S=512,s=S/.44;g.setTransform(1,0,0,1,0,0);g.cl
     g.strokeStyle=look.brow;g.lineWidth=look.browW||.0105;g.beginPath();const by=ey+.068+f.by*.018,sl=f.bs*.018*d;g.moveTo(ex-.034,by-sl*1.0-.003);g.quadraticCurveTo(ex,by+.009,ex+.034,by+sl-.003);g.stroke();}
   g.strokeStyle='rgba(170,80,60,.9)';g.lineWidth=.0055;g.beginPath();g.moveTo(.003,-.052);g.lineTo(-.005,-.0585);g.stroke();
   const my=-.103,mo=f.mo,mw=.026+f.mw*.018;g.strokeStyle=ink;
-  if(mo>.08){g.beginPath();const c=f.smile*.014;g.moveTo(-mw,my+c);g.quadraticCurveTo(0,my+c*.4+.004,mw,my+c);g.bezierCurveTo(mw*.9,my-mo*.075,-mw*.9,my-mo*.075,-mw,my+c);g.closePath();g.fillStyle='#8c2f35';g.fill();g.save();g.clip();g.fillStyle='#f0837c';g.beginPath();g.ellipse(0,my-mo*.062,mw*.75,.018,0,0,7);g.fill();if(mo>.4&&f.smile>0){g.fillStyle='#fff';g.fillRect(-mw,my+c-.007,mw*2,.02)}g.restore();g.lineWidth=.006;g.stroke()}
+  if(mo>.08){const mp=new Path2D(),c=f.smile*.014;mp.moveTo(-mw,my+c);mp.quadraticCurveTo(0,my+c*.4+.004,mw,my+c);mp.bezierCurveTo(mw*.9,my-mo*.075,-mw*.9,my-mo*.075,-mw,my+c);mp.closePath();g.fillStyle='#8c2f35';g.fill(mp);g.save();g.clip(mp);g.fillStyle='#f0837c';g.beginPath();g.ellipse(0,my-mo*.062,mw*.75,.018,0,0,7);g.fill();if(mo>.4&&f.smile>0){g.fillStyle='#fff';g.fillRect(-mw,my+c-.007,mw*2,.02)}g.restore();g.lineWidth=.006;g.stroke(mp)}
   else{g.lineWidth=.0065;g.beginPath();g.moveTo(-mw,my+f.smile*.008);if(f.wavy>.5){g.quadraticCurveTo(-mw*.5,my+.012,0,my);g.quadraticCurveTo(mw*.5,my-.012,mw,my+.002)}else g.quadraticCurveTo(0,my-f.smile*.018,mw,my+f.smile*.008);g.stroke()}
   if(look.stubble){g.fillStyle='rgba(90,70,75,.55)';const r=rng(3);for(let i=0;i<34;i++){const a=lerp(-1,1,r());g.beginPath();g.arc(a*.085,-.128-.03*(1-a*a)*r()-.004+Math.abs(a)*.03,.0022,0,7);g.fill()}}
   if(f.sweat>0){g.fillStyle='#9fdcff';g.strokeStyle='#2f6f9a';g.lineWidth=.004;g.beginPath();const sx=.128,sy=.03-f.sweat*.05;g.moveTo(sx,sy+.03);g.bezierCurveTo(sx+.022,sy,sx+.014,sy-.016,sx,sy-.016);g.bezierCurveTo(sx-.014,sy-.016,sx-.022,sy,sx,sy+.03);g.fill();g.stroke()}
@@ -102,7 +102,7 @@ export class Char{
     const skin=()=>toon(c.skin,c.skinS),sk='#7a3a34';
     this.t={legL:new Tube(17),legR:new Tube(17),sockL:new Tube(9),sockR:new Tube(9),shL:new Tube(9),shR:new Tube(9),armL:new Tube(15),armR:new Tube(15),slL:new Tube(8),slR:new Tube(8),torso:new Tube(15),hip:new Tube(7),neck:new Tube(5)};
     const t=this.t;for(const s of'LR'){part(G,t['leg'+s].geo,skin(),sk);part(G,t['sock'+s].geo,toon(c.sock,c.sockS),ln);part(G,t['sh'+s].geo,toon(c.shorts,c.shortsS),ln);part(G,t['arm'+s].geo,skin(),sk);part(G,t['sl'+s].geo,toon(c.sleeve||c.shirt,c.sleeveS||c.shirtS),c.shirtL||ln)}
-    part(G,t.torso.geo,toon(c.shirt,c.shirtS),c.shirtL||ln);part(G,t.hip.geo,toon(c.shorts,c.shortsS),ln);part(G,t.neck.geo,toon(c.skinS,c.skinS),sk);
+    part(G,t.torso.geo,toon(c.shirt,c.shirtS,{bias:.022}),c.shirtL||ln);part(G,t.hip.geo,toon(c.shorts,c.shortsS),ln);part(G,t.neck.geo,toon(c.skinS,c.skinS),sk);
     this.shoe={};this.hand={};for(const s of'LR'){const g=this.shoe[s]=new T.Group();part(g,shoeGeo(),toon(c.shoe,c.shoeS),ln);part(g,soleGeo(),toon('#ffffff','#b9bfd6'),ln);G.add(g);
       const h=this.hand[s]=new T.Group();h.fist=part(h,fist(),skin(),sk,.8);h.open=part(h,open(),skin(),sk,.7);if(s=='L')h.open.scale.x=-1;if(o.big)h.scale.setScalar(1.15);G.add(h)}
     // 背番号
@@ -136,11 +136,11 @@ export class Char{
     const X=V(1,0,0);const chest=pel.clone().add(V(0,o.torso*.45,0).applyQuaternion(qp)).add(V(0,o.torso*.55,0).applyQuaternion(qc));const mid=pel.clone().add(V(0,o.torso*.45,0).applyQuaternion(qp));
     const sp=u=>{const a=V().lerpVectors(pel,mid,u),b=V().lerpVectors(mid,chest,u);return a.lerp(b,u)};
     // 胴（すそは遅れて揺れる）
-    const tp=[[0,.0],[.001,.128*k],[.1,.13*k],[.35,.108*k],[.68,.128*k],[.86,.135*k],[.95,.092*k],[1,.052]],td=[[0,.0],[.001,.103*k],[.1,.104*k],[.35,.082*k],[.68,.092*k],[.86,.08*k],[.95,.06*k],[1,.047]];const TR=[];
-    for(let i=0;i<15;i++){const u=i/14,w=-.14+u*1.14;const qs=qp.clone().slerp(qc,clamp(u*1.15));const c=w<0?pel.clone().add(V(0,w*o.torso,0).applyQuaternion(qp)):sp(w);const he=Math.pow(1-u,2);c.x+=this.hem.x*he;c.z+=this.hem.z*he;TR.push({c,rx:prof(tp,u),rz:prof(td,u),s:X.clone().applyQuaternion(qs),t:i==0?V(0,1,0).applyQuaternion(qp):null})}
+    const tp=[[0,.0],[.001,.128*k],[.1,.13*k],[.35,.108*k],[.68,.128*k],[.86,.135*k],[.95,.092*k],[1,.052]],td=[[0,.0],[.001,.115*k],[.1,.114*k],[.35,.082*k],[.68,.092*k],[.86,.08*k],[.95,.06*k],[1,.047]];const TR=[];
+    for(let i=0;i<15;i++){const u=i/14,w=-.2+u*1.2;const qs=qp.clone().slerp(qc,clamp(u*1.15));const c=w<0?pel.clone().add(V(0,w*o.torso,0).applyQuaternion(qp)):sp(w);const he=Math.pow(1-u,2);c.x+=this.hem.x*he;c.z+=this.hem.z*he;TR.push({c,rx:prof(tp,u),rz:prof(td,u),s:X.clone().applyQuaternion(qs),t:i<2?V(0,1,0).applyQuaternion(qp):null})}
     TR[0].c=TR[1].c.clone().add(V(0,.03,0).applyQuaternion(qp));t.torso.set(TR,X);
-    const sx=X.clone().applyQuaternion(qp);{const R=[];for(let i=0;i<7;i++){const u=i/6;R.push({c:pel.clone().add(V(0,lerp(-.095,.05,u),0).applyQuaternion(qp)),rx:[.03,.085,.106,.112,.112,.108,.09][i]*k,rz:[.03,.07,.086,.09,.088,.084,.07][i]*k,s:sx,t:V(0,1,0).applyQuaternion(qp)})}t.hip.set(R,X)}
-    if(this.numM){const p=this.numG.attributes.position;for(let i=0;i<=6;i++)for(let j=0;j<2;j++){const a=(i/6-.5)*1.3,u=j?.34:.8;const c=sp(u),qs=qp.clone().slerp(qc,clamp(u));const rx=prof(tp,(u+.14)/1.14)+.006,rz=prof(td,(u+.14)/1.14)+.006;const v=V(-Math.sin(a)*rx,0,-Math.cos(a)*rz).applyQuaternion(qs).add(c);p.setXYZ(j*7+i,v.x,v.y,v.z)}p.needsUpdate=true}
+    const sx=X.clone().applyQuaternion(qp);{const R=[];for(let i=0;i<7;i++){const u=i/6;R.push({c:pel.clone().add(V(this.hem.x*.8,lerp(-.095,.05,u),this.hem.z*.8).applyQuaternion(qp)),rx:[.03,.085,.106,.112,.112,.108,.09][i]*k,rz:[.03,.07,.084,.084,.076,.06,.04][i]*k,s:sx,t:V(0,1,0).applyQuaternion(qp)})}t.hip.set(R,X)}
+    if(this.numM){const p=this.numG.attributes.position;for(let i=0;i<=6;i++)for(let j=0;j<2;j++){const a=(i/6-.5)*1.3,u=j?.34:.8;const c=sp(u),qs=qp.clone().slerp(qc,clamp(u));const rx=prof(tp,(u+.2)/1.2)+.006,rz=prof(td,(u+.2)/1.2)+.006;const v=V(-Math.sin(a)*rx,0,-Math.cos(a)*rz).applyQuaternion(qs).add(c);p.setXYZ(j*7+i,v.x,v.y,v.z)}p.needsUpdate=true}
     // 頭
     const qh=E(P.hp,P.hy,P.hr);const nb=chest.clone(),hc=nb.clone().add(V(0,o.neck,0).applyQuaternion(qc)).add(V(0,.165*o.head,.012).applyQuaternion(qh));this.head.position.copy(hc);this.head.quaternion.copy(qh);this.head.scale.set(P.hsx*o.head,P.hsy*o.head,o.head);
     {const R=[];for(let i=0;i<5;i++)R.push({c:V().lerpVectors(nb.clone().addScaledVector(V(0,-.05,0).applyQuaternion(qc),1),hc.clone().add(V(0,-.09,-.03).applyQuaternion(qh)),i/4),rx:.041*k,rz:.041*k});t.neck.set(R,X)}
@@ -153,7 +153,7 @@ export class Char{
       const pole=V(Math.sin(yw)*.8+d*.1,.25,Math.cos(yw));const[K,B2]=ik(A,B,o.thigh,o.shin,pole);B=B2;const sd=V(Math.cos(yw),0,-Math.sin(yw));
       const R=[];for(let i=0;i<17;i++){const u=i/16;R.push({c:limb(A,K,B,u),rx:k*prof([[0,.03],[.2,.05],[.4,.053],[.5,.05],[.68,.052],[1,.034]],u)})}t['leg'+s].set(R,sd);
       const Q=[];for(let i=0;i<9;i++){const u=lerp(.6,1,i/8);Q.push({c:limb(A,K,B,u),rx:k*(i==0?.04:prof([[0,.061],[.1,.062],[.35,.06],[1,.043]],i/8))})}t['sock'+s].set(Q,sd);
-      const W=[],end=o.long||.4;for(let i=0;i<9;i++){const u=i<8?lerp(0,end,i/7):end-.03;const c=limb(A,K,B,u);c.x+=this.hem.x*.8*i/8;c.z+=this.hem.z*.8*i/8;W.push({c,rx:k*(i==8?.05:prof([[0,.045],[.35,.082],[1,.093]],i/7)),rz:k*(i==8?.05:prof([[0,.045],[.35,.084],[1,.1]],i/7)),t:i==8?V().subVectors(K,A).normalize():null})}t['sh'+s].set(W,sd);
+      const W=[],end=o.long||.4;for(let i=0;i<9;i++){const u=i<8?lerp(0,end,i/7):end-.03;const c=limb(A,K,B,u);c.x+=this.hem.x*.8*i/8;c.z+=this.hem.z*.8*i/8;W.push({c,rx:k*(i==8?.05:prof([[0,.03],[.45,.08],[1,.093]],i/7)),rz:k*(i==8?.05:prof([[0,.03],[.45,.082],[1,.1]],i/7)),t:i==8?V().subVectors(K,A).normalize():null})}t['sh'+s].set(W,sd);
       const g=this.shoe[s];g.position.copy(B);g.quaternion.copy(qf);if(o.big)g.scale.setScalar(1.12);}
     // 腕
     for(const s of'LR'){const d=s=='L'?1:-1,q=s=='L'?'a':'b';const sh=chest.clone().add(V(d*o.shW*k,-.052,0).applyQuaternion(qc));const B0=chest.clone().add(V(P[q+'x'],P[q+'y'],P[q+'z']).applyQuaternion(qc));
