@@ -71,7 +71,7 @@ function sJam(){const t=time,a=T0.n3-.35;inside();const sh=t>a+1.1?1:0;
 // 3 「とくにないです」
 function sNone(){const t=time,go=t>T0.k2-.05,m=pr(t,T0.k2+.2,.9);cam(1.06,540,1300,()=>{meet({cold:.45*(1-m),stare:!go,kaku:say('k2')||'smile',pe:'dot',we:'dot',pm:go?'flat':'smile'});
     const sq=io(m)*.55;mogo({x:540,y:MY,s:1.4,sq,eye:m>.3?'wet':'big',mouth:say('m3')||'wave',brow:1,look:[Math.sin(t*9)*(m?0:12),0],armL:30+sq*30,armR:30+sq*30,dots:null,tear:m>.5?.8:0});ice(540,MY,1.4,.62*(1-io(m)));table(.45*(1-m))});
-  const a=pop(pr(t,T0.m3,.3))*(1-pr(t,T0.k2-.1,.15));if(a>0)at(540,480,Math.max(.001,a),0,()=>msg(['と、とくに、','ないです…'],-330,-210,{size:96,col:BODY}));
+  const a=pop(pr(t,T0.m3,.3))*(1-pr(t,T0.k2-.22,.15));if(a>0)at(540,480,Math.max(.001,a),0,()=>msg(['と、とくに、','ないです…'],-330,-210,{size:96,col:BODY}));
   const b=pop(pr(t,T0.k2,.3));if(b>0)at(700,470,b,0,()=>msg(['では、次へ'],200,-150,{size:92,right:1}))}
 
 // 4 夜になってから、出てくる
@@ -96,7 +96,7 @@ function sTry(){const t=time,cr=T0.m5+D.m5*.62,br=E1('m5')+.1,up=out(pr(t,T0.k3+
   cam(1+.07*io(pr(t,T0.m5-.6,1)),540,1330,()=>{c.translate(boing(t,br,12),0);meet({cold,stare:t>T0.k3+.7,kaku:say('k3')||say('k4')||'smile',pe:t>br?'happy':'dot',we:'dot',point:t<T0.k3+1.5});
     const hold=pop(pr(t,T0.m5-.55,.45));
     const sh=t<T0.m5&&f>.3?Math.sin(t*60)*2:0;mogo({x:540+sh,y:MY,s:1.4,eye:t>br?'happy':t>T0.m5-.5?'dot':'big',mouth:talk||(t>br?'smile':t>T0.m5-.5?'flat':'wave'),brow:t<T0.m5-.5&&f>.1?1:0,armL:20,armR:t>T0.m5-.55?-40:20,dots:t>br?'burst':t>T0.m5-.6&&t<T0.m5?'type':'idle',look:t<T0.m5-.5?[10,-10]:[0,-4]});
-    if(hold>0)at(775,1215,.36*hold,.12+Math.sin(t*4)*.03,()=>shiori());ice(540+sh,MY,1.4,f,pr(t,cr,.9));shards(540,1330,br);table(cold)});
+    ice(540+sh,MY,1.4,f,pr(t,cr,.9));if(hold>0)at(790,1225,.4*hold,.12+Math.sin(t*4)*.03,()=>shiori());shards(540,1330,br);table(cold)});
   ask(T0.k3,E1('k3')+.35);
   const s=['少し考えたいです。','最後にもう一度、','聞いてもらえますか？'],st=[0,.33,.62];if(t>T0.m5-.1&&t<T0.k4-.12){const ls=s.map((l,i)=>typed(l,T0.m5+D.m5*st[i],13)).filter(Boolean);if(ls.length)at(540,430,pop(pr(t,T0.m5-.05,.35))+.001,0,()=>msg(ls,-430,-230,{size:74,w:860,col:BODY}))}
   const b=pop(pr(t,T0.k4-.05,.3));if(b>0)at(700,470,b,0,()=>msg(['では、最後に'],200,-150,{size:92,right:1}))}
@@ -109,7 +109,7 @@ function sPick(){const t=time,a=T0.n8-.35,pk=T0.n8+D.n8*.45;inside();const L2=[[
 function sSay(){const t=time,pp=T0.m6+D.m6*.4,n9=t>T0.n9-.2;cam(1+.05*io(pr(t,T0.n9-.2,3)),540,1330,()=>{meet({stare:!n9||t<T0.n9+1,note:pr(t,E1('m6')+.1,1.3),kaku:t>pp?'o':'smile',k:{armR:t>E1('m6')&&t<E1('m6')+1.5?-50+Math.sin(t*20)*8:25},pe:t>pp?'happy':'dot',pm:t>pp?'open':'smile'});
     const n10=t>T0.n10;mogo({x:540,y:MY+(n10?-Math.abs(Math.sin((t-T0.n10)*6))*22:0),s:1.4,eye:t>T0.m6&&t<E1('m6')?(t<pp?'tight':'dot'):n9&&!n10?'dot':'happy',mouth:say('m6')||(n9&&!n10?'wave':'smile'),armL:n10?-45:10,armR:n10?-45:10,dots:t>pp?'burst':'type',look:n9&&!n10?[0,-6]:[0,0]});table(0);
     const u=pr(t,pp,.7);if(u>0){const e=out(u);at(540,lerp(1290,1490,e)-Math.sin(u*Math.PI)*330+(u>=1?-Math.abs(Math.sin(t*5))*14:0),lerp(.2,1.05,e),(1-e)*.6,()=>koto(0,{eye:'happy'}))}});
-  if(t<T0.n9-.15)at(540,430,pop(pr(t,T0.m6-.05,.35))+.001,0,()=>{const l=[typed('まだ途中ですが、',T0.m6,9),typed('ここが気になります！',T0.m6+D.m6*.42,9)].filter(Boolean);if(l.length)msg(l,-430,-170,{size:82,w:860,col:BODY})});
+  if(t<T0.n9-.15)at(540,430,pop(pr(t,T0.m6-.05,.35))+.001,0,()=>{const l=[typed('まだ途中ですが、',T0.m6,9),typed('ここが気になります！',T0.m6+D.m6*.42,9)].filter(Boolean);if(l.length)msg(l,-430,-170,{size:74,w:860,col:BODY})});
   cap('うまく言えたかは、\nわからない',T0.n9,T0.n10-.05,{size:96,y:230});cap('でも、*夜に*\n*持って帰らずにすんだ*',T0.n10,T0.n11-.4,{size:92,y:230})}
 
 const typed=(s,t0,cps=9)=>s.slice(0,Math.max(0,Math.floor((time-t0)*cps)));
@@ -128,8 +128,8 @@ function sBook(){const t=time,nx=T0.n13-.15;room(0,.2);const st=E1('n12')-.35,g=
     txt('1まいめ',-222,-292,46,INK);txt('2まいめ',222,-292,46,t>nx?'#e8604c':'#bcaea2');
     at(222,60,.74,0,()=>{c.setLineDash([26,20]);c.beginPath();c.roundRect(-215,-330,430,640,34);c.lineWidth=9;c.strokeStyle='#cdbfb2';c.stroke();c.setLineDash([])});
     if(t<nx)txt('?',222,60,190,'#dccfc3');else{const p=pop(pr(t,nx,.45));at(222,68,p*1.2,0,()=>{c.save();c.beginPath();c.roundRect(-155,-240,310,466,22);c.clip();c.fillStyle='#e9e2f7';c.fillRect(-160,-245,320,480);
-        c.fillStyle='#cfc2ea';c.fillRect(-160,150,320,90);powa({x:55,y:170,s:.66,eye:'tight',mouth:'flat',armL:-20+Math.sin(t*26)*22,armR:-20-Math.sin(t*26)*22});box(-40,120,200,60,8,'#c79a72',{lw:7});for(let i=0;i<4;i++)box(70,96-i*24,80,22,4,'#fffaf0',{lw:5});
-        const pk=Math.sin(t*2.5)*10;mogo({x:-150+pk,y:228,s:.56,eye:'wet',mouth:'wave',brow:1,armL:20,armR:-20,dots:'type'});box(-190,-250,62,500,6,'#a98bcb',{lw:7});c.restore();c.beginPath();c.roundRect(-155,-240,310,466,22);c.lineWidth=9;c.strokeStyle=INK;c.stroke()})}
+        c.fillStyle='#cfc2ea';c.fillRect(-160,150,320,90);powa({x:50,y:150,s:.86,eye:'tight',mouth:'flat',armL:-20+Math.sin(t*26)*22,armR:-20-Math.sin(t*26)*22});box(-50,110,220,70,8,'#c79a72',{lw:7});for(let i=0;i<4;i++)box(78,84-i*24,80,22,4,'#fffaf0',{lw:5});
+        const pk=Math.sin(t*2.5)*10;mogo({x:-128+pk,y:226,s:.72,eye:'wet',mouth:'wave',brow:1,armL:20,armR:-20,dots:'type'});box(-190,-250,72,500,6,'#a98bcb',{lw:7});c.restore();c.beginPath();c.roundRect(-155,-240,310,466,22);c.lineWidth=9;c.strokeStyle=INK;c.stroke()})}
     if(g>0)at(lerp(120,-222,out(g)),lerp(-700,60,out(g)),lerp(1.1,.72,g)+boing(t,st,.05),lerp(.5,-.03,g),()=>shiori())});
   if(t>st)for(let i=0;i<6;i++)alpha(1-pr(t,st+.6,.8),()=>spark(318+Math.cos(i*1.05)*300*out(pr(t,st,.4)),940+Math.sin(i*1.05)*320*out(pr(t,st,.4)),1));
   const jy=t>T0.m7&&t<nx||t>T0.m8-.1;mogo({x:300,y:1560+(jy?-Math.abs(Math.sin(t*8))*40:0),s:1.1,eye:jy?'happy':'dot',mouth:say('m7')||say('m8')||'smile',armL:jy?-50:10,armR:jy?-50:-20,look:[12,-14],dots:jy?'burst':'idle'});
