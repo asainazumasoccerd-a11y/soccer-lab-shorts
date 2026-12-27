@@ -1,0 +1,12 @@
+2026年12月21日のAnthropic公式発表「Claude Opus 5.6 / Sonnet 5.6」のまとめです。
+性能数値はAnthropicの発表値です。
+
+出典: Anthropic「Introducing Claude Opus 5.6 and Claude Sonnet 5.6」
+https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+映像の一部は同発表の公式デモ映像からの引用です。
+
+AI実験の記録はこちら
+https://note.com/ainetalab/n/n1f549f57c50e
+
+VOICEVOX:玄野武宏
+#AIネタラボ #AIニュース #Claude #AI活用 #Shorts
