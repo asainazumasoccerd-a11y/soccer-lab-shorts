@@ -4,7 +4,7 @@ from render import *  # noqa
 f = bg_src("living-evening").crop((0, 0, W, H)).convert("RGBA")
 place(f, big((("Claude 5.6", YELLOW),), 158), CX, 345)
 place(f, big((("何が変わった？", WHITE),), 116), CX, 535)
-place(f, mascot("surprise", 1290), 520, 1255)
+place(f, mascot("surprise", 1110), CX + 20, 1190)
 f = f.convert("RGB")
 f.save(sys.argv[2])
 f.resize((120, 213), Image.LANCZOS).save(os.path.join(WORK, "thumb_small.png"))
