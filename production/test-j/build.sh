@@ -6,8 +6,17 @@ cd "$(dirname "$0")"
 PY=${PY:-python3}; WORK=${WORK:-/tmp/test-j}; OUT=../../soccer/out-test-j
 mkdir -p "$WORK" "$OUT"
 start=$(date +%s)
-"$PY" scene.py --out "$WORK/frames" --samples 8 --part 0/2 > "$WORK/r0.log" 2>&1 & a=$!
-"$PY" scene.py --out "$WORK/frames" --samples 8 --part 1/2 > "$WORK/r1.log" 2>&1 & b=$!
+# 1プロセスで60コマほど描くとソフトウェア描画側が異常終了するため、30コマごとに起動し直す。描画済みのコマは飛ばす
+run() {
+  local todo=() f
+  for f in $(seq "$1" 2 149); do [ -s "$WORK/frames/$(printf 'f%04d.png' "$f")" ] || todo+=("$f"); done
+  while [ ${#todo[@]} -gt 0 ]; do
+    "$PY" scene.py --out "$WORK/frames" --samples 8 --frames "$(IFS=,; echo "${todo[*]:0:30}")" >> "$WORK/r$1.log" 2>&1
+    todo=("${todo[@]:30}")
+  done
+}
+run 0 & a=$!
+run 1 & b=$!
 wait $a; wait $b
 echo "render_seconds $(( $(date +%s) - start ))" | tee "$WORK/time.txt"
 ffmpeg -y -loglevel error -framerate 30 -i "$WORK/frames/f%04d.png" -c:v libx264 -preset slow -crf 16 \
