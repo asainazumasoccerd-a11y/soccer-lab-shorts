@@ -28,7 +28,7 @@ pieces, timeline, t = [], [], S.LEAD_IN
 pieces.append(np.zeros(int(S.LEAD_IN * SR), np.float32))
 for si, sent in enumerate(S.SENTENCES):
     if si > 0:
-        gap = S.GAP_SCENE if si in S.SCENE_START_SENT else S.GAP_SENT
+        gap = S.GAP_SCENE[si] if si in S.SCENE_START_SENT else S.GAP_SENT
         pieces.append(np.zeros(int(gap * SR), np.float32)); t += gap
     for ci, item in enumerate(sent):
         text, show = item[0], item[1]
