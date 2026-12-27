@@ -30,3 +30,5 @@ GAP_SENT = 0.5
 GAP_SCENE = 0.8
 TAIL = 2.0
 SCENE_START_SENT = [0, 2, 3, 4, 5, 6, 8]  # 発表 / 変化はデモ / 橋 / パズル / 料金 / 無料プラン / 有料プラン
+# 引用に使う位置（素材側の開始秒）。目で見て決める
+QUOTE_IN = {"bridge_work": 2.0, "bridge_final": 0.0, "bridge_final2": 0.0, "puzzle55": 0.0, "puzzle56": 0.0}
