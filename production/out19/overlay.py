@@ -246,7 +246,7 @@ class Overlay:
         surf = skia.Surface(W, H); c = surf.getCanvas(); im = skia.Image.open(png); S = film.thumb(); cam = S["cam"]
         c.drawImageRect(im, skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.CubicResampler.CatmullRom()))
         self.arrow(c, cam, [(1.75, -.35), (-.15, -2.2)], YEL, 1, 26)
-        for s, y, sz, cl in (("抜けない時は", 250, 142, WHITE), ("壁パス！", 460, 230, YEL)):
+        for s, y, sz, cl in (("抜けない時は", 250, 142, WHITE), ("ワンツー！", 450, 200, YEL)):
             self.text(c, s, W / 2 + (30 if cl == YEL else 0), y, sz, cl, align=.5, stroke=(INK, 34))
         return surf.makeImageSnapshot()
 
