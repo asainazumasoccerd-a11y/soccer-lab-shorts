@@ -14,7 +14,7 @@ export AINETALAB_FONTS="$VV/fonts"
 cp "$VV"/fonts/NotoSansJP-{Medium,Bold}.otf "$WORK/fonts/"
 cd "$HERE"
 python3 tts.py "$VV" "$WORK" & A=$!
-if [ -n "${REDRAW_MASCOT:-}" ]; then node ../claude-mascot/render.js "$ROOT/assets-v4/character" & B=$!; else B=; fi  # キャラはコミット済み。描き直すときだけ
+if [ -n "${REDRAW_MASCOT:-}" ]; then node ../claude-mascot/render.js "$ROOT/assets-v4/character"; fi; B=  # キャラはコミット済み。描き直すときだけ
 node ui.js "$WORK" news.p{0,1,2} idx.p{0,1} pzl.p{0,1} price.p{0,1,2} free.p{0,1,2} paid.p{0,1,2} end.p0 & C=$!
 if [ -z "${LAYOUT_ONLY:-}" ]; then ./fetch_quotes.sh "$WORK" & D=$!; else D=; fi
 wait $A; [ -z "$B" ] || wait $B; wait $C; [ -z "$D" ] || wait $D
