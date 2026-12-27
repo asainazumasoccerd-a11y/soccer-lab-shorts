@@ -165,7 +165,7 @@ class Bed:
         for n,a,b,c,d in (('a',-6,x0,0,9),('b',x1,6,0,9),('c',x0,x1,0,z0),('d',x0,x1,z1,9)): box('nw'+n,(b-a,.25,d-c),wall,((a+b)/2,wy,(c+d)/2),0)
         fr=W(); xm=(x0+x1)/2; zm=(z0+z1)/2
         for x in(x0,xm,x1): box(f'wf{x}',(.11,.18,z1-z0+.1),fr,(x,wy-.08,zm),.02)
-        for z in(z0,zm+.2,z1): box(f'wz{z}',(x1-x0+.1,.18,.11),fr,(xm,wy-.08,z),.02)
+        for z in(z0,zm+.2,z1): box(f'wz{z}',(x1-x0+.1,.18,.11),fr,(xm,wy-.095,z),.02)
         box('sill',(x1-x0+.5,.5,.10),fr,(xm,wy-.28,z0-.08),.03)
         sky=mat('nsky','#1b2a66',1.,emit=.55); box('sky',(30,.1,22),sky,(0,14,6),0); mo=mat('moon','#fff0c4',1.,emit=5.5); ball('moon',(.62,.1,.62),mo,None,(2.75,13.2,5.55),40,24)
         st=mat('star','#ffffff',1.,emit=6); r=np.random.default_rng(2)
