@@ -213,13 +213,13 @@ def send(i):
 
 # ---------------------------------------------------------------- 引用映像
 # (開始, 終了, 素材名, 素材側の開始秒, 左下ラベル)。合計15秒以内・1カット数秒。素材は fetch_quotes.sh が取得する
-RESULT = cs(4, 4) + .95                     # パズルの結果表に戻る
+RESULT = cs(4, 4) + .5                     # パズルの結果表に戻る
 QUOTES = [
     (cs(1) - .05, cs(1, 1) - .05, "bridge56", SC.QUOTE_IN["bridge_final2"], "Opus 5.6"),
     (SCENE_T[2], cs(3, 3) - .05, "bridge56", SC.QUOTE_IN["bridge_work"], "Opus 5.6・早送り"),
     (cs(3, 3) - .05, SCENE_T[3], "bridge56", SC.QUOTE_IN["bridge_final"], "Opus 5.6"),
     (cs(4, 1) - .1, cs(4, 3) - .1, "puzzle55", SC.QUOTE_IN["puzzle55"], "Opus 5.5・早送り"),
-    (cs(4, 3) - .1, RESULT, "puzzle56", SC.QUOTE_IN["puzzle56"], "Opus 5.6・早送り"),
+    (cs(4, 3) - .1, RESULT, "puzzle56", SC.QUOTE_IN["puzzle56"], "Opus 5.6"),
 ]
 QTOTAL = sum(q[1] - q[0] for q in QUOTES)
 assert QTOTAL <= 15 and max(q[1] - q[0] for q in QUOTES) <= 5, QTOTAL
@@ -326,7 +326,7 @@ def scene4(f, t):
 
 def scene5(f, t):
     t0 = SCENE_T[4]
-    show(f, t, t0, [(t0, "price.p0"), (cs(5) + .7, "price.p1"), (cs(5, 1), "price.p2")])
+    show(f, t, t0, [(t0, "price.p0"), (cs(5) + .4, "price.p1"), (cs(5, 1) - .3, "price.p2")])
     heads(f, t, [(t0 + .25, None, "料金は", WHITE, "前と同じ", YELLOW)])
 
 
