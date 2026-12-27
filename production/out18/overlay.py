@@ -143,7 +143,7 @@ class Overlay:
         head = lambda k, z=3.3: P((*A[k]["pos"][:2], z * A[k]["scale"]))
         if n == "fail":
             x, y, _ = head("hero", 3.9); k = pop(t, 1.86, .2)
-            if k: self.text(c, "!", x - 60, y - 6 - 20 * k, 150 * k + 1, RED, align=.5, stroke=(WHITE, 18))
+            if k: self.text(c, "!", x - 60, y + 92 - 20 * k, 118 * k + 1, RED, align=.5, stroke=(WHITE, 18))
         if n == "dark":
             x, y, _ = P((*s["ball"], .33)); k = smooth((t - .1) / .5)
             if t > 5.0: x, y = [q + (u - q) * smooth((t - 5.0) / .3) for q, u in zip(P((*film._d_ball(5.0), .33))[:2], (W / 2, 960))]
@@ -203,7 +203,8 @@ class Overlay:
             if t > 1.8:
                 x, y, _ = head("hero", 2.55); self.pointer(c, x, y, 165, YEL, t, 1.85) if t < 3.15 else None
                 self.tag(c, "ここを見る", x + 70, y - 228, YEL, pop(t, 1.95), 50, INK, tail="down")
-            if 1.95 < t: self.tag(c, "ボールは まだ転がっている", 660, 1560, GRN, pop(t, 2.3), 38)
+            if 2.2 < t < 3.05: x, y, _ = P((*s["ball"], .33)); self.pointer(c, x, y, 74, GRN, t, 2.2)
+            if 1.95 < t: self.tag(c, "ボールは まだ転がっている", 690, 1500, GRN, pop(t, 2.3), 42)
         if n == "home":
             x, y, _ = head("parent", 3.2); self.tag(c, "保護者", head("parent", 0)[0], head("parent", 0)[1] + 62, "#8A6530", pop(t, .4), 40)
             if t > 2.6: self.bubble(c, "受ける前に、何が見えた？", 640, 500, x - 20, y - 8, pop(t, 2.7), 56, WHITE, INK, "#8A6530")

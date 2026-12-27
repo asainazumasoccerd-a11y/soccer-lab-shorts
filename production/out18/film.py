@@ -322,10 +322,12 @@ _r_ball = lambda t: rolling(t, R_RECV, 3.0, .35)
 
 # 5 コーチの視点（コーチの肩ごし）
 K_RECV = 3.55
-_k_hero = Stand(5, head=[(0, 0), (1.35, 0), (1.5, -12), (1.85, 128), (2.75, 130), (3.1, 0), (5, 0)], recv=K_RECV, blinks=(.7, 1.65, 2.95), eye=[(1.7, 1), (1.9, 1.2), (3, 1)])
-_k_coach = Stand(5, pos=COACH, yaw=_c_yaw, scale=1.18, bounce=.3, arms=[(0, (.46, .46, .2, .2)), (5, (.46, .46, .2, .2))], head=[(0, 0), (.3, 6), (5, 6)])
-_k_ball = lambda t: rolling(t, K_RECV, 2.4, .05)
-_k_pass = Stand(5, pos=PASSER, yaw=180)
+K_YAW, K_COACH = -19., (2.75, 5.0)                                  # パスが斜めから来る。ボールが主役の体に隠れないように
+_k_rot = lambda p: np.array([p[0] * math.cos(RAD(K_YAW)) - p[1] * math.sin(RAD(K_YAW)), p[0] * math.sin(RAD(K_YAW)) + p[1] * math.cos(RAD(K_YAW))])
+_k_hero = Stand(5, yaw=K_YAW, head=[(0, 0), (1.35, 0), (1.5, -12), (1.85, 128), (2.75, 130), (3.1, 0), (5, 0)], recv=K_RECV, blinks=(.7, 1.65, 2.95), eye=[(1.7, 1), (1.9, 1.2), (3, 1)])
+_k_coach = Stand(5, pos=K_COACH, yaw=_c_yaw, scale=1.18, bounce=.3, arms=[(0, (.46, .46, .2, .2)), (5, (.46, .46, .2, .2))], head=[(0, 0), (.3, 6), (5, 6)])
+_k_ball = lambda t: _k_rot(rolling(t, K_RECV, 2.7, .0))
+_k_pass = Stand(5, pos=tuple(_k_rot((-.1, -12.6))), yaw=180 + K_YAW)
 
 # 6 まとめ: 保護者の声かけ
 _h_hero = Stand(8, pos=(-1.35, 0), yaw=38, head=[(0, 0), (.3, 18), (3.2, 18), (3.6, 4), (4.2, 20), (8, 20)], blinks=(1.0, 3.0, 4.3), hop=5.05, happy=4.95,
@@ -386,7 +388,7 @@ def frame(f):
         A["hero"], A["coach"], A["passer"] = _k_hero(t), _k_coach(t), _k_pass(t)
         s["ball"] = _k_ball(t); s["cone"] = .8
         k = smooth(t / 3.9)
-        s["cam"] = cam((.9, 14.6 - .5 * k, 6.0), (.75, 0, 2.35), 37)
+        s["cam"] = cam((.9, 14.6 - .5 * k, 6.0), (.0, 0, 2.35), 37)
     else:
         A["hero"], A["parent"] = _h_hero(t), _h_par(t)
         s["ball"] = np.array([-.35, -1.75])
