@@ -8,11 +8,11 @@ Museに候補日と集まった返事を見せると、誰がいつ空いてい�
 最後に、みんなへ送る案内文の下書きまで用意してくれます。段取りはAI、決めるのは人。それがちょうどいい分担です。"""
 
 SENTENCES = [
-    [("飲み会の幹事で、", True), ("いちばん面倒なのは", True), ("日程調整です。", True)],
-    [("Museに", True, "ミューズに"), ("候補日と集まった返事を", True), ("見せると、", True), ("誰がいつ空いているかを", True), ("整理して、", True), ("みんなが来られる日を", True), ("絞ってくれます。", True)],
+    [("飲み会の幹事で、", True), ("いちばん面倒なのは", True, "kana:イチバン'/メンド'オナノワ"), ("日程調整です。", True)],
+    [("Museに", True, "ミューズに"), ("候補日と集まった返事を", True), ("見せると、", True), ("誰がいつ空いているかを", True, "kana:ダ'レガ/イ'ツ/アイテイル'カオ"), ("整理して、", True), ("みんなが来られる日を", True), ("絞ってくれます。", True)],
     [("店の候補も、", True), ("予算と場所で比べて", True), ("並べてくれるので、", True), ("あとは選ぶだけです。", True)],
     [("最後に、", True), ("みんなへ送る", True), ("案内文の下書きまで", True), ("用意してくれます。", True)],
-    [("段取りはAI、", True), ("決めるのは人。", True)],
+    [("段取りはAI、", True), ("決めるのは人。", True, "kana:キメルノ'ワ/_ヒト'")],
     [("それが", True), ("ちょうどいい分担です。", True)],
 ]
 assert "".join(c[0] for x in SENTENCES for c in x) == NARRATION.replace("\n", "")
@@ -20,9 +20,9 @@ assert "".join(c[0] for x in SENTENCES for c in x) == NARRATION.replace("\n", ""
 SPEED = 1.1
 SPEAKER_STYLE = 11  # 玄野武宏 ノーマル
 LEAD_IN = 0.9
-GAP_CHUNK = 0.12
-GAP_COMMA = 0.42
-GAP_SENT = 1.0
-GAP_SCENE = 1.9  # 画面の表やリストを読む間
-TAIL = 3.0
+GAP_CHUNK = 0.16
+GAP_COMMA = 0.5
+GAP_SENT = 1.2
+GAP_SCENE = 2.4  # 画面の表やリストを読む間
+TAIL = 3.7
 SCENE_START_SENT = [0, 1, 2, 3, 4]

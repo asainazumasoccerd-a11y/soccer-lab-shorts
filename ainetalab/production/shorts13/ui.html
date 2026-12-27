@@ -23,66 +23,80 @@ b,.b{font-weight:700}
 .row{height:52px;display:flex;align-items:center;padding:0 16px;font-size:21px;border-bottom:.7px solid #dcdce0}
 .row:last-child{border:0}.row em{margin-left:auto;font-style:normal;font-weight:700;color:#009d86;font-size:19px}.row svg{margin-right:11px}
 .ic{border-radius:13px;display:grid;place-items:center;flex:none}
-/* ロック画面 */
-.lk{position:absolute;inset:0;background:linear-gradient(165deg,#16284f 0%,#2f6d92 45%,#f0b98a 100%);color:#fff}
-.lk .dt{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:19px;font-weight:700}
-.lk .ck{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:66px;line-height:80px;font-weight:700}
-.ntf{position:absolute;left:12px;right:12px;background:rgba(246,248,251,.96);color:#111;border-radius:20px;padding:8px 14px 8px 64px;height:68px}
-.ntf .ic{position:absolute;left:11px;top:13px;width:42px;height:42px}
-.ntf .t{font-size:15px;color:#5c6170;font-weight:700;line-height:1.35}.ntf .w{position:absolute;right:14px;top:9px;font-size:13px;color:#6d6d72}
-.ntf .b{font-size:21px;line-height:1.4;font-weight:700;white-space:nowrap}
-/* 朝のまとめ */
-.sec{position:absolute;left:12px;width:246px;background:#fff;border-radius:15px;border:3px solid #fff;padding:4px 10px 4px 11px}
-.sec .h{display:flex;align-items:center;gap:7px;height:28px;font-size:16.5px;font-weight:700}.sec .h i{width:9px;height:18px;border-radius:3px}
-.sec .h em{margin-left:auto;font-style:normal;font-size:15px;color:#fff;background:#00a88f;border-radius:10px;padding:0 9px;line-height:22px}
-.sec .r{display:flex;align-items:center;height:32px;font-size:20.5px;white-space:nowrap;padding:0 5px;margin:0 -5px;border-radius:8px}
-.sec .r u{text-decoration:none;font-weight:700;width:62px;flex:none}.sec .r svg{margin-right:8px;flex:none}
-.sec .r.hl{background:#FFF08a;font-weight:700}.sec .r.ok{color:#7b808c}
-.sec.big{width:300px;padding:9px 14px}.sec.big .h{font-size:22px;height:36px}.sec.big .r{font-size:27px;height:44px}.sec.big .r u{width:84px}
-/* Muse からの一言 */
+/* トーク画面 */
 .nav{position:absolute;left:0;right:0;top:0;height:106px;background:#fbfbfd;border-bottom:.7px solid #d9d9de}
 .nav .bk{position:absolute;left:14px;top:67px}.nav .ic{position:absolute;left:38px;top:58px;width:38px;height:38px;border-radius:50%}.nav .nm{position:absolute;left:86px;top:61px;font-size:21px;font-weight:700}
-.m{position:absolute;left:12px;padding:11px 15px;border-radius:20px;border-top-left-radius:6px;font-size:23px;line-height:1.45;white-space:nowrap;background:#e9e9ee}
-.m mark{background:linear-gradient(transparent 58%,#FFE600 58%);font-weight:700;color:inherit}
-.nx{position:absolute;left:12px;top:250px;width:236px;height:134px;border-radius:18px;background:#fff;border:3px solid #00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.2);padding:9px 13px}
-.nx .s{font-size:16.5px;font-weight:700;color:#009d86}.nx .t{font-size:23px;font-weight:700;line-height:1.5}.nx .bt{margin-top:5px;height:42px;border-radius:12px;background:#0B132B;color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center}
-/* 見に行く先 */
-.nd{position:absolute;left:14px;width:232px;height:66px;border-radius:17px;background:#fff;border:3px solid #dcdfe6;display:flex;align-items:center;gap:9px;padding:0 9px}
-.nd .ic{width:42px;height:42px}.nd .t{font-size:20px;font-weight:700;line-height:1.3;white-space:nowrap}
-.nd.on{border-color:#00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.22)}.nd.dim{opacity:.42}.nd .k{margin-left:auto;height:26px}
-.ar{position:absolute;left:124px;width:12px;height:30px}
-.sw{margin-left:auto;width:58px;height:34px;border-radius:17px;background:#00c2a5;position:relative}.sw:after{content:"";position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff}
+.gr{background:#dfe7f0}
+.me{position:absolute;right:12px;background:#a9ecd9;border-radius:18px;border-top-right-radius:6px;padding:8px 13px;font-size:19.5px;line-height:1.4;white-space:nowrap;font-weight:700}
+.rp{position:absolute;left:10px;height:60px}.av{position:absolute;left:0;top:4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff}
+.rp .n{position:absolute;left:48px;top:0;font-size:13.500px;line-height:17px;color:#566075;font-weight:700;white-space:nowrap}
+.rp .b2{position:absolute;left:48px;top:18px;background:#fff;border-radius:17px;border-top-left-radius:5px;padding:6px 11px;font-size:19px;line-height:1.4;white-space:nowrap;font-weight:700}
+.at{position:absolute;right:12px;width:226px;border-radius:17px;background:#fff;border:2px solid #cfe9e2;padding:9px 13px;box-shadow:0 2px 7px rgba(11,19,43,.10)}
+.at .h{font-size:16px;font-weight:700;color:#009d86;line-height:1.4}.at .r{font-size:20px;font-weight:700;line-height:1.5;white-space:nowrap}
+.dts{display:flex;gap:7px;margin-top:4px}.dts div{flex:1;background:#eef2f7;border-radius:9px;text-align:center;font-weight:700;font-size:18px;line-height:32px;white-space:nowrap}
+.bot{position:absolute;left:12px;background:#e9e9ee;border-radius:18px;border-top-left-radius:6px;padding:9px 14px;font-size:20px;line-height:1.4;font-weight:700;white-space:nowrap}
+/* 候補日×参加可否 */
+.tb{position:absolute;left:12px;top:106px;width:250px;height:246px;background:#fff;border-radius:16px;overflow:hidden}
+.tb .r{position:absolute;left:0;right:0;display:flex;align-items:center;height:50px;border-top:.7px solid #dcdce0}.tb .r.h{height:46px;border:0;background:#0B132B;color:#fff;font-size:16.500px;font-weight:700}
+.tb .r>div{width:62px;text-align:center;display:grid;place-items:center;white-space:nowrap}.tb .r>div:first-child{width:64px;font-size:19px;font-weight:700}
+.tb .cl{position:absolute;left:126px;width:62px;top:0;bottom:0;border:4px solid #FFE600;border-radius:14px;box-shadow:inset 0 0 0 1.500px #0B132B}
+.tb .bgc{position:absolute;left:126px;width:62px;top:46px;bottom:0;background:#fff6b0}
+.rs{position:absolute;left:12px;right:12px;top:366px;height:104px;border-radius:18px;background:#fff;border:3px solid #00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.2);padding:9px 16px}
+.rs .s{font-size:18px;font-weight:700;color:#009d86;line-height:1.4}.rs .t{font-size:33px;font-weight:700;line-height:1.4;white-space:nowrap}.rs .n4{position:absolute;right:15px;bottom:17px;background:#00a88f;color:#fff;border-radius:13px;font-size:18px;font-weight:700;padding:4px 12px}
+/* 店の候補 */
+.sp{position:absolute;left:12px;width:250px;height:114px;background:#fff;border-radius:16px;border:3px solid #fff;padding:7px 12px}
+.sp .h{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:700;height:34px;white-space:nowrap}.sp .h .ic{width:30px;height:30px;border-radius:9px}
+.sp .h em{margin-left:auto;font-style:normal;font-size:14.500px;color:#fff;background:#00a88f;border-radius:9px;padding:0 8px;line-height:24px}
+.sp .r{display:flex;align-items:center;height:31px;font-size:18.500px;white-space:nowrap;font-weight:700}.sp .r u{text-decoration:none;color:#5c6170;width:50px;font-size:16px}.sp .r.hl{background:#FFF08a;border-radius:7px;margin:0 -6px;padding:0 6px}
+.sp.on{border-color:#00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.22)}.sp.dim{opacity:.45}
+/* 案内文 */
+.dr{position:absolute;left:12px;top:106px;width:252px;height:288px;background:#fff;border-radius:16px;padding:10px 14px}
+.dr .l{font-size:19.500px;line-height:32px;white-space:nowrap}.dr .l u{text-decoration:none;color:#009d86;font-weight:700;margin-right:10px}.dr .l mark{background:linear-gradient(transparent 58%,#FFE600 58%);font-weight:700;color:inherit}.dr .g{height:9px}
+.bt{position:absolute;top:408px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:20px;font-weight:700}
+/* 分担 */
+.sd{position:absolute;top:108px;width:169px;height:186px;background:#fff;border-radius:17px;overflow:hidden}.sd .h{height:48px;display:grid;place-items:center;font-size:21px;font-weight:700}
+.sd .r{height:43px;display:flex;align-items:center;gap:8px;padding-left:13px;font-size:19px;font-weight:700;white-space:nowrap}
+.sd.dim{opacity:.35}
+/* サムネイル */
+.tk{position:absolute;left:14px;width:300px;height:92px;background:#fff;border-radius:20px;display:flex;align-items:center;gap:11px;padding:0 13px;font-size:34px;font-weight:700}
 </style><body><script>
 const S=new URLSearchParams(location.search).get('s'),[scr,st='']=S.split('.'),n=+st.slice(1)||0;
 const svg=(w,h,b,vb)=>`<svg width="${w}" height="${h}" viewBox="${vb||`0 0 ${w} ${h}`}" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
 const ico=(bg,b,k=32)=>`<div class="ic" style="background:${bg}">${svg(k,k,b,'0 0 32 32')}</div>`;
-const P={
- mail:'<rect x="4.500" y="7.500" width="23" height="17" rx="3" stroke="#fff" stroke-width="2.800"/><path d="m6 10 10 8 10-8" stroke="#fff" stroke-width="2.800"/>',
- todo:'<path d="m5 9 2.500 2.500L12 7M5 21l2.500 2.500L12 19M16.500 9.500H27M16.500 21.500H27" stroke="#0B132B" stroke-width="3"/>',
- cal:'<rect x="5" y="7" width="22" height="20" rx="4" stroke="#fff" stroke-width="2.800"/><path d="M5 13h22M11 4v5M21 4v5" stroke="#fff" stroke-width="2.800"/>',
- sun:'<path d="M9 22a7 7 0 0 1 14 0" fill="#FFE600"/><path d="M4 22h24M16 6v4M6.500 11.500l2.500 2.500M25.500 11.500 23 14M9 27h14" stroke="#FFE600" stroke-width="2.600"/>'};
-const CAL=k=>ico('#FF5A5F',P.cal,k),MAIL=k=>ico('#2f7df6',P.mail,k),TODO=k=>ico('#FFE600',P.todo,k),SUN=k=>ico('#0B132B',P.sun,k);
+const MUSE=k=>ico('#0B132B','<path d="M16 4c1.300 7.200 4.800 10.700 12 12-7.200 1.300-10.700 4.800-12 12-1.300-7.200-4.800-10.700-12-12 7.200-1.300 10.700-4.800 12-12z" fill="#FFE600"/>',k);
+const CUP=(c,k=20)=>ico(c,'<path d="M6 8h15v15a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4zM21 12h3a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3" stroke="#fff" stroke-width="3"/>',k);
 const ok=svg(26,26,'<circle cx="12" cy="12" r="11.500" fill="#00b89c"/><path d="m6.800 12.400 3.600 3.600 7-7.600" stroke="#fff" stroke-width="2.600"/>','0 0 24 24');
 const no=svg(26,26,'<circle cx="12" cy="12" r="10.500" stroke="#b4b4b9" stroke-width="2"/>','0 0 24 24');
 const stat=c=>svg(76,14,`<g fill="${c}"><rect x="0" y="9" width="3.4" height="4" rx="1"/><rect x="5" y="6.5" width="3.4" height="6.5" rx="1"/><rect x="10" y="3.7" width="3.4" height="9.3" rx="1"/><rect x="15" y="1" width="3.4" height="12" rx="1"/><path d="M33 13l-2.6-3.1a3.9 3.9 0 0 1 5.2 0z"/><rect x="50" y="3" width="18" height="8" rx="2"/><path d="M73 5v4c1.600-.5 1.600-3.500 0-4z"/></g><g stroke="${c}"><path d="M27.900 7.200a7.300 7.300 0 0 1 10.200 0M25 4a11.500 11.500 0 0 1 16 0" stroke-width="1.900"/><rect x="48" y="1" width="22.500" height="12" rx="3.700" stroke-opacity=".45"/></g>`);
-let time='7:00',light=0,h='';
-// 1. ばらばらに届く通知: n = 届いた数
-if(scr=='lock'){light=1;h=`<div class="lk"><div class="dt">火曜日</div><div class="ck">7:00</div>${[[CAL(30),'カレンダー','15:00 会議'],[MAIL(30),'メール','申込書は今日 17:00まで'],[TODO(30),'やることリスト','資料の確認が未完了']].slice(0,n).map((x,i)=>`<div class="ntf" style="top:${158+i*76}px">${x[0]}<div class="t">${x[1]}</div><div class="w">今</div><div class="b">${x[2]}</div></div>`).join('')}</div>`}
-// 2. 朝のまとめ: sum* の n = 出ている区分の数。4 = 会議と資料に印 / 5,6 = 準備が1つ、2つ済み。thumb はサムネイル用
-if(scr.startsWith('sum')||scr=='thumb'){const big=scr=='thumb',z=big?'big':'',k=big?3:n,
- S=(top,c,t,rows,e='')=>`<div class="sec ${z}" style="top:${top}px"><div class="h"><i style="background:${c}"></i>${t}${e}</div>${rows}</div>`,R=(a,b,c='')=>`<div class="r ${c}"><u>${a}</u>${b}</div>`,C=(t,d,c='')=>`<div class="r ${d?'ok':c}">${d?ok:no}${t}</div>`,hl=n==4?'hl':'';if(n>4)time='7:20';
- h=`<div class="pg"><div class="hd" style="${big?'font-size:25px':''}">朝のまとめ</div>`+(big?S(108,'#00D1B2','今日の予定',R('10:00','打ち合わせ')+R('15:00','会議'))+S(256,'#FF5A5F','締め切り',R('17:00','申込書'))+S(360,'#FFE600','準備',C('資料')):
- (k>0?S(104,'#00D1B2','今日の予定',R('10:00','打ち合わせ')+R('12:30','ランチ')+R('15:00','会議',hl)):'')+(k>1?S(250,'#FF5A5F','締め切り',R('17:00','申込書の返送')):'')+(k>2?S(332,'#FFE600','準備がいるもの',C('資料の確認',k>4,hl)+C('申込書の印刷',k>5),k>5?'<em>完了</em>':''):''))+'</div>'}
-// 3. 見に行く先: n = 見た数。4 = Muse に集まった
-if(scr=='src'){const N=(top,i,t,c,k)=>`<div class="nd ${c}" style="top:${top}px">${i}<div class="t">${t}</div>${k?`<div class="k">${ok}</div>`:''}</div>`;
- h=`<div class="pg"><div class="hd">Museが見るところ</div>${N(108,CAL(32),'カレンダー',n==1?'on':n?'':'dim',n>0)}${N(184,MAIL(32),'メール',n==2?'on':n>1?'':'dim',n>1)}${N(260,TODO(32),'やることリスト',n==3?'on':n>2?'':'dim',n>2)}
- <div class="ar" style="top:334px">${svg(12,30,`<path d="M6 3v24" stroke="${n>3?'#00b89c':'#c3c8d2'}" stroke-width="6"/>`)}</div>${N(372,SUN(34),'Muse',n>3?'on':'dim')}</div>`}
-// 4. 次にやること: p0 会話だけ / p1 前半 / p2 全文 / p3 次にやること
-if(scr=='msg'){h=`<div class="pg" style="background:#fff"><div class="nav"><div class="bk">${svg(12,22,'<path d="M10 2 2 11l8 9" stroke="#0a7cff" stroke-width="3"/>')}</div>${SUN(26)}<div class="nm">Muse</div></div>${n?`<div class="m" style="top:120px"><mark>15時の会議の前に、</mark>${n>1?'<br><mark>資料の確認</mark>が残っています':''}</div>`:''}
- ${n>2?`<div class="nx"><div class="s">次にやること</div><div class="t">資料の確認</div><div class="bt">資料を開く</div></div>`:''}</div>`}
-// 5. 毎朝の使い方
-if(scr=='end'){time='7:20';h=`<div class="pg"><div class="hd">毎朝の使い方</div><div class="cd" style="top:108px;height:88px;display:flex;align-items:center;gap:13px;padding:0 15px">${SUN(40).replace('style="','style="width:58px;height:58px;')}<div><div class="b" style="font-size:24px;line-height:1.3">朝のまとめ</div><div style="font-size:19px;color:#5c6170">毎朝 7:00</div></div><div class="sw"></div></div>
- <div class="cd" style="top:208px;height:78px;display:flex;justify-content:space-around;align-items:center">${[[CAL(28),'予定'],[MAIL(28),'メール'],[TODO(28),'リスト']].map(x=>`<div style="display:flex;align-items:center;gap:7px;font-size:18px;font-weight:700">${x[0].replace('style="','style="width:38px;height:38px;border-radius:11px;')}${x[1]}</div>`).join('')}</div></div>`}
+const O=svg(28,28,'<circle cx="12" cy="12" r="8" stroke="#00a88f" stroke-width="3.600"/>','0 0 24 24'),X=svg(28,28,'<path d="M6 6l12 12M18 6 6 18" stroke="#FF5A5F" stroke-width="3.600"/>','0 0 24 24');
+const back=`<div class="bk">${svg(12,22,'<path d="M10 2 2 11l8 9" stroke="#0a7cff" stroke-width="3"/>')}</div>`;
+const NM=['佐藤','鈴木','高橋','田中'],CO=['#5b8def','#e08a3c','#8a6fd1','#3aa06b'],D=['10(木)','11(金)','12(土)'];
+// 返事と表の中身は対応している: 佐藤=木金 / 鈴木=木だけ× / 高橋=全部 / 田中=木以外
+const SAY=['木・金なら行けます','木曜だけ×です','いつでも大丈夫','木曜以外でお願い！'],YES=[[1,1,0],[0,1,1],[1,1,1],[0,1,1]];
+let time='20:10',light=0,h='';
+// 1. グループトークにばらばらの返事が届く: n = 届いた数
+if(scr=='grp'){h=`<div class="pg gr"><div class="nav">${back}<div class="nm" style="left:38px">飲み会グループ</div></div><div class="me" style="top:118px">候補は10(木)・11(金)・12(土)です</div>
+${NM.slice(0,n).map((x,i)=>`<div class="rp" style="top:${176+i*72}px;width:252px"><div class="av" style="background:${CO[i]}">${x[0]}</div><div class="n">${x}</div><div class="b2">${SAY[i]}</div></div>`).join('')}</div>`}
+// 2. Muse に見せる: p1 候補日 / p2 返事 / p3 お願い / p4 整理中
+if(scr=='ask'){time='20:12';h=`<div class="pg" style="background:#fff"><div class="nav">${back}${MUSE(24)}<div class="nm">Muse</div></div>
+${n>0?`<div class="at" style="top:120px"><div class="h">候補日</div><div class="dts">${D.map(x=>`<div>${x}</div>`).join('')}</div></div>`:''}
+${n>1?`<div class="at" style="top:216px"><div class="h">集まった返事（4件）</div><div style="display:flex;gap:9px;margin-top:6px">${NM.map((x,i)=>`<div class="av" style="position:static;background:${CO[i]}">${x[0]}</div>`).join('')}</div></div>`:''}
+${n>2?`<div class="me" style="top:326px">来られる日を整理して</div>`:''}${n>3?`<div class="bot" style="top:392px">整理しています…</div>`:''}</div>`}
+// 3. 候補日×参加可否: n = 埋まった人数。tabr は p0 列に印 / p1 結果
+if(scr=='tab'||scr=='tabr'){time='20:12';const r=scr=='tabr',k=r?4:n;h=`<div class="pg"><div class="hd">参加できる日</div><div class="tb">${r?'<div class="bgc"></div>':''}<div class="r h" style="top:0"><div></div>${D.map(x=>`<div>${x}</div>`).join('')}</div>
+${NM.map((x,i)=>`<div class="r" style="top:${46+i*50}px"><div>${x}</div>${YES[i].map(y=>`<div>${i<k?(y?O:X):''}</div>`).join('')}</div>`).join('')}${r?'<div class="cl"></div>':''}</div>
+${r&&n?`<div class="rs"><div class="s">みんなが来られる日</div><div class="t">11日(金)</div><div class="n4">4人とも○</div></div>`:''}</div>`}
+// 4. 店の候補: p0 名前だけ / p1 予算 / p2 場所 / p3 おすすめ順。shpr = 人が選んだ
+if(scr=='shp'||scr=='shpr'){time='12:10';const r=scr=='shpr',k=r?3:n,B=['#e08a3c','#3aa06b','#5b8def'];
+ h=`<div class="pg"><div class="hd">お店の候補</div>${[['居酒屋A','3,500円','駅から3分'],['和食店B','4,000円','駅から8分'],['洋食店C','5,000円','駅から12分']].map((x,i)=>`<div class="sp ${r?(i?'dim':'on'):''}" style="top:${106+i*124}px"><div class="h">${CUP(B[i])}${x[0]}${r&&!i?`<span style="margin-left:auto;height:26px">${ok}</span>`:k>2?`<em>${i+1}番目</em>`:''}</div>
+ <div class="r ${!r&&n==1?'hl':''}">${k>0?`<u>予算</u>1人 ${x[1]}`:''}</div><div class="r ${!r&&n==2?'hl':''}">${k>1?`<u>場所</u>${x[2]}`:''}</div></div>`).join('')}</div>`}
+// 5. 案内文の下書き: p1 見出し / p2 日時 / p3 場所と会費 / p4 締めの文とボタン
+if(scr=='dft'){time='12:14';const L=[[1,'<b>飲み会のご案内</b>'],[1,''],[2,'<u>日時</u><mark>11日(金) 19:00〜</mark>'],[3,'<u>場所</u><mark>居酒屋A</mark>'],[3,'<u>会費</u><mark>3,500円</mark>'],[3,''],[4,'変更があるときは、'],[4,'前日までに'],[4,'お知らせください。']];
+ h=`<div class="pg"><div class="hd">案内文の下書き</div><div class="dr">${L.map(([k,x])=>x?`<div class="l">${n>=k?x:'&nbsp;'}</div>`:'<div class="g"></div>').join('')}</div>${n>3?`<div class="bt" style="left:12px;width:112px;background:#fff;border:2.500px solid #0B132B">直す</div><div class="bt" style="left:136px;width:225px;background:#0B132B;color:#fff">みんなへ送る</div>`:''}</div>`}
+// 6. 分担: p0 AI側だけ / p1 両方
+if(scr=='end'){time='12:15';const V=(l,t,bg,fg,rows,c='')=>`<div class="sd ${c}" style="left:${l}px"><div class="h" style="background:${bg};color:${fg}">${t}</div>${rows.map(x=>`<div class="r">${ok}${x}</div>`).join('')}</div>`;
+ h=`<div class="pg"><div class="hd">飲み会の分担</div>${V(12,'段取り＝AI','#0B132B','#fff',['日程の整理','お店の比較','案内文の案'])}${V(192,'決める＝人','#FFE600','#0B132B',['日にち','行くお店','送る内容'],n?'':'dim')}</div>`}
+if(scr=='thumb'){h=`<div class="pg"><div class="hd" style="font-size:25px">飲み会の段取り</div>${['日程','お店','案内文'].map((x,i)=>`<div class="tk" style="top:${112+i*106}px">${ok.replace('width="26" height="26"','width="46" height="46"')}${x}</div>`).join('')}</div>`}
 {const c=light?'#fff':'#000';document.body.innerHTML=`<div id="ph"><div class="btn" style="left:-8px;top:150px;height:30px"></div><div class="btn" style="left:-8px;top:205px;height:58px"></div><div class="btn" style="left:-8px;top:277px;height:58px"></div><div class="btn" style="right:-8px;top:225px;height:92px"></div>
 <div id="sc" style="--sb:${c}">${h}<div id="sb">${light?'':`<div class="t">${time}</div>`}${stat(c)}</div><div id="isl"></div><div id="hi"></div></div></div>`}
 </script>

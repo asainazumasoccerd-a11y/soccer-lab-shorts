@@ -1,4 +1,4 @@
-"""AIネタラボ Shorts #12 の映像と音声: #9 v4〜#11 のデザイン（実写風背景・大きなスマホ画面・画面内の Jolly）を踏襲する。
+"""AIネタラボ Shorts #13 の映像と音声: #9 v4〜#12 のデザイン（実写風背景・大きなスマホ画面・画面内の Jolly）を踏襲する。
 使い方: python3 render.py <work_dir> <out_mp4> [--stills t1,t2,...]   (先に build.sh の前半で部品を作っておく)
 文字は Noto Sans JP で直接描く。効果音はコード生成。"""
 import json, math, os, subprocess, sys, wave
@@ -34,9 +34,10 @@ BGS = {
     "morning-desk": (110, 0, 935, 0.40),
     "desk-evening": (232, 150, 848, 0.36),
     "phone-reminder": (0, 0, 480, 0.36),
-    "living-evening": (0, 0, 910, 0.36),
+    "living-evening": (0, 0, 910, 0.24),
 }
-SCENE_BG = ["morning-desk", "phone-reminder", "morning-desk", "phone-reminder"]  # 朝の話なので朝の2枚だけ。phone-reminder は写真の中のスマホを外した左上のみ
+# 夜に返事を整理し、翌日に店と案内文を決める流れ。desk-evening は動画編集の画面とメモが写っているので使わない。phone-reminder は写真の中のスマホを外した左上のみ
+SCENE_BG = ["living-evening", "living-evening", "phone-reminder", "phone-reminder", "living-evening"]
 XFADE = 0.7
 
 
@@ -166,9 +167,9 @@ def subtitle(text):
 # ---------------------------------------------------------------- 部品
 @lru_cache(None)
 def jolly(name, size):
-    """切り抜いた Jolly。size は元画像1600pxの表示幅。指さしは画面の中身を指すよう左右反転する"""
-    im = Image.open(os.path.join(WORK, "jolly", name + ".png")).resize((size, size), Image.LANCZOS)
-    if name == "point":
+    """切り抜いた Jolly。size は元画像1600pxの表示幅。名前の末尾 < は左右反転（左を指す）"""
+    im = Image.open(os.path.join(WORK, "jolly", name.rstrip("<") + ".png")).resize((size, size), Image.LANCZOS)
+    if name.endswith("<"):
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     sh = Image.new("RGBA", im.size, NAVY + (0,))
     r = max(4, size // 50)
@@ -197,19 +198,25 @@ def pt(x, y):
 
 # Jolly の置き場所: 状態名の頭 → (ポーズ, 表示面での中心x, 中心y, 大きさ)。どれも吹き出し・リスト・字幕の無い余白
 SPOTS = {
-    "lock": ("surprise", 186, 440, 116),
-    "sum": ("normal", 314, 300, 150),
-    "src": ("think", 312, 260, 150),
-    "suml": ("point", 319, 300, 126),
-    "sumt": ("think", 314, 300, 150),
-    "msg": ("point", 317, 318, 140),
-    "sumc": ("normal", 314, 300, 150),
-    "end": ("wave", 186, 390, 190),
+    "grp": ("surprise", 318, 330, 128),
+    "ask": ("normal", 66, 270, 140),
+    "tab": ("think", 319, 240, 136),
+    "tabr": ("point<", 320, 240, 126),
+    "shp": ("think", 319, 300, 136),
+    "shpr": ("point<", 320, 250, 126),
+    "dft": ("normal", 318, 280, 134),
+    "end": ("wave", 186, 398, 192),
 }
-BUZZ = (.05, .4, .75)                       # 通知がばらばらに届く時刻
-ONE = cs(0, 2) - .05                        # 1画面にまとまる
-READY = (cs(3, 1) + .1, cs(3, 1) + .75)     # 準備が済む
-HOP = (ONE, READY[1])
+ARRIVE = (cs(0) + .1, cs(0) + .75, cs(0, 1) + .1, cs(0, 1) + .7)          # 返事がばらばらに届く
+SEND = (cs(1, 1) - .05, cs(1, 1) + .6, cs(1, 2) - .05, cs(1, 2) + .55)    # Muse に見せる
+TAB = cs(1, 3) - .3
+FILL = tuple(cs(1, 3) + .15 + .42 * k for k in range(4))                  # 表が埋まる
+FIT = cs(1, 5) - .05                                                      # 全員○の列
+DAY = cs(1, 6) - .05                                                      # 結果
+SHOP = (cs(2, 1), cs(2, 1) + .6, cs(2, 2) + .1)                           # 予算・場所・並べる
+PICK = cs(2, 3) + .35                                                     # 人が選ぶ
+DRAFT = (cs(3) - .2, cs(3, 1), cs(3, 2), cs(3, 3))
+HOP = (DAY, PICK)
 
 
 def show(f, t, t0, states):
@@ -248,60 +255,55 @@ def ring(f, t, t0, x, y):
         place(f, dot(150, (0, 0, 0, 0), YELLOW + (255,), 10), x, y, .25 + .75 * ease_out(q), 1 - q)
 
 
-def runner(f, t, a, b, y0, y1):
-    """流れ図の矢印の上を、予定の粒が流れる"""
-    q = prog(t, a, b - a)
-    if 0 < q < 1:
-        place(f, dot(17, YELLOW + (255,), NAVY + (255,), 5), *pt(130, lerp(y0, y1, q)))
-
-
 def scene1(f, t):
-    show(f, t, -.6, [(-1, "lock.p0")] + [(x, f"lock.p{k + 1}") for k, x in enumerate(BUZZ)] + [(ONE, "sum.p3")])
-    word(f, t, -.5, 302, 88, ("朝の予定が", WHITE), until=ONE)
-    word(f, t, -.35, 412, 112, ("バラバラ…", CORAL), until=ONE)
-    for k, x in enumerate(BUZZ):
-        ring(f, t, x, *pt(44, 192 + 76 * k))
-    word(f, t, ONE, 302, 88, ("今日の予定が", WHITE))
-    word(f, t, ONE + .15, 412, 112, ("1画面に", YELLOW))
+    show(f, t, -.6, [(-1, "grp.p0")] + [(x, f"grp.p{k + 1}") for k, x in enumerate(ARRIVE)])
+    m = cs(0, 1) - .1
+    word(f, t, -.5, 302, 88, ("飲み会の幹事", WHITE), until=m)
+    word(f, t, m, 302, 88, ("いちばん面倒なのは", WHITE))
+    word(f, t, cs(0, 2) - .05, 412, 112, ("日程調整", CORAL))
 
 
 def scene2(f, t):
-    t0, m = SCENE_T[1], cs(1, 3) - .2
-    g = cs(1, 2) + .85
-    show(f, t, t0, [(t0, "src.p0"), (cs(1, 1), "src.p1"), (cs(1, 1) + .55, "src.p2"), (cs(1, 2), "src.p3"), (g, "src.p4"),
-                    (m, "suml.p0"), (cs(1, 3), "suml.p1"), (cs(1, 3) + .7, "suml.p2"), (cs(1, 4), "suml.p3")])
-    word(f, t, t0 + .35, 302, 88, ("Museが", WHITE), until=m)
-    word(f, t, cs(1, 1), 412, 112, ("まとめて見る", YELLOW), until=m)
-    runner(f, t, g - .35, g, 336, 366)
-    word(f, t, m, 302, 82, ("予定・締め切り・準備", WHITE))
-    word(f, t, cs(1, 5), 412, 112, ("朝イチで並ぶ", YELLOW))
+    t0 = SCENE_T[1]
+    show(f, t, t0, [(t0, "ask.p0")] + [(x, f"ask.p{k + 1}") for k, x in enumerate(SEND)] + [(TAB, "tab.p0")]
+         + [(x, f"tab.p{k + 1}") for k, x in enumerate(FILL)] + [(FIT, "tabr.p0"), (DAY, "tabr.p1")])
+    word(f, t, t0 + .35, 302, 88, ("候補日と返事を", WHITE), until=TAB)
+    word(f, t, cs(1, 1), 412, 112, ("Museに見せる", YELLOW), until=TAB)
+    word(f, t, TAB, 302, 88, ("誰がいつ空いてる？", WHITE), until=FIT)
+    word(f, t, cs(1, 4) - .05, 412, 112, ("Museが整理", YELLOW), until=FIT)
+    word(f, t, FIT, 302, 88, ("みんなが来られる日", WHITE))
+    word(f, t, DAY, 412, 112, ("11日(金)", YELLOW))
 
 
 def scene3(f, t):
-    t0, m = SCENE_T[2], cs(2, 1) - .1
-    show(f, t, t0, [(t0, "sumt.p3"), (cs(2), "sumt.p4"), (m, "msg.p1"), (cs(2, 2), "msg.p2"), (cs(2, 4), "msg.p3")])
-    word(f, t, t0 + .35, 302, 88, ("たとえば", WHITE), until=cs(2, 4))
-    word(f, t, m, 412, 112, ("会議の前に", YELLOW), until=cs(2, 4))
-    word(f, t, cs(2, 4), 302, 88, ("次にやることまで", WHITE))
-    word(f, t, cs(2, 5), 412, 112, ("添えてくれる", YELLOW))
+    t0, m = SCENE_T[2], cs(2, 3) - .1
+    show(f, t, t0, [(t0, "shp.p0")] + [(x, f"shp.p{k + 1}") for k, x in enumerate(SHOP)] + [(PICK, "shpr.p0")])
+    word(f, t, t0 + .35, 302, 88, ("お店の候補も", WHITE), until=m)
+    word(f, t, cs(2, 1), 412, 100, ("予算と場所で比較", YELLOW), until=m)
+    word(f, t, m, 302, 88, ("あとは", WHITE))
+    word(f, t, m + .1, 412, 112, ("選ぶだけ", YELLOW))
+    ring(f, t, PICK, *pt(241, 131))
 
 
 def scene4(f, t):
-    t0, m, e = SCENE_T[3], cs(3, 1) - .15, cs(4) - .15
-    show(f, t, t0, [(t0, "sumc.p3"), (READY[0], "sumc.p5"), (READY[1], "sumc.p6"), (e, "end.p0")])
-    word(f, t, t0 + .35, 302, 88, ("予定を", WHITE), until=m)
-    word(f, t, t0 + .35, 412, 112, ("確認するだけ", WHITE), until=m)
-    word(f, t, m, 302, 88, ("準備が", WHITE), until=e)
-    word(f, t, m + .1, 412, 112, ("終わっている朝", YELLOW), until=e)
-    for k, x in enumerate(READY):
-        ring(f, t, x, *pt(38, 384 + 32 * k))
-    word(f, t, e, 302, 88, ("普段使いの", WHITE))
-    word(f, t, e + .1, 412, 112, ("第一歩に", YELLOW))
+    t0 = SCENE_T[3]
+    show(f, t, t0, [(t0, "dft.p0")] + [(x, f"dft.p{k + 1}") for k, x in enumerate(DRAFT)])
+    word(f, t, t0 + .35, 302, 88, ("みんなへ送る", WHITE))
+    word(f, t, cs(3, 2) - .05, 412, 112, ("案内文の下書き", YELLOW))
+
+
+def scene5(f, t):
+    t0, e = SCENE_T[4], cs(5) - .1
+    show(f, t, t0, [(t0, "end.p0"), (cs(4, 1) - .05, "end.p1")])
+    word(f, t, t0 + .35, 302, 88, ("段取りはAI", WHITE), until=e)
+    word(f, t, cs(4, 1) - .05, 412, 112, ("決めるのは人", YELLOW), until=e)
+    word(f, t, e, 302, 88, ("ちょうどいい", WHITE))
+    word(f, t, e + .1, 412, 112, ("AIと人の分担", YELLOW))
     p = ease_out(prog(t, CH[-1]["end"] + .45, .5))
     place(f, subtitle("AIネタラボ"), CX, 1530 + (1 - p) * 12, alpha=p)
 
 
-SCENES = [scene1, scene2, scene3, scene4]
+SCENES = [scene1, scene2, scene3, scene4, scene5]
 FADE = 0.25
 
 
@@ -336,8 +338,8 @@ def make_audio(out_wav):
     tt = np.arange(int(.22 * sr)) / sr
     blip = (np.sin(2 * np.pi * 1320 * tt) * .6 + np.sin(2 * np.pi * 660 * tt) * .4) * np.exp(-tt * 45) * .06
     ding = (np.sin(2 * np.pi * 1047 * tt) + .7 * np.sin(2 * np.pi * 1568 * np.maximum(tt - .07, 0)) * (tt > .07)) * np.exp(-tt * 18) * .06
-    ev = [(x, ding) for x in HOP] + [(x, blip) for x in BUZZ + READY[:1] + (cs(1, 1), cs(1, 1) + .55, cs(1, 2), cs(1, 3), cs(1, 3) + .7, cs(1, 4), cs(2, 1) - .1, cs(2, 4), cs(4) - .15)]
-    ev += [(SCENE_T[k] + .35, blip) for k in (1, 2, 3)]
+    ev = [(x, ding) for x in HOP] + [(x, blip) for x in ARRIVE + SEND + FILL + (FIT,) + SHOP + DRAFT + (cs(4, 1) - .05,)]
+    ev += [(SCENE_T[k] + .35, blip) for k in range(1, len(SCENES))]
     for x, w_ in ev:
         i = int(x * sr)
         mix[i:i + len(w_)] += w_[:max(0, n - i)]

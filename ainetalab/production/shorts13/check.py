@@ -23,7 +23,7 @@ for n, rs in sorted(rects.items()):
         (x0, y0), (x1, y1) = pt(a, b), pt(c, d)
         k += int(m[max(0, round(y0)):round(y1), max(0, round(x0)):round(x1)].sum())
     bad += k
-    if k or n.endswith("p1"):
+    if k or n.endswith("p0"):
         print(f"{n:9} overlap={k} x {xs.min()}-{xs.max()} y {ys.min()}-{ys.max()}")
 src = open(os.path.join(HERE, "render.py")).read()
 for size, body in re.findall(r"word\(f, t, .+?, (?:302|412|380), (\d+), (.+?)(?:, until=.+?)?\)\n", src):
