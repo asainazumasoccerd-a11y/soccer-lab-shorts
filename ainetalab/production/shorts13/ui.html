@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8">
+<!-- iPhone風の画面。1画面 = 393pt幅を基準に、?s=状態名 で中身を切り替える。製品名・ロゴは使わない -->
+<style>
+@font-face{font-family:NJ;font-weight:400;src:url(fonts/NotoSansJP-Medium.otf)}
+@font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{width:473px;height:900px;font-family:NJ,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+b,.b{font-weight:700}
+#ph{position:absolute;left:40px;top:30px;width:393px;height:770px;border-radius:62px;background:#0b0b0d;
+ box-shadow:0 0 0 2px #3b3c40,0 0 0 4.5px #8d8f95,0 0 0 5.5px #2a2b2e,0 16px 26px rgba(0,0,0,.55)}
+.btn{position:absolute;background:linear-gradient(90deg,#55575c,#a3a5aa,#55575c);width:4px;border-radius:2px}
+#sc{position:absolute;inset:10px;border-radius:52px;overflow:hidden;background:#fff}
+#sb{position:absolute;z-index:9;left:0;right:0;top:0;height:50px;color:var(--sb,#000)}
+#sb .t{position:absolute;left:36px;top:16px;font-weight:700;font-size:17px}
+#sb svg{position:absolute;right:26px;top:18px}
+#isl{position:absolute;z-index:10;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:16px;background:#000}
+#hi{position:absolute;z-index:9;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--sb,#000)}
+/* 共通 */
+.pg{background:#f2f2f7;position:absolute;inset:0}
+.hd{position:absolute;left:0;right:0;top:56px;height:46px;text-align:center;font-weight:700;font-size:20px;line-height:46px}
+.cd{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px}
+.row{height:52px;display:flex;align-items:center;padding:0 16px;font-size:21px;border-bottom:.7px solid #dcdce0}
+.row:last-child{border:0}.row em{margin-left:auto;font-style:normal;font-weight:700;color:#009d86;font-size:19px}.row svg{margin-right:11px}
+.ic{border-radius:13px;display:grid;place-items:center;flex:none}
+/* ロック画面 */
+.lk{position:absolute;inset:0;background:linear-gradient(165deg,#16284f 0%,#2f6d92 45%,#f0b98a 100%);color:#fff}
+.lk .dt{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:19px;font-weight:700}
+.lk .ck{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:66px;line-height:80px;font-weight:700}
+.ntf{position:absolute;left:12px;right:12px;background:rgba(246,248,251,.96);color:#111;border-radius:20px;padding:8px 14px 8px 64px;height:68px}
+.ntf .ic{position:absolute;left:11px;top:13px;width:42px;height:42px}
+.ntf .t{font-size:15px;color:#5c6170;font-weight:700;line-height:1.35}.ntf .w{position:absolute;right:14px;top:9px;font-size:13px;color:#6d6d72}
+.ntf .b{font-size:21px;line-height:1.4;font-weight:700;white-space:nowrap}
+/* 朝のまとめ */
+.sec{position:absolute;left:12px;width:246px;background:#fff;border-radius:15px;border:3px solid #fff;padding:4px 10px 4px 11px}
+.sec .h{display:flex;align-items:center;gap:7px;height:28px;font-size:16.5px;font-weight:700}.sec .h i{width:9px;height:18px;border-radius:3px}
+.sec .h em{margin-left:auto;font-style:normal;font-size:15px;color:#fff;background:#00a88f;border-radius:10px;padding:0 9px;line-height:22px}
+.sec .r{display:flex;align-items:center;height:32px;font-size:20.5px;white-space:nowrap;padding:0 5px;margin:0 -5px;border-radius:8px}
+.sec .r u{text-decoration:none;font-weight:700;width:62px;flex:none}.sec .r svg{margin-right:8px;flex:none}
+.sec .r.hl{background:#FFF08a;font-weight:700}.sec .r.ok{color:#7b808c}
+.sec.big{width:300px;padding:9px 14px}.sec.big .h{font-size:22px;height:36px}.sec.big .r{font-size:27px;height:44px}.sec.big .r u{width:84px}
+/* Muse からの一言 */
+.nav{position:absolute;left:0;right:0;top:0;height:106px;background:#fbfbfd;border-bottom:.7px solid #d9d9de}
+.nav .bk{position:absolute;left:14px;top:67px}.nav .ic{position:absolute;left:38px;top:58px;width:38px;height:38px;border-radius:50%}.nav .nm{position:absolute;left:86px;top:61px;font-size:21px;font-weight:700}
+.m{position:absolute;left:12px;padding:11px 15px;border-radius:20px;border-top-left-radius:6px;font-size:23px;line-height:1.45;white-space:nowrap;background:#e9e9ee}
+.m mark{background:linear-gradient(transparent 58%,#FFE600 58%);font-weight:700;color:inherit}
+.nx{position:absolute;left:12px;top:250px;width:236px;height:134px;border-radius:18px;background:#fff;border:3px solid #00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.2);padding:9px 13px}
+.nx .s{font-size:16.5px;font-weight:700;color:#009d86}.nx .t{font-size:23px;font-weight:700;line-height:1.5}.nx .bt{margin-top:5px;height:42px;border-radius:12px;background:#0B132B;color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center}
+/* 見に行く先 */
+.nd{position:absolute;left:14px;width:232px;height:66px;border-radius:17px;background:#fff;border:3px solid #dcdfe6;display:flex;align-items:center;gap:9px;padding:0 9px}
+.nd .ic{width:42px;height:42px}.nd .t{font-size:20px;font-weight:700;line-height:1.3;white-space:nowrap}
+.nd.on{border-color:#00D1B2;box-shadow:0 0 0 4px rgba(0,209,178,.22)}.nd.dim{opacity:.42}.nd .k{margin-left:auto;height:26px}
+.ar{position:absolute;left:124px;width:12px;height:30px}
+.sw{margin-left:auto;width:58px;height:34px;border-radius:17px;background:#00c2a5;position:relative}.sw:after{content:"";position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff}
+</style><body><script>
+const S=new URLSearchParams(location.search).get('s'),[scr,st='']=S.split('.'),n=+st.slice(1)||0;
+const svg=(w,h,b,vb)=>`<svg width="${w}" height="${h}" viewBox="${vb||`0 0 ${w} ${h}`}" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const ico=(bg,b,k=32)=>`<div class="ic" style="background:${bg}">${svg(k,k,b,'0 0 32 32')}</div>`;
+const P={
+ mail:'<rect x="4.500" y="7.500" width="23" height="17" rx="3" stroke="#fff" stroke-width="2.800"/><path d="m6 10 10 8 10-8" stroke="#fff" stroke-width="2.800"/>',
+ todo:'<path d="m5 9 2.500 2.500L12 7M5 21l2.500 2.500L12 19M16.500 9.500H27M16.500 21.500H27" stroke="#0B132B" stroke-width="3"/>',
+ cal:'<rect x="5" y="7" width="22" height="20" rx="4" stroke="#fff" stroke-width="2.800"/><path d="M5 13h22M11 4v5M21 4v5" stroke="#fff" stroke-width="2.800"/>',
+ sun:'<path d="M9 22a7 7 0 0 1 14 0" fill="#FFE600"/><path d="M4 22h24M16 6v4M6.500 11.500l2.500 2.500M25.500 11.500 23 14M9 27h14" stroke="#FFE600" stroke-width="2.600"/>'};
+const CAL=k=>ico('#FF5A5F',P.cal,k),MAIL=k=>ico('#2f7df6',P.mail,k),TODO=k=>ico('#FFE600',P.todo,k),SUN=k=>ico('#0B132B',P.sun,k);
+const ok=svg(26,26,'<circle cx="12" cy="12" r="11.500" fill="#00b89c"/><path d="m6.800 12.400 3.600 3.600 7-7.600" stroke="#fff" stroke-width="2.600"/>','0 0 24 24');
+const no=svg(26,26,'<circle cx="12" cy="12" r="10.500" stroke="#b4b4b9" stroke-width="2"/>','0 0 24 24');
+const stat=c=>svg(76,14,`<g fill="${c}"><rect x="0" y="9" width="3.4" height="4" rx="1"/><rect x="5" y="6.5" width="3.4" height="6.5" rx="1"/><rect x="10" y="3.7" width="3.4" height="9.3" rx="1"/><rect x="15" y="1" width="3.4" height="12" rx="1"/><path d="M33 13l-2.6-3.1a3.9 3.9 0 0 1 5.2 0z"/><rect x="50" y="3" width="18" height="8" rx="2"/><path d="M73 5v4c1.600-.5 1.600-3.500 0-4z"/></g><g stroke="${c}"><path d="M27.900 7.200a7.300 7.300 0 0 1 10.200 0M25 4a11.500 11.500 0 0 1 16 0" stroke-width="1.900"/><rect x="48" y="1" width="22.500" height="12" rx="3.700" stroke-opacity=".45"/></g>`);
+let time='7:00',light=0,h='';
+// 1. ばらばらに届く通知: n = 届いた数
+if(scr=='lock'){light=1;h=`<div class="lk"><div class="dt">火曜日</div><div class="ck">7:00</div>${[[CAL(30),'カレンダー','15:00 会議'],[MAIL(30),'メール','申込書は今日 17:00まで'],[TODO(30),'やることリスト','資料の確認が未完了']].slice(0,n).map((x,i)=>`<div class="ntf" style="top:${158+i*76}px">${x[0]}<div class="t">${x[1]}</div><div class="w">今</div><div class="b">${x[2]}</div></div>`).join('')}</div>`}
+// 2. 朝のまとめ: sum* の n = 出ている区分の数。4 = 会議と資料に印 / 5,6 = 準備が1つ、2つ済み。thumb はサムネイル用
+if(scr.startsWith('sum')||scr=='thumb'){const big=scr=='thumb',z=big?'big':'',k=big?3:n,
+ S=(top,c,t,rows,e='')=>`<div class="sec ${z}" style="top:${top}px"><div class="h"><i style="background:${c}"></i>${t}${e}</div>${rows}</div>`,R=(a,b,c='')=>`<div class="r ${c}"><u>${a}</u>${b}</div>`,C=(t,d,c='')=>`<div class="r ${d?'ok':c}">${d?ok:no}${t}</div>`,hl=n==4?'hl':'';if(n>4)time='7:20';
+ h=`<div class="pg"><div class="hd" style="${big?'font-size:25px':''}">朝のまとめ</div>`+(big?S(108,'#00D1B2','今日の予定',R('10:00','打ち合わせ')+R('15:00','会議'))+S(256,'#FF5A5F','締め切り',R('17:00','申込書'))+S(360,'#FFE600','準備',C('資料')):
+ (k>0?S(104,'#00D1B2','今日の予定',R('10:00','打ち合わせ')+R('12:30','ランチ')+R('15:00','会議',hl)):'')+(k>1?S(250,'#FF5A5F','締め切り',R('17:00','申込書の返送')):'')+(k>2?S(332,'#FFE600','準備がいるもの',C('資料の確認',k>4,hl)+C('申込書の印刷',k>5),k>5?'<em>完了</em>':''):''))+'</div>'}
+// 3. 見に行く先: n = 見た数。4 = Muse に集まった
+if(scr=='src'){const N=(top,i,t,c,k)=>`<div class="nd ${c}" style="top:${top}px">${i}<div class="t">${t}</div>${k?`<div class="k">${ok}</div>`:''}</div>`;
+ h=`<div class="pg"><div class="hd">Museが見るところ</div>${N(108,CAL(32),'カレンダー',n==1?'on':n?'':'dim',n>0)}${N(184,MAIL(32),'メール',n==2?'on':n>1?'':'dim',n>1)}${N(260,TODO(32),'やることリスト',n==3?'on':n>2?'':'dim',n>2)}
+ <div class="ar" style="top:334px">${svg(12,30,`<path d="M6 3v24" stroke="${n>3?'#00b89c':'#c3c8d2'}" stroke-width="6"/>`)}</div>${N(372,SUN(34),'Muse',n>3?'on':'dim')}</div>`}
+// 4. 次にやること: p0 会話だけ / p1 前半 / p2 全文 / p3 次にやること
+if(scr=='msg'){h=`<div class="pg" style="background:#fff"><div class="nav"><div class="bk">${svg(12,22,'<path d="M10 2 2 11l8 9" stroke="#0a7cff" stroke-width="3"/>')}</div>${SUN(26)}<div class="nm">Muse</div></div>${n?`<div class="m" style="top:120px"><mark>15時の会議の前に、</mark>${n>1?'<br><mark>資料の確認</mark>が残っています':''}</div>`:''}
+ ${n>2?`<div class="nx"><div class="s">次にやること</div><div class="t">資料の確認</div><div class="bt">資料を開く</div></div>`:''}</div>`}
+// 5. 毎朝の使い方
+if(scr=='end'){time='7:20';h=`<div class="pg"><div class="hd">毎朝の使い方</div><div class="cd" style="top:108px;height:88px;display:flex;align-items:center;gap:13px;padding:0 15px">${SUN(40).replace('style="','style="width:58px;height:58px;')}<div><div class="b" style="font-size:24px;line-height:1.3">朝のまとめ</div><div style="font-size:19px;color:#5c6170">毎朝 7:00</div></div><div class="sw"></div></div>
+ <div class="cd" style="top:208px;height:78px;display:flex;justify-content:space-around;align-items:center">${[[CAL(28),'予定'],[MAIL(28),'メール'],[TODO(28),'リスト']].map(x=>`<div style="display:flex;align-items:center;gap:7px;font-size:18px;font-weight:700">${x[0].replace('style="','style="width:38px;height:38px;border-radius:11px;')}${x[1]}</div>`).join('')}</div></div>`}
+{const c=light?'#fff':'#000';document.body.innerHTML=`<div id="ph"><div class="btn" style="left:-8px;top:150px;height:30px"></div><div class="btn" style="left:-8px;top:205px;height:58px"></div><div class="btn" style="left:-8px;top:277px;height:58px"></div><div class="btn" style="right:-8px;top:225px;height:92px"></div>
+<div id="sc" style="--sb:${c}">${h}<div id="sb">${light?'':`<div class="t">${time}</div>`}${stat(c)}</div><div id="isl"></div><div id="hi"></div></div></div>`}
+</script>
