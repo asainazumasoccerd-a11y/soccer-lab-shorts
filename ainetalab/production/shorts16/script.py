@@ -31,5 +31,8 @@ GAP_SENT = 0.32
 GAP_SCENE = 0.48
 TAIL = 1.3
 SCENE_START_SENT = [0, 1, 2, 4, 5, 7, 9]  # デモ / 発表 / 今までと今度 / ヨガ / 使い方 / プラン / まとめ
-# 引用に使う位置: (素材名, 素材側の開始秒, 切り抜き box か None)。目で見て決める
-QUOTE_SRC = [("a", 0, None)] * 4
+# 引用に使う位置: (素材名, 素材側の開始秒, 切り抜き box)。目で見て決めた。どちらも発表ページ掲載の公式デモ
+QUOTE_SRC = [
+    ("live", 24.6, (260, 0, 1340, 1080)),      # Live Video in ChatGPT Voice: ケーキにスマホを向け、ビデオが始まる
+    ("pancake", 30.0, (500, 215, 1300, 1015)),  # Making pancakes with ChatGPT: 牛乳を注ぐ様子を見ながら声をかける
+]

@@ -34,13 +34,13 @@ b,.b{font-weight:700}
 .seg{position:absolute;top:34px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden}
 .y{background:#0B132B;color:#fff}.w{background:#fff;border:2.5px dashed #a3a8b5;color:#6a7080}.r{background:#FF5A5F;color:#fff}.g{background:#00D1B2;color:#0B132B}.c{background:#FFE600;color:#0B132B}
 /* 音声会話 */
-.dk{position:absolute;inset:0;background:#101114;color:#fff}.dk .hd{color:#fff}
-.orb{position:absolute;left:50%;top:112px;width:132px;height:132px;margin-left:-66px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#a9dcff 34%,#3f8cf5 72%,#2a62d8);box-shadow:0 0 34px #3f8cf577}
-.bt{position:absolute;top:276px;width:76px;height:76px;border-radius:50%;background:#2c2e34;display:grid;place-items:center}
-.bt.on{background:#FFE600;box-shadow:0 0 0 7px #ffe60055}.bl{position:absolute;top:360px;width:110px;text-align:center;font-size:18px;font-weight:700;color:#c9ccd4}.bl.on{color:#FFE600}
+.dk{position:absolute;inset:0;background:#fbfbfc}
+.orb{position:absolute;border-radius:50%;background:linear-gradient(160deg,#3b7fe8 8%,#4c93f2 42%,#e6f0ff 60%,#b4cdfb 100%)}
+.bt{position:absolute;width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:0 1px 7px #0003;display:grid;place-items:center}
+.bt.on{background:#FFE600;box-shadow:0 0 0 7px #ffe60055}.bl{position:absolute;top:360px;width:110px;text-align:center;font-size:18px;font-weight:700;color:#5c6170}.bl.on{color:#0B132B}
 .view{position:absolute;left:12px;right:12px;top:104px;height:212px;border-radius:20px;overflow:hidden;background:#d9c7ab}
 .view svg{display:block}.lv{position:absolute;left:12px;top:11px;background:#0B132Bdd;color:#fff;font-size:16px;font-weight:700;line-height:28px;padding:0 11px;border-radius:9px}.lv:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#FF5A5F;margin-right:7px}
-.say{position:absolute;left:12px;right:12px;top:326px;height:52px;border-radius:17px;background:#fff;color:#111;font-size:21px;font-weight:700;display:flex;align-items:center;padding:0 14px;gap:10px;white-space:nowrap}.say i{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 28%,#fff,#a9dcff 34%,#3f8cf5 72%)}
+.say{border:2px solid #dfe3ec;position:absolute;left:12px;right:12px;top:326px;height:52px;border-radius:17px;background:#fff;color:#111;font-size:21px;font-weight:700;display:flex;align-items:center;padding:0 14px;gap:10px;white-space:nowrap}.say i{width:26px;height:26px;border-radius:50%;flex:none;background:linear-gradient(160deg,#3b7fe8 8%,#4c93f2 42%,#e6f0ff 60%,#b4cdfb 100%)}
 /* プラン比較 */
 .pl{position:absolute;top:104px;width:170px;height:256px;border-radius:19px;background:#fff;border:3px solid #fff;text-align:center;font-weight:700}
 .pl .h{font-size:23px;line-height:44px;color:#fff;background:#0B132B;border-radius:15px 15px 0 0}.pl .k{font-size:16px;color:#6a7080;margin-top:9px}.pl .v{font-size:23px;line-height:1.4;white-space:nowrap;height:33px}.pl svg{margin-top:4px}
@@ -73,19 +73,27 @@ const wav=(w,k)=>svg(w,24,[...Array(Math.floor(w/9))].map((_,i)=>{const a=3+8*Ma
 if(scr=='turn')h=`<div class="pg">${hd('今まで')}${L(108,'あなた',G('y',14,176,wav(160,'#fff')))}${L(202,'ChatGPT',(n>0?G('w',14,176,'待つ'):'')+(n>1?G('r',198,138,'答える'):''))}<div class="note" style="top:302px;font-size:19px">${n>1?'話し終わってから、答える':'&nbsp;'}</div></div>`;
 // 3. 今度: p0 あなたが話す / p1 相づち / p2 カメラも / p3 途中で声かけ
 if(scr=='dup')h=`<div class="pg">${hd('今度')}${L(104,'あなた',G('y',14,322,wav(306,'#fff')))}${L(196,'カメラの映像',n>1?G('y',14,322,ln(EYE,'#fff',30)):'')}${L(288,'ChatGPT',(n>0?G('g',46,64,'うん')+G('g',118,98,'なるほど'):'')+(n>2?G('c',224,112,'今のいいね'):''))}</div>`;
-// 4. 音声会話の画面: p0 / p1 ビデオのボタンが光る
-if(scr=='call'){light=1;h=`<div class="dk">${hd('ChatGPT 音声会話')}<div class="orb"></div>${[['ビデオ',CAM],['マイク',MIC],['終了',X]].map((x,i)=>{const on=n&&!i;return `<div class="bt ${on?'on':''}" style="left:${38+i*110.5}px;${i==2?'background:#FF5A5F':''}">${ln(x[1],on?'#0B132B':'#fff',40)}</div><div class="bl ${on?'on':''}" style="left:${21+i*110.5}px">${x[0]}</div>`}).join('')}</div>`}
+// 4. 音声会話の画面: p0 / p1 右上のビデオのボタンが光る（発表ページ: 音声会話を始めて右上のビデオアイコンを押す）
+if(scr=='call')h=`<div class="dk"><div class="hd" style="text-align:left;left:20px;top:68px">ChatGPT 音声会話</div><div class="bl" style="left:20px;top:106px;width:auto;font-size:15px">画面はイメージ</div><div class="bt ${n?'on':''}" style="left:278px;top:62px">${ln(CAM,'#0B132B',42)}</div><div class="bl ${n?'on':''}" style="left:261px;top:148px">ビデオ</div>
+<div class="orb" style="top:126px;left:112px;width:150px;height:150px"></div><div class="bt" style="width:60px;height:60px;top:306px;left:112px">${ln(MIC,'#0B132B',32)}</div><div class="bt" style="width:60px;height:60px;top:306px;left:202px;background:#111">${ln(X,'#fff',32)}</div></div>`;
 // 5. カメラで見せる: p0 家具 / p1 メニュー
 const SHELF=`<rect width="349" height="212" fill="#e9dcc6"/><rect y="150" width="349" height="62" fill="#c9a77c"/><path d="M0 172h349M0 194h349" stroke="#b8946a" stroke-width="1.500"/>
-<g stroke="#8a6238" stroke-width="2.500" fill="#e8c795"><path d="M86 34h13v140H86z"/><path d="M200 34h13v140h-13z"/><path d="M99 48h101v12H99zM99 152h101v12H99z"/></g><g fill="#e8c795" stroke="#8a6238" stroke-width="2.500" transform="rotate(-9 150 104)"><path d="M104 98h98v12h-98z"/></g>
+<g transform="translate(34 0)"><g stroke="#8a6238" stroke-width="2.500" fill="#e8c795"><path d="M86 34h13v140H86z"/><path d="M200 34h13v140h-13z"/><path d="M99 48h101v12H99zM99 152h101v12H99z"/></g><g fill="#e8c795" stroke="#8a6238" stroke-width="2.500" transform="rotate(-9 150 104)"><path d="M104 98h98v12h-98z"/></g>
 <circle cx="206" cy="104" r="17" stroke="#FFE600" stroke-width="5" fill="none"/><circle cx="206" cy="104" r="4" fill="#555"/>
-<g transform="translate(258 92) rotate(24)"><rect x="-9" y="-4" width="18" height="46" rx="8" fill="#FF5A5F"/><path d="M0 42v44" stroke="#777d8a" stroke-width="6"/></g><g fill="#8b909c"><circle cx="258" cy="188" r="5"/><circle cx="276" cy="193" r="5"/><circle cx="242" cy="196" r="5"/></g>`;
+<g transform="translate(258 92) rotate(24)"><rect x="-9" y="-4" width="18" height="46" rx="8" fill="#FF5A5F"/><path d="M0 42v44" stroke="#777d8a" stroke-width="6"/></g><g fill="#8b909c"><circle cx="258" cy="188" r="5"/><circle cx="276" cy="193" r="5"/><circle cx="242" cy="196" r="5"/></g></g>`;
 const MENU=`<rect width="349" height="212" fill="#8d6444"/><g transform="rotate(-2 174 106)"><rect x="52" y="24" width="245" height="176" rx="6" fill="#fffaf0"/><text x="174" y="62" text-anchor="middle" font-size="25" font-weight="700" fill="#7a3b1d" stroke="none">MENÚ</text><path d="M84 74h181" stroke="#c9a77c" stroke-width="2"/>
 ${[['Tortilla','オムレツ'],['Gambas','エビ'],['Postre','デザート']].map((x,i)=>`<text x="70" y="${106+i*36}" font-size="22" font-weight="700" fill="#4a3a2c">${x[0]}</text><rect x="172" y="${83+i*36}" width="112" height="31" rx="8" fill="#FFE600"/><text x="228" y="${106+i*36}" text-anchor="middle" font-size="21" font-weight="700" fill="#0B132B">${x[1]}</text>`).join('')}</g>`;
-if(scr=='cam'){light=1;h=`<div class="dk">${hd('ChatGPT 音声会話')}<div class="view">${svg(349,212,n?MENU:SHELF)}<div class="lv">ビデオ</div></div><div class="say"><i></i>${n?'「Gambas」はエビです':'次は、丸のところにネジを'}</div></div>`}
+if(scr=='cam'){h=`<div class="dk">${hd('ChatGPT 音声会話')}<div class="view">${svg(349,212,n?MENU:SHELF)}<div class="lv">イメージ</div></div><div class="say"><i></i>${n?'「Gambas」はエビです':'次は、丸のところにネジを'}</div></div>`}
+// 5b. ヨガ: p0 正しい姿勢 / p1 うしろの腕が下がる / p2 声をかける / p3 直る
+if(scr=='yoga'){const bad=n==1||n==2,c=bad?'#FF5A5F':n==3?'#00D1B2':'#22345f',B='#22345f';
+ const Y=`<rect width="349" height="212" fill="#e8eef2"/><rect y="160" width="349" height="52" fill="#cbb497"/><rect x="38" y="178" width="273" height="14" rx="7" fill="#7f9fd1"/><rect x="262" y="20" width="62" height="84" rx="6" fill="#cfe4f4" stroke="#fff" stroke-width="5"/>
+ ${n?`<path d="M168 82H270" stroke="${n==3?'#00D1B2':'#0B132B'}" stroke-width="3" stroke-dasharray="7 9" opacity="${n==3?0:.45}"/>`:''}
+ <g stroke-width="15" stroke="${B}"><path d="M168 86v46"/><path d="M166 134 118 138V180"/><path d="M170 134 246 180"/><path d="M164 82H72"/></g><path d="M172 82${bad?'L254 128':'H264'}" stroke="${c}" stroke-width="15"/><circle cx="167" cy="47" r="18" fill="#f1c9a5"/><path d="M149 44a18 18 0 0 1 36 0c-10-8-26-8-36 0z" fill="#4a352a"/>
+ ${bad?'<circle cx="250" cy="122" r="30" stroke="#FFE600" stroke-width="6"/>':''}`;
+ h=`<div class="dk">${hd('ChatGPT 音声会話')}<div class="view">${svg(349,212,Y)}<div class="lv">イメージ</div></div>${n>1?`<div class="say"><i></i>${n==2?'うしろの腕、下がってます':'いいですね、そのまま'}</div>`:''}</div>`}
 // 6. プラン比較: p0 有料だけ / p1 標準 / p2 無料 / p3 映像なし
 if(scr=='plan'){const P=(l,t,on,off,a,b)=>`<div class="pl ${on?'on':''} ${off?'off':''}" style="left:${l}px"><div class="h">${t}</div><div class="k">音声</div><div class="v">${a}</div><div class="k">映像を見る</div>${b}</div>`;
- h=`<div class="pg">${hd('プランのちがい')}${P(12,'有料プラン',n==1||n==0,0,n?'標準の音声':'…',n?ok(84):no(84))}${P(191,'無料プラン',0,n<2,n>1?'軽い版':'…',n>2?ng(84):no(84))}</div>`}
+ h=`<div class="pg">${hd('プランのちがい')}${P(12,'有料プラン',n==1||n==0,0,n?'標準の音声':'…',n?ok(84):no(84))}${P(191,'無料・Go',0,n<2,n>1?'軽い版':'…',n>2?ng(84):no(84))}</div>`}
 // 7. まとめ
 if(scr=='end')h=`<div class="pg">${hd('結局、何が変わる？')}${[['待ってから答える','聞きながら話す'],['声だけ','見ながら声をかける'],['説明して聞く','見せて聞く']].map((x,i)=>i<=n?`<div class="bf" style="top:${104+i*91}px"><div class="o">今まで：${x[0]}</div><div class="nn">${ok(28)}${x[1]}</div></div>`:'').join('')}</div>`;
 {const c=light?'#fff':'#000';document.body.innerHTML=`<div id="ph"><div class="btn" style="left:-8px;top:150px;height:30px"></div><div class="btn" style="left:-8px;top:205px;height:58px"></div><div class="btn" style="left:-8px;top:277px;height:58px"></div><div class="btn" style="right:-8px;top:225px;height:92px"></div>

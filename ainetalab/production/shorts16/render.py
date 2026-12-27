@@ -188,6 +188,7 @@ SPOTS = {
     "news": ("surprise", 186, 438, 112),
     "turn": ("think", 186, 416, 150),
     "dup": ("point", 186, 438, 112),
+    "yoga": ("surprise", 186, 440, 110),
     "call": ("normal", 186, 444, 108),
     "cam": ("point", 186, 440, 110),
     "plan": ("think", 186, 434, 122),
@@ -201,14 +202,15 @@ STATES = [
     (cs(1) - .15, "news.p0"), (cs(1, 2), "news.p1"), (cs(1, 3), "news.p2"), (cs(1, 4), "news.p3"), (cs(1, 5), "news.p4"),
     (cs(2) - .15, "turn.p0"), (cs(2, 2) - .15, "turn.p1"), (cs(2, 2) + .4, "turn.p2"),
     (cs(3) - .1, "dup.p0"), (cs(3, 2), "dup.p1"), (cs(3, 3), "dup.p2"), (cs(3, 4), "dup.p3"),
+    (cs(4) - .15, "yoga.p0"), (cs(4) + .65, "yoga.p1"), (cs(4, 1), "yoga.p2"), (cs(4, 2) + .3, "yoga.p3"),
     (cs(5) - .15, "call.p0"), (cs(5, 2), "call.p1"),
     (cs(6) - .1, "cam.p0"), (cs(6, 1) - .05, "cam.p1"),
     (cs(7) - .15, "plan.p0"), (cs(7, 1), "plan.p1"), (cs(8) - .05, "plan.p2"), (cs(8, 1), "plan.p3"),
     (END, "end.p0"), (cs(9, 1), "end.p1"), (cs(10), "end.p2"),
 ]
-# 引用映像: (開始, 終了, 素材名, 素材側の開始秒, 切り抜き)。合計15秒以内・1カット数秒。素材は fetch_quotes.sh が取得する
+# 引用映像: (開始, 終了, 素材名, 素材側の開始秒, 切り抜き)。合計15秒以内・1カット数秒。素材は fetch_quotes.py が取得する
 QUOTES = [(a, b, *SC.QUOTE_SRC[i]) for i, (a, b) in enumerate([
-    (0.0, cs(0, 3)), (cs(0, 3), cs(1) - .15), (cs(4) - .15, cs(4, 2)), (cs(4, 2), cs(5) - .15)])]
+    (0.0, cs(0, 2)), (cs(0, 2), cs(1) - .15)])]
 QTOTAL = sum(q[1] - q[0] for q in QUOTES)
 assert QTOTAL <= 15 and max(q[1] - q[0] for q in QUOTES) <= 5, QTOTAL
 # 見出し: (出る時刻, 上の行, 色, 下の行, 色)
@@ -323,7 +325,7 @@ def make_audio(out_wav):
     blip = (np.sin(2 * np.pi * 1320 * tt) * .6 + np.sin(2 * np.pi * 660 * tt) * .4) * np.exp(-tt * 45) * .06
     ding = (np.sin(2 * np.pi * 1047 * tt) + .7 * np.sin(2 * np.pi * 1568 * np.maximum(tt - .07, 0)) * (tt > .07)) * np.exp(-tt * 18) * .06
     ev = [(x, ding) for x in (cs(1, 5), cs(5, 2), cs(9, 1))]
-    ev += [(x, blip) for x in (cs(1) - .15, cs(1, 2), cs(1, 3), cs(1, 4), cs(2) - .15, cs(3) - .1, cs(3, 2), cs(3, 4), cs(4) - .15, cs(5) - .15,
+    ev += [(x, blip) for x in (cs(1) - .15, cs(1, 2), cs(1, 3), cs(1, 4), cs(2) - .15, cs(3) - .1, cs(3, 2), cs(3, 4), cs(4) - .15, cs(4, 1), cs(5) - .15,
                                cs(6) - .1, cs(6, 1) - .05, cs(7) - .15, cs(8) - .05, cs(8, 1), END)]
     for x, w_ in ev:
         i = int(x * sr)
