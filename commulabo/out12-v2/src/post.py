@@ -119,6 +119,7 @@ if __name__=='__main__':
         if a.shot and n not in a.shot: continue
         if a.norife: src=sorted((fr/n).glob('?????.png')); d={f0+i:src[min(i//step,len(src)-1)] for i in range(len(src)*step)}
         else: d=interp(n,fr,step,len(keys),scr)
+        d.update({int(p.stem):p for p in (Path(str(fr)+'_tween')/n).glob('?????.png')})   # 速い動きは本描画のコマで置きかえ
         last=max(k for k in d if k<=keys[-1]); M+=[(f,d[min(f,last)]) for f in range(f0,f1)]
     P=str(scr/'part'); k=8; J=[(f'{P}{i}.mp4',M[len(M)*i//k:len(M)*(i+1)//k]) for i in range(k)]
     with ProcessPoolExecutor(4) as ex: parts=list(ex.map(chunk,J))

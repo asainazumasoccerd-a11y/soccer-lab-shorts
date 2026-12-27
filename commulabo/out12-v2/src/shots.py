@@ -64,7 +64,7 @@ def A6(R,t):
     CAM((-.35+.12*u,-1.9,2.0),(0,2.6,1.80),30,focus=(0,2.4,1.6),f=3.2)
 def A7(R,t):
     t0,t1=SH['A7']; u=t-t0; R.cold(0); R.snow(None); C=R.C; o=talk(t,'m6'); L=T['m6']-t0+1.38; up=pop(u,L,.38,1.8); an=ss(u,L-.35,L-.02)*(1-ss(u,L,L+.12)); j=bump(u,L,.42)*.22
-    back(R,t)
+    back(R,t); R.C['powa'].pose(loc=(2.7,1.45,R.SEAT),rz=pi,sq=br(t,2))   # 寄ったカメラに毛がかからない位置へ
     C['mogo'].pose(loc=R.P['mogo'],rz=pi,hop=j,sq=br(t)+.16*an-.10*bump(u,L,.3)+osc(u,L+.42,.10,2.6,4)-.02*o,tilt=.04*math.sin(u*2.1),eyes=1.05,pupil=.80,brow=(mix(.4,.8,up),mix(.5,-.1,up)),open=o*mix(.6,1.,up),mw=1.1,mouth='big',arms=((mix(.15,2.05,up),mix(1.1,.15,up)),)*2,ant=(osc(u,L+.1,.5),osc(u,L+.1,.3)),gaze=(0,mix(-.35,0,up)),**bl(u,L-.75,L+1.1))
     w=R.w; w.location=(0,mix(-1.55,-2.55,clamp(up)),mix(.75,2.86,up)+j+osc(u,L+.42,-.05,2.6,4)); w.rotation_euler=(mix(-.35,0,clamp(up)),.05*math.sin(u*5)*up,pi); w.scale=(.72,)*3
     x=ss(u,0,L); y=ss(u,L-.05,t1-t0); CAM((.35-.45*y,mix(1.25,1.5,x),mix(1.9,1.45,x)),(0,-2.75,mix(1.5,2.0,x)),mix(30,28,x),focus=(0,-2.0,mix(1.4,2,x)),f=3.2)
