@@ -108,15 +108,26 @@ class Overlay:
         g = skia.GradientShader.MakeRadial(skia.Point(x, y), rx, [col("#000000", 1), col("#000000", 1), col("#000000", 0)], [0, soft, 1], skia.TileMode.kClamp, 0, m)
         c.drawPaint(skia.Paint(Shader=g, BlendMode=skia.BlendMode.kDstOut)); c.restore()
 
+    def lit(self, c, pts, a):
+        """見えている範囲（pts を囲む形）だけ明るく残し、ほかを暗くする"""
+        from scipy.spatial import ConvexHull
+        p = np.array([q[:2] for q in pts]); p = p[ConvexHull(p).vertices]; path = skia.Path(); path.addPoly([skia.Point(*map(float, q)) for q in p], True)
+        c.saveLayer(None, None); c.drawColor(col("#101A2B", a)); m = skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 34)
+        for st in (0, 60): q = paint("#000000", 1, st); q.setMaskFilter(m); q.setBlendMode(skia.BlendMode.kDstOut); c.drawPath(path, q)
+        c.restore()
+
     def radar(self, c, s, me, seen, t, k, color=GRN):
         """上から見た図。上が目線の主の正面。扇＝今見えている範囲。seen=[(名前, 色, 見えている度合い 0-1)]"""
         X, Y, R = 232, 1330, 178; o = np.array(s["actors"][me]["pos"][:2]); a0 = math.radians(s["base"])
         def to(p):
-            d = np.asarray(p[:2], float) - o; r = float(np.hypot(*d)) * R / (13.5 if me == "hero" else 9.); a = math.atan2(d[0], -d[1]) - a0; return -r * math.sin(a), -r * math.cos(a)
+            d = np.asarray(p[:2], float) - o; r = float(np.hypot(*d)) * R / s.get("range", 13.5 if me == "hero" else 9.); a = math.atan2(d[0], -d[1]) - a0; return -r * math.sin(a), -r * math.cos(a)
         c.save(); c.translate(X, Y); c.scale(k, k)
         c.drawCircle(0, 0, R + 8, paint(WHITE, .95)); c.drawCircle(0, 0, R, paint("#1B2740"))
         clip = skia.Path(); clip.addCircle(0, 0, R); c.save(); c.clipPath(clip, True)
         c.drawArc(skia.Rect.MakeLTRB(-R, -R, R, R), -90 - (s["eye"] - s["base"]) - s["half"], 2 * s["half"], True, paint("#FFF1A8", .92))
+        if s.get("shade"):                                                  # 相手のうしろは見えない
+            x, y = to(s["actors"]["opp"]["pos"]); d = math.hypot(x, y); q = (R + d) / 2; p = paint("#1B2740", s["shade"], R - d); p.setStrokeCap(skia.Paint.kButt_Cap)
+            c.drawArc(skia.Rect.MakeLTRB(-q, -q, q, q), math.degrees(math.atan2(y, x)) - 9, 18, False, p)
         if s.get("space_k"): c.drawCircle(*to(s["space_at"]), 34 * s["space_k"], paint(YEL, .95))
         if s.get("block"):                                                  # 味方への道が、相手でふさがっている
             x, y = to(s["actors"]["mate"]["pos"]); p = paint(WHITE, s["block"], 6); p.setPathEffect(skia.DashPathEffect.Make([12, 12], 0)); c.drawLine(0, -24, x, y, p)
@@ -161,6 +172,22 @@ class Overlay:
         P = lambda p: project(cam, p)
         head = lambda k, z=3.3: P((*A[k]["pos"][:2], z * A[k]["scale"]))
         G = lambda k, z=0.: np.array(A[k]["pos"][:2])
+        if n == "watch":
+            k = s["wedge"]; hx, hy, _ = head("opp"); mx, my, mz = head("mate", 1.9)
+            if k > 0: self.lit(c, [P((*(G(q) + [dx, dy]), z)) for q in ("hero", "opp") for dx in (-1.5, 1.5) for dy in (-.6, .6) for z in (0, 3.7)], .8 * k)
+            self.tag(c, "コーチの目線", 215, 470, "#4A4E52", pop(t, .15), 46)
+            x, y, _ = head("hero", 0); self.tag(c, "ボールを持つ子", x + 40, y + 56, GRN, pop(t, .3), 38)
+            self.tag(c, "寄せてくる", hx - 62, hy - 44, RED, pop(t, .45), 44, tail="down")
+            r = 960 / math.tan(math.radians(22)) * 1.75 / mz
+            if t < film.T_HIDE + .1:
+                if t > 1.55: self.pointer(c, mx, my, r, BLUE, t, 1.6)
+                self.tag(c, "空いている味方", mx + 90, my + r + 66, BLUE, pop(t, 1.7), 46, tail="up")
+            else:
+                q = smooth((t - film.T_HIDE - .1) / .3); pp = paint("#8DBBFF", .95 * q, 8); pp.setPathEffect(skia.DashPathEffect.Make([22, 18], t * 30)); c.drawCircle(mx, my, r, pp)
+                self.text(c, "?", mx, my, 92, "#CFE2FF", q, align=.5); self.tag(c, "見えない", mx + 20, my + r + 66, BLUE, pop(t, film.T_HIDE + .3), 44, tail="up")
+            s.update(eye=180., base=180., half=180 - 160 * k, block=k, shade=k, range=22.); self.radar(c, s, "hero", [("coach", "#8C9298", 1), ("mate", BLUE, 1 - k), ("opp", RED, 1)], t, pop(t, .3))
+            d = (G("coach") - G("hero")) * 178 / 22; self.text(c, "コーチ", 232 + d[0], 1330 - d[1] - 40, 28, WHITE if k > .5 else INK, smooth((t - .6) / .2), align=.5)
+            self.tag(c, "黄色＝この子に見えている範囲" if k > 0 else "コーチには ぜんぶ見えている", 330, 1640, YEL if k > 0 else INK, pop(t, film.T_HIDE + .2) if k > 0 else pop(t, .6), 38, INK if k > 0 else WHITE)
         if n == "fail":
             x, y, _ = head("hero", 3.9); k = pop(t, 1.72, .2)
             if k: self.text(c, "!", x - 40, y + 60 - 20 * k, 118 * k + 1, RED, align=.5, stroke=(WHITE, 18))

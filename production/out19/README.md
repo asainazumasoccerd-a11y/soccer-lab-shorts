@@ -19,4 +19,6 @@ bash build.sh 作業フォルダ
 
 絵だけ直すときは、`作業フォルダ/work/frames` の該当コマを消して build.sh を再実行する。描画は1プロセスで数GB使うので、メモリ16GBでは同時3つまで。
 
-v2：用語を「ワンツー」に統一した版。`build.sh` は `soccer-one-two-shorts-v2.mp4` と `thumbnail-v2.png` を書き出す（v1 のファイルは上書きしない）。
+v3：冒頭にコーチ目線の場面 `watch`（7.3秒）を追加した版。`build.sh` は `soccer-one-two-shorts-v3.mp4` と `thumbnail-v3.png` を書き出す。
+
+v2：用語を「ワンツー」に統一した版。v2・v1 を作り直すときは、それぞれのコミットのコードを使う。

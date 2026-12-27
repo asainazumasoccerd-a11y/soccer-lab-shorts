@@ -43,7 +43,8 @@ F['find']=lambda:(sum(pad(np.sin(2*np.pi*f*T(.5))*np.exp(-T(.5)*7),d,int(.6*SR))
 F['bad']=lambda:(sweep(200,120,.45)*np.exp(-T(.45)*6)*.7+pad(sweep(150,95,.4)*np.exp(-T(.4)*6)*.6,.05,int(.45*SR)),.7)
 S0=film.START
 # (場面, 秒, 音, 大きさ, 左右)
-CUE=[('fail',.3,'touch',.5,-.2),('fail',.9,'touch',.5,-.1),('fail',1.72,'kick',.9,.1),('fail',1.76,'bad',.8,0),('fail',2.3,'touch',.6,.3),('fail',2.8,'touch',.4,.5),
+CUE=[('watch',.45,'pop',.5,.1),('watch',1.65,'find',.7,.1),('watch',.9,'touch',.4,-.1),('watch',2.3,'touch',.4,-.1),('watch',4.9,'open',.6,0),('watch',5.2,'pop',.6,.1),
+('fail',.3,'touch',.5,-.2),('fail',.9,'touch',.5,-.1),('fail',1.72,'kick',.9,.1),('fail',1.76,'bad',.8,0),('fail',2.3,'touch',.6,.3),('fail',2.8,'touch',.4,.5),
 ('dark',.1,'open',.5,0),('dark',.6,'pop',.7,0),('dark',4.0,'open',.4,0),('dark',4.25,'pop',.7,0),
 ('back',.3,'pop',.4,0),('back',1.35,'open',.6,.2),('back',1.7,'find',.8,.2),
 ('blind',.15,'open',.6,0),('blind',1.0,'kick',.9,0),('blind',2.35,'pop',.7,-.3),('blind',3.3,'trap',.9,.3),('blind',4.3,'find',.8,0),

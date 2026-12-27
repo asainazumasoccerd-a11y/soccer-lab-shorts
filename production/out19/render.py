@@ -123,6 +123,11 @@ def build(samples, scale):
     co = np.array([[2.25 * r * math.cos(t), 2.25 * r * math.sin(t), 0] for r in rs for t in th])
     mt, k2 = flat("space", "#FFCF33", 1.05, "attr"); space = mesh("space", co, grid(6, 72, True), mt, np.repeat(av, 72))
     space.location = (*film.SPACE, .035)
+    # 冒頭の場面だけで使う: ボールを持つ子に見えている範囲（左右20度）と、タッチライン
+    n, q = 21, 10; ang = np.linspace(-20, 20, n); rr = np.linspace(1.2, 9.6, q)
+    co = np.array([[*(film.direction(a) * r), 0] for r in rr for a in ang]); al = np.array([(1 - .35 * (r - 1.2) / 8.4) * min(1, (20 - abs(a)) / 2) for r in rr for a in ang])
+    mt, k3 = flat("wedge", "#FFF1A8", 1.05, "attr"); wedge = mesh("wedge", co, grid(q, n), mt, al)
+    touch = mesh("touch", [(film.TOUCH - .1, -24, .012), (film.TOUCH + .1, -24, .012), (film.TOUCH + .1, 24, .012), (film.TOUCH - .1, 24, .012)], [(0, 1, 2, 3)], flat("touch", "#F3F2EA", .93)[0])
     # 練習用のコーン（オレンジに白い帯、丸い台座）
     prof = [(.52, 0), (.54, .05), (.50, .09), (.34, .10), (.255, .42), (.20, .62), (.12, .92), (.075, 1.02), (0, 1.05)]; marks = []
     pr = np.concatenate([np.linspace(a, b, 5)[:-1] for a, b in zip(prof, prof[1:])] + [np.array([prof[-1]])]); th = np.arange(48) / 48 * math.tau
@@ -136,7 +141,7 @@ def build(samples, scale):
         o = bpy.data.objects.new("mark", me); sc.collection.objects.link(o); marks.append(o)
     c = bpy.data.cameras.new("c"); c.sensor_fit = "VERTICAL"; c.sensor_height = 24; c.clip_end = 200
     co = bpy.data.objects.new("c", c); sc.collection.objects.link(co); sc.camera = co
-    return sc, co, cone, k1, space, k2, marks
+    return sc, co, cone, k1, space, k2, marks, wedge, k3, touch
 
 
 def show(m, on):
@@ -158,7 +163,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--frames")
     ap.add_argument("--scale", type=int, default=75); ap.add_argument("--samples", type=int, default=4)
     a = ap.parse_args()
-    sc, co, cone, k1, space, k2, marks = build(a.samples, a.scale)
+    sc, co, cone, k1, space, k2, marks, wedge, k3, touch = build(a.samples, a.scale)
     M, ball = {}, Ball(.33); os.makedirs(a.out, exist_ok=True)
     for f in [int(x) for x in a.frames.split(",")] if a.frames else range(film.N):
         t0 = time.time(); s = film.frame(f) if f >= 0 else film.thumb()      # -1 はサムネイル
@@ -175,6 +180,8 @@ def main():
         if s["cone"]:
             P = s["actors"][s["fan"]]; cone.rotation_euler = (0, 0, P["yaw"] + P["head_tw"]); cone.location = (*P["pos"][:2], .02); k1.default_value = .62 * s["cone"]
         space.hide_render = s["space"] < .01; k2.default_value = s["space"] * (.86 + .14 * math.sin(s["t"] * 7)); g = (.7 + .3 * s["space"]) * s.get("space_r", 1); space.location = (*s.get("space_at", film.SPACE), .035); space.scale = (g, g, 1)
+        q = s.get("wedge", 0); wedge.hide_render = q < .01; touch.hide_render = not s.get("touch")
+        if q >= .01: P = s["actors"]["hero"]; wedge.location = (*P["pos"][:2], .03); wedge.rotation_euler = (0, 0, RAD(180)); k3.default_value = .7 * q
         for i, o in enumerate(marks):
             o.hide_render = i >= len(s["marks"])
             if not o.hide_render: o.location = (*s["marks"][i], 0); q = 1.55 if tuple(s["marks"][i]) == film.CONE else .8; o.scale = (q, q, q)
