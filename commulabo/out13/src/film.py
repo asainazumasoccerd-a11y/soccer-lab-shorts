@@ -155,7 +155,7 @@ def frame(t):
     elif t<A6:    # 夜
         up=ss(T['n6']+1.95,T['n6']+2.5,t); nt=np.array(NT)*(1-up)+np.array([.98,.95,.92])*up
         if t<A5:
-            q=z(A4,A5,.10); o=drawbg('night',q*1.03); desk(o,540+(330-540)*q,1000+(1480-1000)*q,.72*q,(.46,.52,.74)); r(o,'e_phone',540+(700-540)*q,1000+(1700-1000)*q,.82*q,t,talk=talk(t,'e3')*.7,blink=blk(t,.1),tint=NT,glow=.55,rot=-1.5*ss(T['n4'],E['e3'],t),br=1.5); popin(o,chip('20:10',(40,52,92)),320,620,t,A4+.15,T['e3']-.2)
+            q=z(A4,A5,.10); o=drawbg('night',q*1.03); desk(o,540+(330-540)*q,1000+(1480-1000)*q,.72*q,(.47,.47,.54)); r(o,'e_phone',540+(700-540)*q,1000+(1700-1000)*q,.82*q,t,talk=talk(t,'e3')*.7,blink=blk(t,.1),tint=NT,glow=.55,rot=-1.5*ss(T['n4'],E['e3'],t),br=1.5); popin(o,chip('20:10',(40,52,92)),320,620,t,A4+.15,T['e3']-.2)
         else:
             q=z(A5,A6,.06); st=t>=T['n6']-.12; o=drawbg('night',1.2*q,cx=640,cy=1000,blur=3,tint=(1+.35*up,)*3); r(o,'e_fist' if st else 'e_phone',540,1900,.83*q,t,blink=blk(t,.5),tint=nt if st else NT,glow=0 if st else .55,pop=t-T['n6']+.12 if st else 9)
             for i,(w,a) in enumerate((('b_angry',(470,250,640)),('b_sigh',(290,240,640)),('b_base',(430,270,600)))):
