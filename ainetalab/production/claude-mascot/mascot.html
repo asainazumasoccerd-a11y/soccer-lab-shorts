@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8">
+<!-- オリジナルの星型マスコット「コーラルの星」。距離関数を自前のシェーダーで描く（外部画像・モデル・ライブラリなし）。
+     9本の太く丸い光芒のうち、横の2本が腕、下の2本が足。ポーズは POSES を書き換えて増やせる。 -->
+<canvas id="c"></canvas><script>
+const FS=`#version 300 es
+precision highp float; out vec4 o;
+uniform vec2 off; uniform float N; uniform vec2 LE,LH,RE,RH; uniform float zL,zR,eye,open,smile,tilt,stretch,finger; uniform vec2 gaze;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cone(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(r1,r2,h);}
+vec3 rt(vec3 p){float c=cos(tilt),s=sin(tilt);p.xy=mat2(c,-s,s,c)*p.xy;return p;}
+float ray(vec3 p,float a,float l,float r){vec2 d=vec2(cos(a),sin(a));return cone(p,vec3(d*.3,0),vec3(d*l,0),.21,r);}
+float body(vec3 p){
+ vec3 q=p/vec3(1.,.97,.8);float d=(length(q)-.655)*.82;float k=.13,s=stretch;
+ d=smin(d,ray(p,1.571,.98*s,.158),k);
+ d=smin(d,ray(p,.93,.96*s,.152),k); d=smin(d,ray(p,2.21,.96*s,.152),k);
+ d=smin(d,ray(p,-.56,.89*s,.145),k);d=smin(d,ray(p,3.70,.89*s,.145),k);
+ d=smin(d,cone(p,vec3(.24,-.45,.02),vec3(.34,-.93,.07),.20,.165),k);
+ d=smin(d,cone(p,vec3(-.24,-.45,.02),vec3(-.34,-.93,.07),.20,.165),k);
+ float l=min(cone(p,vec3(-.42,.10,.0),vec3(LE,zL*.6),.19,.145),cone(p,vec3(LE,zL*.6),vec3(LH,zL),.145,.15));
+ float r=min(cone(p,vec3(.42,.10,.0),vec3(RE,zR*.6),.19,.145),cone(p,vec3(RE,zR*.6),vec3(RH,zR),.145,.15));
+ if(finger>0.){vec2 v=normalize(LH-LE);l=smin(l,cone(p,vec3(LH,zL),vec3(LH+v*.25,zL+.02),.085,.068),.07);}
+ return smin(smin(d,l,.09),r,.09);}
+float eyes(vec3 p){p.x=abs(p.x);vec3 c=vec3(.225,.075,.475);vec3 r=vec3(.090,.116,.055)*vec3(eye,eye,1.);vec3 q=(p-c);float k=length(q/r);return (k-1.)*.05*min(k,1.5);}
+vec3 nb(vec3 p){vec2 e=vec2(.004,0);return normalize(vec3(body(p+e.xyy)-body(p-e.xyy),body(p+e.yxy)-body(p-e.yxy),body(p+e.yyx)-body(p-e.yyx)));}
+vec3 ne(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(eyes(p+e.xyy)-eyes(p-e.xyy),eyes(p+e.yxy)-eyes(p-e.yxy),eyes(p+e.yyx)-eyes(p-e.yyx)));}
+float face(vec3 p){return p.z>.2&&p.z<.57?smoothstep(.56,.36,length((p.xy-vec2(0,-.01))*vec2(.95,1.15))):0.;}
+// 口: x=唇線/口の中の濃さ, y=舌
+vec2 mouth(vec3 p){if(p.z<.25||p.z>.57)return vec2(0);vec2 q=(p.xy-vec2(0,-.125))/1.22;
+ vec2 e=q/vec2(.052,.068);float m=open*smoothstep(1.08,.92,length(e));float tg=open*smoothstep(1.,.8,length((q+vec2(0,.045))/vec2(.04,.035)));
+ float a=smile,rr=.085;vec2 c=q-vec2(0,.05);float L=abs(length(c)-rr)-.0135;float w=step(c.y,-.02)*1.;vec2 e1=vec2(abs(c.x),c.y)-vec2(sqrt(rr*rr-.0004),-.02);L=c.y<-.02?L:length(e1)-.0135;
+ m=max(m,a*smoothstep(.005,-.004,L));return vec2(m,tg);}
+const vec3 KEY=normalize(vec3(-.55,.85,.75));
+float ao(vec3 p,vec3 n){float a=0.,w=1.;for(int i=1;i<6;i++){float h=.05*float(i);a+=(h-body(p+n*h))*w;w*=.75;}return clamp(1.-1.5*a,0.,1.);}
+float sh(vec3 p){float r=1.,t=.06;for(int i=0;i<28;i++){float d=body(p+KEY*t);r=min(r,7.*d/t);t+=clamp(d,.02,.12);if(r<.01||t>2.2)break;}return clamp(r,0.,1.);}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+vec3 lit(vec3 p,vec3 n,vec3 v,float s,float a){
+ vec3 hemi=mix(lin(vec3(.80,.52,.45)),lin(vec3(.98,.95,.93)),n.y*.5+.5);
+ float w=clamp((dot(n,KEY)+.25)/1.25,0.,1.);
+ float f=pow(1.-clamp(dot(n,v),0.,1.),3.);
+ return hemi*.62*a+vec3(1.,.95,.88)*1.02*w*mix(.35,1.,s)+vec3(1.,.72,.55)*.42*f*a;}
+vec4 render(vec2 u){
+ vec3 ro=vec3(0,.12,7.5),rd=normalize(vec3(u*1.32,-0.)+vec3(0,-.02,0)-ro);
+ ro.xyz=rt(ro);rd=rt(rd);
+ const float F=.042;vec3 acc=vec3(0);float A=0.,t=5.8;bool in_=false;float s=1.,a=1.;
+ float jit=h3(vec3(u*913.,1.7))*.004;
+ for(int i=0;i<260;i++){vec3 p=ro+rd*t;float b=body(p),e=eyes(p);
+  if(e<.001){vec3 n=ne(p),R=reflect(rd,n);vec3 c=lin(vec3(.10,.065,.06))*(.6+.5*n.y);
+   vec2 g=p.xy-vec2(sign(p.x)*.225,.075)-gaze*.011;
+   float hl=smoothstep(.030,.023,length(g-vec2(-.028,.042)*eye))+.6*smoothstep(.013,.008,length(g-vec2(.022,-.034)*eye));
+   c+=vec3(1.)*hl+.12*pow(max(R.y,0.),2.);acc+=(1.-A)*c;A=1.;break;}
+  if(b>F){t+=max(min(b-F*.9,e),.0025);if(t>9.)break;continue;}
+  if(!in_){in_=true;t+=jit;vec3 n=nb(p);s=sh(p+n*.02);a=ao(p,n);}
+  vec3 n=nb(p);float fc=face(p);float len=F*mix(1.,.34,fc);float h=clamp(b/len,0.,1.);
+  float solid=step(b,.0015);
+  vec3 q=p-n*b;q+=vec3(.25,-.55,.1)*b*b*14.;                      // 毛先を少し下へ流す
+  float g=vn(q*95.)*.62+vn(q*190.)*.38;float clump=vn(q*17.);
+  float dens=smoothstep(h*.62+.10,h*.62+.34,g+.10*clump)*(1.-smoothstep(.82,1.,h));
+  dens=b>len?0.:max(dens*.5,solid);dens*=smoothstep(.0,.022,e+.004)>.35||b<.0015?1.:0.;
+  if(dens>.004){
+   vec3 base=mix(lin(vec3(.79,.40,.285)),lin(vec3(.905,.545,.415)),clamp(h*1.1+.25*(clump-.5)+.25*fc,0.,1.));
+   base=mix(base,lin(vec3(.95,.66,.54)),fc*.5);
+   vec2 bl=vec2(abs(p.x),p.y)-vec2(.365,-.085);if(p.z>.2&&p.z<.57)base=mix(base,lin(vec3(.93,.30,.27)),.62*smoothstep(.095,.02,length(bl*vec2(1.,1.25))));
+   vec2 m=mouth(p);base=mix(base,lin(vec3(.27,.07,.06)),m.x);base=mix(base,lin(vec3(.86,.36,.33)),m.y);
+   vec3 nn=normalize(n+.55*(vec3(vn(q*60.),vn(q*60.+7.),vn(q*60.+13.))-.5)*(1.-.75*fc));
+   float eo=smoothstep(-.02,.09,e);                                  // 目のまわりの影
+   vec3 c=base*lit(p,nn,-rd,s,a)*mix(.62,1.08,mix(h,1.,fc*.8))*mix(.7,1.,eo);
+   acc+=(1.-A)*dens*c;A+=(1.-A)*dens;}
+  if(A>.985||solid>.5)break;
+  t+=clamp(e*.6,.0007,.0034);}
+ return vec4(acc,A);}
+void main(){vec4 c=vec4(0);for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec2 u=(gl_FragCoord.xy+off+(vec2(x,y)-.5)*.5)/N*2.-1.;c+=render(u);}
+ c/=4.;vec3 k=c.rgb/max(c.a,1e-4);k=pow(clamp(k,0.,1.),vec3(1./2.2));o=vec4(k,c.a);}`;
+// 腕は 肘(E)・手(H) の位置。L は画面の左側
+const B={LE:[-.74,.10],LH:[-1.0,.03],RE:[.74,.10],RH:[1.0,.03],zL:.05,zR:.05,eye:1,open:0,smile:1,tilt:0,stretch:1,finger:0,gaze:[0,0]};
+const POSES={normal:{},
+ point:{LE:[-.74,.22],LH:[-.94,.46],zL:.12,finger:1,RE:[.74,.10],RH:[1.0,.03],tilt:.07,gaze:[-1,1]},
+ surprise:{LE:[-.76,.24],LH:[-.99,.50],RE:[.76,.24],RH:[.99,.50],eye:1.26,open:1,smile:0,stretch:1.07},
+ think:{RE:[.68,-.34],RH:[.22,-.30],zR:.62,LE:[-.74,.08],LH:[-.98,.0],tilt:-.10,gaze:[.8,1.2],smile:1},
+ wave:{RE:[.78,.24],RH:[1.02,.50],LE:[-.74,.08],LH:[-.98,.0],zR:.1,tilt:.08,eye:1.05}};
+function draw(name,N){const T=100,c=document.getElementById('c');c.width=c.height=T;
+ const g=c.getContext('webgl2',{preserveDrawingBuffer:true,premultipliedAlpha:false});if(!g)throw 'no webgl2';
+ const P=g.createProgram();for(const [k,s] of [[g.VERTEX_SHADER,`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`],[g.FRAGMENT_SHADER,FS]]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw g.getShaderInfoLog(h);g.attachShader(P,h)}
+ g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ const u=n=>g.getUniformLocation(P,n),v={...B,...POSES[name]};for(const k in v)Array.isArray(v[k])?g.uniform2f(u(k),...v[k]):g.uniform1f(u(k),v[k]);
+ g.uniform1f(u('N'),N);g.viewport(0,0,T,T);
+ const o=document.createElement('canvas');o.width=o.height=N;const x=o.getContext('2d'),px=new Uint8Array(T*T*4);
+ for(let j=0;j<N;j+=T)for(let i=0;i<N;i+=T){g.uniform2f(u('off'),i,j);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,T,T,g.RGBA,g.UNSIGNED_BYTE,px);
+  const m=x.createImageData(T,T);for(let r=0;r<T;r++)m.data.set(px.subarray(r*T*4,(r+1)*T*4),(T-1-r)*T*4);x.putImageData(m,i,N-j-T)}
+ return o.toDataURL('image/png')}
+</script>
