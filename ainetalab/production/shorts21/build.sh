@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# AIネタラボ Shorts #18 を最初から作り直す。必要: python3 + Pillow + numpy、ffmpeg、node + playwright(Chromium)
-# 使い方: ainetalab/production/shorts18/build.sh [voicevox_dir] [work_dir]
+# AIネタラボ Shorts #21 を最初から作り直す。必要: python3 + Pillow + numpy、ffmpeg、node + playwright(Chromium)
+# 使い方: ainetalab/production/shorts21/build.sh [voicevox_dir] [work_dir]
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
-VV="${1:-$HOME/.cache/ainetalab/voicevox}"; WORK="${2:-$ROOT/.work/shorts18}"; OUT="$ROOT/out18"
-THUMB_T=5.8   # サムネイルにする実フレームの時刻
+VV="${1:-$HOME/.cache/ainetalab/voicevox}"; WORK="${2:-$ROOT/.work/shorts21}"; OUT="$ROOT/out21"
+THUMB_T=23.4   # サムネイルにする実フレームの時刻
 mkdir -p "$WORK"/{fonts,char,bg} "$OUT"; WORK="$(cd "$WORK" && pwd)"
 "$ROOT/production/setup_voicevox.sh" "$VV"
 cp "$VV"/fonts/*.otf "$WORK/fonts/"; cp "$ROOT"/assets-v2/bg/*.jpg "$WORK/bg/"; cp "$HERE/stage.html" "$WORK/"
@@ -18,9 +18,8 @@ for n in "normal point surprise think wave".split():  # 体の中心 x=800、頭
     Image.open(f"{sys.argv[1]}/jolly/{n}.png").convert("RGBA").crop((50, 85, 1550, 1512)).resize((444, 422), Image.LANCZOS).save(f"{sys.argv[1]}/char/{n}.png")
 P
 wait $A
-node render.js "$WORK" --check & A=$!
-node render.js "$WORK" & B=$!
-wait $A; wait $B
-MP4="$OUT/ainetalab-muse-only-shorts.mp4"
+node render.js "$WORK" --check
+node render.js "$WORK"
+MP4="$OUT/ainetalab-price-watch-shorts.mp4"
 python3 mix.py "$WORK" "$MP4"
 ffmpeg -y -loglevel error -ss "$THUMB_T" -i "$MP4" -frames:v 1 "$OUT/thumbnail.png"
