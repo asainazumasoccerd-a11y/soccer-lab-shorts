@@ -127,7 +127,7 @@ class Overlay:
                 x, y = to(s["actors"][n]["pos"]); q = seen.get(n, 0); d = math.hypot(x, y)
                 if d > R - 26: x, y = x * (R - 26) / d, y * (R - 26) / d
                 if q < 1:                                                # まだ見ていない相手
-                    r = 22 + 5 * math.sin(t * 9); c.drawCircle(x, y, r, paint("#8894A8", 1 - q)); self.text(c, "?", x, y, 34, "#1B2740", 1 - q, align=.5)
+                    r = 27 + 5 * math.sin(t * 9); c.drawCircle(x, y, r, paint("#E8968A", 1 - q)); self.text(c, "?", x, y, 34, "#1B2740", 1 - q, align=.5)
                 if q > 0:
                     c.drawCircle(x, y, 25 * q, paint(WHITE)); c.drawCircle(x, y, 20 * q, paint(cl))
         b = to(s["ball"]); d = math.hypot(*b)
@@ -146,7 +146,7 @@ class Overlay:
             if k: self.text(c, "!", x - 60, y - 6 - 20 * k, 150 * k + 1, RED, align=.5, stroke=(WHITE, 18))
         if n == "dark":
             x, y, _ = P((*s["ball"], .33)); k = smooth((t - .1) / .5)
-            if t > 5.0: x, y = [q + (u - q) * smooth((t - 5.0) / .3) for q, u in zip(P((*film._d_ball(5.0), .33))[:2], (W / 2, 1150))]
+            if t > 5.0: x, y = [q + (u - q) * smooth((t - 5.0) / .3) for q, u in zip(P((*film._d_ball(5.0), .33))[:2], (W / 2, 960))]
             size = 1500 - 1190 * k + 330 * smooth((t - 4.85) / .35)
             self.dark(c, x, y, size, size * 1.05, .93 * k)
             r = P((*(s["ball"] + [.33, 0]), .33))[0] - P((*s["ball"], .33))[0]
