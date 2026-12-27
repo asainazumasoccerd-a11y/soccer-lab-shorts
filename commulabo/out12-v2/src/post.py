@@ -83,7 +83,7 @@ def captions(F,t):
             if u<=0: continue
             paste(F,im,y,min(1,u*2.2)*out,.86+.14*ease(u),14*(1-min(1,u)))
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VG=(1-.09*np.clip(((xx/W-.5)**2*1.7+(yy/H-.5)**2*1.7)-.18,0,1)/.5)[...,None]
-GR=[np.random.default_rng(i).normal(size=(H//1,W//1,1)).astype(np.float32)*2.0 for i in range(4)]
+GR=[np.random.default_rng(i).normal(size=(H//1,W//1,1)).astype(np.float32)*.7 for i in range(4)]
 FADE=[(T['n1']-.28,.42,.38,(250,252,255)),(E['k2']+.42,.10,.32,(14,18,44)),(T['n10']-.40,.12,.30,(14,18,44)),(T['n11']-.50,.10,.22,(250,240,226))]   # 時刻, 前, 後, 色
 def finish(a,t,fi,cap=True):
     x=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); b=cv2.GaussianBlur(x,(0,0),1.5); x=x+(x-b)*.45
@@ -104,7 +104,14 @@ def interp(n,fr,step,K,scr):
     src=sorted((fr/n).glob('?????.png')); assert len(src)==K,(n,len(src),K); f0=int(src[0].stem); o=scr/n
     if step==1: return {f0+i:p for i,p in enumerate(src)}
     if len(list(o.glob('*.png')))!=K*step:
-        o.mkdir(parents=True,exist_ok=True); r=next(TOOLS.glob('rife/rife-ncnn-vulkan*/rife-ncnn-vulkan')); subprocess.run([str(r),'-g','-1','-j','2:4:2','-m',str(r.parent/'rife-v4.6'),'-n',str(K*step),'-i',str(fr/n),'-o',str(o),'-f','%05d.png'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        o.mkdir(parents=True,exist_ok=True); pad=scr/(n+'_in'); pad.mkdir(exist_ok=True)
+        for p in src:   # 幅が半端だと補間コマが斜めにずれるので、32の倍数に広げてから渡し、あとで切り戻す
+            m=cv2.imread(str(p)); h,w=m.shape[:2]; cv2.imwrite(str(pad/p.name),cv2.copyMakeBorder(m,0,-h%32,0,-w%32,cv2.BORDER_REPLICATE),[cv2.IMWRITE_PNG_COMPRESSION,1])
+        r=next(TOOLS.glob('rife/rife-ncnn-vulkan*/rife-ncnn-vulkan')); subprocess.run([str(r),'-g','-1','-j','2:4:2','-m',str(r.parent/'rife-v4.6'),'-n',str(K*step),'-i',str(pad),'-o',str(o),'-f','%05d.png'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        for i,p in enumerate(sorted(o.glob('*.png'))):
+            m=cv2.imread(str(p))[:h,:w]; cv2.imwrite(str(p),m,[cv2.IMWRITE_PNG_COMPRESSION,1])
+            if i%step and i//step+1<K:   # 補間コマが前後の絵から大きく外れていたら止める
+                A,B=(cv2.imread(str(src[i//step+j])).astype(np.float32) for j in(0,1)); e=np.abs(m-(A+B)/2).mean(); assert e<4+np.abs(A-B).mean(),(n,i,e)
     r=sorted(o.glob('*.png')); return {f0+i:(src[i//step] if i%step==0 else r[i]) for i in range(K*step)}
 if __name__=='__main__':
     a=argparse.ArgumentParser(); a.add_argument('--fr',default=str(WORK/'fr')); a.add_argument('--out',default=str(R/'shorts.mp4')); a.add_argument('--shot',nargs='*'); a.add_argument('--norife',action='store_true'); a=a.parse_args(); fr=Path(a.fr); scr=Path(str(fr)+'_mid'); scr.mkdir(exist_ok=True); M=[]
@@ -117,4 +124,6 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4) as ex: parts=list(ex.map(chunk,J))
     (scr/'l.txt').write_text(''.join(f"file '{p}'\n" for p in parts)); ss=M[0][0]/30; mix=WORK/'mix.wav'
     m=subprocess.run(['ffmpeg','-hide_banner','-i',str(mix),'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr; I=float([x for x in m.splitlines() if x.strip().startswith('I:')][-1].split()[1]); g=-14-I
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(scr/'l.txt'),'-ss',str(ss),'-i',str(mix),'-c:v','copy','-af',f'volume={g:.2f}dB,alimiter=limit=0.80:level=false,aresample=48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',a.out],check=True); print('OK',a.out,len(M)/30,'s gain',g)
+    V=['-c:v','libx264','-preset','slow','-b:v','9M','-maxrate','16M','-bufsize','24M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-passlogfile',str(scr/'x264')]; C=['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(scr/'l.txt')]   # 2パスで約85MB（GitHubの1ファイル100MB未満）
+    subprocess.run(C+V+['-pass','1','-an','-f','null','-'],check=True)
+    subprocess.run(C+['-ss',str(ss),'-i',str(mix),*V,'-pass','2','-af',f'volume={g:.2f}dB,alimiter=limit=0.80:level=false,aresample=48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',a.out],check=True); print('OK',a.out,len(M)/30,'s gain',g)
