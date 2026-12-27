@@ -48,7 +48,7 @@ def A3(R,t):
     dn=ss(u,tk+.5,tk+1.3); shv=.015*math.sin(t*42)*(1-dn); b=blink(u,1.1,2.6)
     C['mogo'].pose(loc=R.P['mogo'],rz=pi,tilt=shv,sq=.03+.15*dn+.02*o,nod=.05+.20*dn,eyes=1.08,pupil=mix(.42,.66,dn),gaze=(mix(.35*math.sin(u*2.2),0,dn),-.55*dn),brow=(.7-.6*dn,.9),mouth='wavy' if dn<.5 else 'frown',mw=.8,open=o*.55,arms=((.05,1.1),(.05,1.1)),ant=(shv*3,.25*dn),lid=max(.25*dn,b),lidlo=b)
     if not hasattr(R,'cap'): R.cap=snowcap(C['mogo'])
-    q=clamp(fal,0,.5); R.cap.location=(0,-1.8*q,-4.8*q*q); R.cap.rotation_euler=(q*1.2,0,0); R.cap.hide_render=fal>.5
+    q=clamp(fal,0,.5)+.35*clamp(fal-.5,0,.3); R.cap.location=(0,-1.8*q,-4.8*q*q); R.cap.rotation_euler=(q*1.2,0,0)   # 机に落ちて、暗転まで残る
     x=ss(u,0,t1-t0); CAM((mix(.62,.35,x),mix(1.2,.95,x),2.1),(mix(-.05,-.02,x),-2.75,1.62),mix(25,27,x),focus=(0,-1.9,1.5),f=2.4)
 def A5(R,t):
     t0,t1=SH['A5']; u=t-t0; C=R.C; m=T['m5']-t0; o=talk(t,'m5'); cd=clamp(1-(u-m+.55)/.9) if u>m-.55 else ss(u,.0,.45); R.cold(.85*cd)
