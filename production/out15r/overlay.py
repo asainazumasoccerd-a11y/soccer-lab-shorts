@@ -187,7 +187,7 @@ class Overlay:
             x, y, _ = head("gk"); self.tag(c, "キーパー", x, y - 46, "#A87E0C", pop(t, .3), 42, tail="down")
             if t > 1.0:
                 x, y, r = self.feet(cam, s); self.pointer(c, x, y, r + 34, RED, t, 1.0); self.tag(c, "両足とも ラインの前", x + 60, y + r + 118, RED, pop(t, 1.35), 46, tail="up")
-            self.top(c, s, pop(t, .5), bad=t > 1.0)
+            self.top(c, s, pop(t, .95), Y=1330, bad=t > 1.0)
         if n == "eye":
             self.dark(c, W / 2, 960, 1500 - 820 * smooth(t / .4), 1900 - 960 * smooth(t / .4), .9 * smooth(t / .4), .55)
             self.tag(c, "キーパーの目線", 235, 470, "#A87E0C", pop(t, .12), 46)

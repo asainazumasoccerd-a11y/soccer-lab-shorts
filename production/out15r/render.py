@@ -47,7 +47,7 @@ def build(samples, scale):
     r.image_settings.file_format = "PNG"; r.image_settings.compression = 5
     sc.view_settings.view_transform = "Standard"
     ev = sc.eevee; ev.taa_render_samples = samples; ev.use_raytracing = False; ev.shadow_ray_count, ev.shadow_step_count = 1, 4
-    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.probe_resolution = "128"    # 背景は単色なので低くてよい（描画が約1割速い）
     bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = lin("#F1EEE6"); bg.inputs[1].default_value = .62
     nt = w.node_tree; sky = nt.nodes.new("ShaderNodeBackground"); sky.inputs[0].default_value = lin("#EFECE4")      # 見た目の空は、遠景のかすみと同じ色
     lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader")
