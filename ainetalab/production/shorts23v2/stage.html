@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8">
 <!-- Shorts #23 の全画面。seek(t) で任意の時刻の1コマになる。年表(#rail)は 1年=一定の幅で、カメラが右へ進む。
-     当時の映像・写真・ロゴは使わず、画面はすべて説明用の図解（イメージ） -->
+     v2: 実物の資料は CLIPS（clips.js）の時間だけ、場面カードの上に「切り抜き」として重ねる。図解は v1 と同じ -->
 <style>
 @font-face{font-family:NJ;font-weight:500;src:url(fonts/NotoSansJP-Medium.otf)}
 @font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
@@ -27,13 +27,17 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--n);font-family:
 .t{white-space:nowrap;line-height:1.3}
 .bub{border-radius:36px;padding:20px 34px 25px;font-size:52px;line-height:1.35;white-space:nowrap}
 .pill{border-radius:99px;padding:3px 24px 8px;font-size:40px;font-weight:900;white-space:nowrap;line-height:1.35}
+#clips .cp{position:absolute;left:60px;top:700px;width:860px;height:820px;border-radius:34px;background:#0B132B;border:5px solid var(--y);overflow:hidden;box-shadow:0 14px 34px #000b}
+.cp .md{position:absolute;left:0;top:0;width:850px;height:674px;overflow:hidden;background:#fff}.cp .md img{position:absolute;left:0;top:0;transform-origin:0 0}
+.cp .bd{position:absolute;left:0;top:0;background:var(--y);font-size:34px;font-weight:900;padding:3px 22px 8px;border-radius:0 0 22px 0;line-height:1.3}
+.cp .cr{position:absolute;left:28px;top:686px;color:#fff;font-size:42px;font-weight:900;line-height:1.3;white-space:nowrap}.cp .nt{position:absolute;left:28px;top:746px;color:#C9D2E6;font-size:31px;line-height:1.35;white-space:nowrap}
 mark{background:var(--y);color:inherit;border-radius:8px;padding:0 5px;margin:0 -5px}
 </style><body>
 <div id="bgs"></div><div class="dim"></div>
-<div id="tag"><b>AIの遍歴 第1回</b>　会話・画面はイメージ</div>
+<div id="tag"><b>AIの遍歴 第1回</b>　<span id="tg">会話・画面はイメージ</span></div>
 <div id="yr" class="ol"></div><svg id="rail" width="1080" height="700"></svg><div id="rail2"></div>
-<div id="heads"></div><div id="scs"></div><div id="chars"></div><div id="subs"></div>
-<script>
+<div id="heads"></div><div id="scs"></div><div id="clips"></div><div id="chars"></div><div id="subs"></div>
+<script src="clips.js"></script><script>
 const $=q=>document.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,p)=>a+(b-a)*p;
 const el=(p,h)=>{p.insertAdjacentHTML('beforeend',h);return p.lastElementChild};
 const at=(x,y,w,h)=>`left:${x}px;top:${y}px;`+(w?`width:${w}px;`:'')+(h?`height:${h}px;`:'');
@@ -92,7 +96,9 @@ window.init=TL=>{
  window.SN=SC.map((h,i)=>{const n=el($('#scs'),`<div class="sc">${h}</div>`);return{a:B[i],b:B[i+1],n,p:$$('[data-t]',n).map(q=>({n:q,a:+q.dataset.t,o:+(q.dataset.o??999)}))}});
  // Transformer の語 [語, 列での中心x, 五角形での中心x,y]
  window.TK=[['猫が',150,200,430,190],['魚を',290,320,730,330],['見つけて',430,440,640,610],['それを',575,560,220,610],['食べた',715,680,130,330]].map(k=>({k,n:el($('#tks'),`<div class="t" style="font-size:62px;font-weight:900;border-radius:24px;padding:6px 26px 14px;transform-origin:50% 50%">${k[0]}</div>`)}));
- // ---- キャラ（右上の余白。年表・図・字幕に重ねない）
+  // ---- 実物の切り抜き
+  window.CP=CLIPS(G,B,cs).map(c=>({...c,n:el($('#clips'),`<div class="cp"><div class="md">${c.src.map(s=>`<img src="media/${s}">`).join('')}</div><div class="bd">実物</div><div class="cr">${c.credit}</div><div class="nt">${c.note}</div></div>`)}));
+  // ---- キャラ（右上の余白。年表・図・字幕に重ねない）
  const Q=[[-1,'normal'],[X60,'surprise'],[B[1],'point'],[G.ppl,'surprise'],[B[2],'normal'],[G.win,'surprise'],[B[3],'think'],[NET,'point'],[B[4],'wave'],[CH,'point'],[G.p1,'surprise'],[B[5],'think'],[STK,'wave']];
  window.CHR=Q.map((q,i)=>({a:q[0],b:Q[i+1]?.[0]??99,f:q[1]=='point'?-1:1,n:el($('#chars'),`<img class="ch" src="char/${q[1]}.png">`)}));
  // ---- 字幕
@@ -120,6 +126,11 @@ window.seek=t=>{
  // 場面: 右から入り、左へ抜ける（年表と同じ向き）
  SN.forEach((x,i)=>{if(!show(x.n,t>=x.a-.001&&t<x.b))return;const p=x.a<0?1:eo(P(t,x.a,.4)),q=P(t,x.b-.18,.18);x.n.style.transform=`translateX(${(1-p)*260-q*q*200}px)`;x.n.style.opacity=Math.min(P(t,x.a,.25),1-q);
   for(const e of x.p){if(!show(e.n,t>=e.a&&t<e.o))continue;const r=e.a<0?1:P(t,e.a,.28);e.n.style.opacity=cl(r*1.6);e.n.style.transform=`scale(${.86+.14*bk(r)})`}});
+ // 実物の切り抜き: 場面の頭から出るものは場面と一緒に右から、途中のものはその場で開く。cut=次の切り抜きへ直接つなぐ
+ let lv=0;for(const c of CP){if(!show(c.n,t>=c.a&&t<c.b))continue;lv=1;const p=eo(P(t,c.a,.3)),q=c.cut?0:P(t,c.b-.18,.18),s=B.some(b=>Math.abs(b-c.a)<.01);c.n.style.opacity=Math.min(P(t,c.a,s?.25:.15),1-q);c.n.style.transform=s?`translateX(${(1-p)*260}px)`:`scale(${.9+.1*p})`;
+  const im=$$('img',c.n),k=c.fps?Math.min(im.length-1,Math.floor((t-c.a)*c.fps)):0,z=io(P(t,c.a+.2,c.b-c.a-.4)),v=[0,1,2].map(i=>mix(c.from[i],c.to[i],z));
+  im.forEach((e,i)=>{if(show(e,i==k))e.style.transform=`scale(${850/v[2]}) translate(${-v[0]}px,${-v[1]}px)`})}
+ $('#tg').textContent=lv?'実物の資料を引用':'会話・画面はイメージ';
  const on=i=>t>=B[i]&&t<B[i+1];
  if(on(0))$('#n60').textContent=Math.round(60*eo(P(t,G.X60+.1,1.6)))+'年';
  if(on(1)){const s1='＞ 母とけんかしました',s2=['お母さんと、','けんかしたのですね。'],ty=(s,a,d)=>s.slice(0,Math.round(s.length*P(t,a,d)));$('#l1').textContent=ty(s1,G.type[0],1.3);
@@ -144,5 +155,6 @@ window.check=t=>{const o=[],R=e=>e.getBoundingClientRect(),vis=e=>e.offsetParent
  for(const n of ND){const b=n.children[1];if(n.style.display!='none'&&+b.style.opacity>.3){if(t>B[5]-.2&&t<B[5]+.9)continue;const r=document.createRange();r.selectNodeContents(b);const q=r.getBoundingClientRect();if(still&&(q.right>922||q.left<48))o.push('年ラベル セーフ '+name(b));if(still&&hit(q,hr)&&t>B[1])o.push('年ラベル×見出し '+name(h)+name(b));if(hit(q,c))o.push('年ラベル×キャラ')}}
  if(s){const q=R(s);if(q.right>922||q.left<58||q.bottom>1670)o.push('字幕 セーフ '+name(s));if(hit(q,c))o.push('字幕×キャラ');if(still&&q.top<1520)o.push('字幕×図 '+name(s))}
  if(still)for(const e of $$('.t,.bub,.pill,.tx,.blk',sc)){if(!vis(e))continue;const r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();if(!q.width)continue;if(q.right>922||q.left<52||q.bottom>1524)o.push('図の文字 はみ出し '+name(e))}
+ for(const c of CP)if(c.n.style.display!='none'&&t>c.a+.35&&t<c.b-.2)for(const e of $$('.cr,.nt',c.n)){const q=document.createRange();q.selectNodeContents(e);const k=q.getBoundingClientRect();if(k.right>905||k.bottom>1512)o.push('出典 はみ出し '+name(e))}
  return o};
 </script>
