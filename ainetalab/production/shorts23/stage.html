@@ -1,0 +1,148 @@
+<!doctype html><meta charset="utf-8">
+<!-- Shorts #23 の全画面。seek(t) で任意の時刻の1コマになる。年表(#rail)は 1年=一定の幅で、カメラが右へ進む。
+     当時の映像・写真・ロゴは使わず、画面はすべて説明用の図解（イメージ） -->
+<style>
+@font-face{font-family:NJ;font-weight:500;src:url(fonts/NotoSansJP-Medium.otf)}
+@font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
+@font-face{font-family:NJ;font-weight:900;src:url(fonts/NotoSansJP-Black.otf)}
+:root{--n:#0B132B;--y:#FFE600;--e:#00D1B2;--c:#FF5A5F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--n);font-family:NJ;font-weight:700;color:var(--n);position:relative}
+.bg{position:absolute;inset:0;overflow:hidden}.bg img{position:absolute;left:0;top:0;transform-origin:0 0}
+.dim{position:absolute;inset:0;background:linear-gradient(#0B132Bd0,#0B132Ba8 36%,#0B132B66 60%,#0B132Ba0)}
+#tag{position:absolute;left:60px;top:254px;font-size:26px;color:#fff;background:#0B132Bd9;border-radius:9px;padding:1px 14px 3px;line-height:34px;white-space:nowrap}#tag b{color:var(--y)}
+.ol{-webkit-text-stroke:14px var(--n);paint-order:stroke fill;font-weight:900;white-space:nowrap;line-height:1}
+#yr{position:absolute;left:56px;top:300px;font-size:172px;color:var(--y);letter-spacing:-4px;font-feature-settings:"tnum"}
+.h{position:absolute;left:60px;color:#fff;transform-origin:0 50%}
+.ch{position:absolute;left:706px;top:249px;height:211px;transform-origin:50% 95%}
+.sub{position:absolute;left:490px;top:1594px;white-space:nowrap;font-weight:900;color:#fff;line-height:1.3;background:#0B132Bee;border:3px solid #3A506B;border-radius:22px;padding:8px 32px 12px}
+#rail{position:absolute;left:0;top:0;width:1080px;height:700px}
+#rail .nd{position:absolute;top:610px;width:0;height:0}
+#rail .nd i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:6px solid #fff;background:var(--n)}
+#rail .nd b{position:absolute;left:-80px;width:160px;text-align:center;font-size:36px;line-height:36px;color:#fff;font-weight:900;top:24px;-webkit-text-stroke:8px var(--n);paint-order:stroke fill}
+#now{position:absolute;top:610px;width:0;height:0}#now i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--y);box-shadow:0 0 0 9px #FFE60055,0 0 34px 8px #FFE60088}
+.sc{position:absolute;left:60px;top:700px;width:860px;height:820px}
+.sc *{position:absolute}.sc span,.sc mark,.sc svg *{position:static}
+.card{inset:0;border-radius:34px;background:#fff;box-shadow:0 14px 34px #0009;overflow:hidden}
+.t{white-space:nowrap;line-height:1.3}
+.bub{border-radius:36px;padding:20px 34px 25px;font-size:52px;line-height:1.35;white-space:nowrap}
+.pill{border-radius:99px;padding:3px 24px 8px;font-size:40px;font-weight:900;white-space:nowrap;line-height:1.35}
+mark{background:var(--y);color:inherit;border-radius:8px;padding:0 5px;margin:0 -5px}
+</style><body>
+<div id="bgs"></div><div class="dim"></div>
+<div id="tag"><b>AIの遍歴 第1回</b>　会話・画面はイメージ</div>
+<div id="yr" class="ol"></div><svg id="rail" width="1080" height="700"></svg><div id="rail2"></div>
+<div id="heads"></div><div id="scs"></div><div id="chars"></div><div id="subs"></div>
+<script>
+const $=q=>document.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,p)=>a+(b-a)*p;
+const el=(p,h)=>{p.insertAdjacentHTML('beforeend',h);return p.lastElementChild};
+const at=(x,y,w,h)=>`left:${x}px;top:${y}px;`+(w?`width:${w}px;`:'')+(h?`height:${h}px;`:'');
+const man=(c,s=1)=>`<svg width="${120*s}" height="${130*s}" viewBox="0 0 120 130"><circle cx="60" cy="36" r="32" fill="${c}"/><path d="M4 130c0-40 22-56 56-56s56 16 56 56z" fill="${c}"/></svg>`;
+let T={},DUR,CAM,G;
+const YR=[1966,2011,2017,2022];
+window.init=TL=>{
+ const C=TL.chunks,cs=(s,c=0)=>C.find(x=>x.sent==s&&x.chunk==c).start,ce=s=>C.filter(x=>x.sent==s).at(-1).end;DUR=TL.duration;
+ const B=[-1,cs(2)-.45,cs(4)-.6,cs(5)-.6,cs(7)-.6,cs(9)-.55,99],X60=cs(1)-.1,CH=cs(8)-.15,STK=cs(9,2)-.1,NET=cs(6,2)-.1,LNK=cs(6,3)+.1;
+ G={B,X60,CH,STK,NET,LNK,p5:cs(8,1),p1:cs(8,3),type:[cs(3)-.05,cs(3,2)],ppl:cs(3,3),win:cs(4,5)+.1,quiz:cs(4,2)-.05,cross:cs(9,1)+.55,cs,ce};
+ T={ding:[cs(1,1)+.6,cs(3,2)+1,G.win,LNK,cs(7,2)+.2,G.p1+.8,cs(9,3)+.4],blip:[...B.slice(1,6),X60,G.ppl,G.ppl+.25,G.ppl+.5,G.quiz,NET,G.p5,G.cross,STK,STK+.3,STK+.6,STK+.9]};
+ // ---- 年表カメラ [時刻, 中心の年, 1年の幅px, 中心の年を置くx, 移動にかける秒]
+ CAM=[[-9,1966,13.8,102,1],[B[1]-.1,1966,64,300,.8],[B[2]-.15,2011,64,300,1.35],[B[3]-.1,2017,64,300,.9],[B[4]-.1,2022,64,300,.9],[B[5],1966,13.8,102,.9]];
+ $('#rail').innerHTML='<g id="tk"></g><rect id="r0" y="604" height="12" rx="6" fill="#ffffff66"/><rect id="r1" y="604" height="12" rx="6" fill="#FFE600"/>';
+ for(let y=1956;y<=2040;y++)$('#tk').insertAdjacentHTML('beforeend',`<rect data-y="${y}" y="${y%10?590:582}" width="4" height="${y%10?40:56}" fill="#ffffff${y%10?'55':'99'}"/>`);
+ $('#rail2').id='rail';window.R2=$$('#rail')[1];window.ND=YR.map((y,i)=>el(R2,`<div class="nd"><i></i><b>${y}</b></div>`));window.NOW=el(R2,'<div id="now"><i></i></div>');
+ // ---- 見出し [時刻, 文, 色, 大きさ, y]
+ const H=[[-1,'この会話、<br>当たり前じゃない','#fff',76,330],[X60,'AI会話、','#fff',150,350],[B[1],'会話AIの始まり','#fff'],[cs(3)-.05,'ELIZA（イライザ）','#fff'],[G.ppl,'本気で相談する人も','#fff'],[B[2],'Siriがスマホに','#fff'],[G.quiz,'Watsonがクイズで勝利','#fff'],[B[3],'会話AIの転機','#fff'],[cs(6)-.05,'Transformer','#fff'],[NET,'言葉の関係をまとめて読む','#fff'],[B[4],'ChatGPTが公開','#fff'],[CH,'5日で100万人','#fff'],[cs(8,2)-.05,'2ヶ月で月1億人（推計）','#fff'],[B[5],'突然の進化？','#fff'],[STK,'60年分の積み重ね','var(--y)']];
+ window.HD=H.map((h,i)=>({a:h[0],b:H[i+1]?.[0]??99,n:el($('#heads'),`<div class="h ol" style="color:${h[2]};font-size:${h[3]??60}px;top:${h[4]??490}px;line-height:1.25;margin-top:-6px">${h[1]}</div>`)}));
+ // ---- 場面。data-t=出る時刻 data-o=消える時刻
+ const SC=[
+ // 1a 自然な会話 → 1b 60年
+ `<div data-t="-1" data-o="${X60}" style="inset:0"><div class="card" style="background:#F3F5F9"><div class="t" style="left:0;right:0;top:0;height:104px;background:#fff;border-bottom:3px solid #dde1ea;text-align:center;font-size:46px;font-weight:900;line-height:98px">AIとの会話</div>
+  <div class="bub" data-t="-1" style="right:36px;top:142px;background:var(--n);color:#fff">週末、どこ行こう？</div>
+  <div class="bub" data-t=".55" style="left:36px;top:284px;background:#fff;box-shadow:0 3px 12px #0B132B22">のんびりしたいなら、<br>海辺の散歩はどうですか？</div>
+  <div class="bub" data-t="${cs(0,1)+.2}" style="right:36px;top:496px;background:var(--n);color:#fff">いいね、近場で！</div>
+  <div class="bub" data-t="${cs(0,1)+.9}" style="left:36px;top:638px;background:#fff;box-shadow:0 3px 12px #0B132B22">では、候補を3つ出します。</div></div></div>
+  <div data-t="${X60}" style="inset:0"><div id="n60" class="ol tx" style="left:-4px;top:70px;font-size:412px;color:var(--y);letter-spacing:-18px;-webkit-text-stroke-width:26px"></div><div class="ol tx" style="right:4px;top:560px;font-size:190px;color:#fff;-webkit-text-stroke-width:22px">の進化</div></div>`,
+ // 2 ELIZA: 端末と紙
+ `<div id="pap" style="${at(95,0,670,640)}background:#FBF6E6;border-radius:10px 10px 0 0;box-shadow:0 10px 26px #0008"><div class="t" id="l1" style="left:36px;top:34px;font-size:50px;color:#5a5140"></div><div class="t" id="l2" style="left:36px;top:142px;font-size:54px;font-weight:900;color:#23201a;line-height:1.5"></div>
+   <div class="pill" data-t="${cs(3,2)+1}" style="left:36px;top:352px;background:var(--c);color:#fff;font-size:46px">言い換えて返すだけ</div></div>
+  <div style="${at(20,470,820,350)}border-radius:44px 44px 30px 30px;background:linear-gradient(#CDBE9B,#A8966E);box-shadow:0 14px 34px #000a,inset 0 4px 0 #EADFC2"><div style="${at(50,-26,720,52)}border-radius:26px;background:linear-gradient(#5b5548,#2b2821)"></div><div class="t" style="left:0;right:0;top:36px;text-align:center;font-size:34px;font-weight:900;letter-spacing:10px;color:#4b4230">ELIZA　1966</div>${[0,1,2,3].map(r=>[...Array(11-(r%2)).keys()].map(k=>`<div class="key" style="${at(48+r%2*33+k*67,100+r*58,50,46)}border-radius:23px;background:#38332a;box-shadow:0 5px 0 #1c1914"></div>`).join('')).join('')}</div>
+  ${[['聞いてほしい',10,'#F28B50'],['実は…',330,'#00B89C'],['もっと話したい',560,'#4F7BE0']].map((p,i)=>`<div data-t="${G.ppl+.25*i}" style="${at(p[1],560,290,260)}"><div class="bub tx" style="${i==2?'right:0':'left:0'};top:0;font-size:38px;padding:9px 20px 14px;background:#fff;box-shadow:0 6px 16px #0007;border-radius:26px">${p[0]}</div><div style="${at(i==2?150:i?20:60,92)}">${man(p[2],1.25)}</div></div>`).join('')}`,
+ // 3 スマホ / クイズ番組
+ `<div style="${at(0,0,415,820)}"><div class="card" style="background:#E9EEF8"></div><div class="t" style="left:0;right:0;top:14px;text-align:center;font-size:70px;font-weight:900">Siri</div>
+   <div style="${at(62,124,291,650)}border-radius:46px;background:#101114;box-shadow:0 0 0 5px #8d8f95,0 14px 24px #0006"><div style="inset:58px 12px 74px;background:linear-gradient(#25304f,#0d1226);border-radius:8px;overflow:hidden">
+    <div class="bub" data-t="${cs(4,1)}" style="right:10px;top:28px;font-size:32px;padding:8px 16px 12px;border-radius:20px;background:#4F7BE0;color:#fff">明日の天気は？</div><div class="bub" data-t="${cs(4,1)+.55}" style="left:10px;top:120px;font-size:32px;padding:8px 16px 12px;border-radius:20px;background:#fff">晴れの予報です</div>
+    <svg id="wav" width="267" height="150" style="left:0;top:330px"></svg></div><div style="${at(118,590,54,54)}border-radius:50%;border:4px solid #55585f"></div><div style="${at(110,28,70,8)}border-radius:4px;background:#44474e"></div></div></div>
+  <div id="qz" style="${at(445,0,415,820)}"><div class="card" style="background:linear-gradient(#1B2A66,#0B132B)"></div><div class="t" style="left:0;right:0;top:14px;text-align:center;font-size:70px;font-weight:900;color:#fff">Watson</div>
+   <div style="${at(48,130,319,140)}border-radius:16px;background:#2F4FC4;border:6px solid #8FA6FF"></div><div class="t" style="left:0;right:0;top:158px;text-align:center;font-size:62px;font-weight:900;color:#fff">クイズ番組</div>
+   ${[0,1,2].map(i=>`<div class="pod" style="${at([14,143,272][i],0,129,820)}"><div class="who" style="left:8px;">${i==1?'<svg width="113" height="122" viewBox="0 0 120 130"><rect x="14" y="12" width="92" height="86" rx="16" fill="#00D1B2"/><circle cx="42" cy="54" r="10" fill="#0B132B"/><circle cx="78" cy="54" r="10" fill="#0B132B"/><path d="M60 98v32M30 128h60" stroke="#00D1B2" stroke-width="12"/></svg>':man('#C9D2EE',.94)}</div><div class="std" style="left:5px;width:119px;bottom:0;border-radius:14px 14px 0 0;background:${i==1?'#00D1B2':'#5A6CA8'}"></div><div class="t" style="left:0;right:0;bottom:24px;text-align:center;font-size:${i==1?46:40}px;font-weight:900;color:${i==1?'#0B132B':'#fff'}">${i==1?'AI':'王者'}</div></div>`).join('')}
+   <div class="pill" data-t="${G.win}" style="left:135px;top:292px;font-size:52px;background:var(--y)">勝ち</div></div>`,
+ // 4 Transformer
+ `<div class="card" style="background:#101B3Df5;border:3px solid #3A506B"></div><div class="pill" data-t="${B[3]}" data-o="${NET}" style="left:40px;top:40px;background:#5A6CA8;color:#fff;font-size:46px">これまで：前から順番に読む</div><div class="pill" data-t="${NET}" style="left:40px;top:40px;background:var(--e);font-size:46px">全部の言葉を、まとめて見る</div>
+  <svg id="net" width="860" height="820" style="left:0;top:0"></svg><div id="tks"></div><div class="t" data-t="${LNK+.35}" style="left:0;right:0;top:726px;text-align:center;font-size:50px;font-weight:900;color:var(--y)">「それ」は「魚」のことだと読める</div>`,
+ // 5a 公開 → 5b グラフ
+ `<div data-t="-1" data-o="${CH}" style="inset:0"><div class="card" style="background:#F3F5F9"></div><div class="t" style="left:0;right:0;top:64px;text-align:center;font-size:62px;font-weight:900">2022年</div><div class="t" data-t="${cs(7,1)}" style="left:0;right:0;top:140px;text-align:center;font-size:140px;font-weight:900;letter-spacing:-4px">11月30日</div>
+   <div data-t="${cs(7,2)}" style="${at(50,370,760,390)}border-radius:30px;background:#fff;box-shadow:0 6px 24px #0B132B33"><div class="t" style="left:0;right:0;top:34px;text-align:center;font-size:112px;font-weight:900">ChatGPT</div><div class="pill" style="left:285px;top:186px;background:var(--e);font-size:52px;padding:4px 43px 10px">公開</div><div style="${at(50,286,660,72)}border-radius:36px;border:4px solid #cfd5e2"></div><div class="t" style="left:84px;top:298px;font-size:36px;color:#67718a">メッセージを入力</div></div></div>
+  <div data-t="${CH}" style="inset:0"><div class="card"></div><div class="t" style="left:40px;top:26px;font-size:42px;font-weight:900">ChatGPTの利用者数</div><svg id="gr" width="860" height="820" style="left:0;top:0"></svg>
+   <div class="t" style="left:62px;top:690px;font-size:36px">公開</div><div class="t" style="right:62px;top:690px;font-size:36px">2ヶ月後</div><div class="t" style="left:0;right:0;top:754px;text-align:center;font-size:29px;color:#55607a">点線は2点を結んだもの（途中の人数ではない）</div>
+   <div data-t="${G.p5}" style="${at(56,396,330,190)}"><div class="t" style="left:0;top:0;font-size:68px;font-weight:900">100万人</div><div class="pill" style="left:0;top:92px;background:var(--n);color:#fff;font-size:36px">5日・発表</div></div>
+   <div data-t="${G.p1}" style="${at(170,92,460,220)}"><div class="t" style="right:0;top:0;font-size:104px;font-weight:900">月1億人</div><div class="pill" style="right:0;top:140px;background:#fff;border:5px dashed var(--n);font-size:40px;padding:0 22px 5px">UBSによる推計</div></div></div>`,
+ // 6 突然? → 積み重ね
+ `<div data-t="-1" data-o="${STK}" style="inset:0"><div class="card" style="${at(0,210,860,330)}inset:auto;left:0;top:210px;background:#fff"></div><div class="t" style="left:0;right:0;top:282px;text-align:center;font-size:136px;font-weight:900">突然の進化</div><svg id="crs" width="860" height="330" style="left:0;top:210px" fill="none" stroke="#FF5A5F" stroke-width="26" stroke-linecap="round"><path pathLength="1" d="M70 50 790 280"/><path pathLength="1" d="M790 50 70 280"/></svg></div>
+  ${[['1966','ELIZA','#2D4A86','#fff'],['2011','Siri・Watson','#2F7FB5','#fff'],['2017','Transformer','#00D1B2','#0B132B'],['2022','ChatGPT','#FFE600','#0B132B']].map((r,i)=>`<div class="blk" style="${at(0,615-i*200,860,188)}border-radius:26px;background:${r[2]};color:${r[3]};box-shadow:0 10px 22px #0008"><div class="t" style="left:36px;top:42px;font-size:80px;font-weight:900">${r[0]}</div><div class="t" style="left:276px;top:44px;font-size:${i==1||i==2?78:88}px;font-weight:900;line-height:${i==1||i==2?100:104}px">${r[1]}</div></div>`).join('')}`];
+ window.SN=SC.map((h,i)=>{const n=el($('#scs'),`<div class="sc">${h}</div>`);return{a:B[i],b:B[i+1],n,p:$$('[data-t]',n).map(q=>({n:q,a:+q.dataset.t,o:+(q.dataset.o??999)}))}});
+ // Transformer の語 [語, 列での中心x, 五角形での中心x,y]
+ window.TK=[['猫が',150,200,430,190],['魚を',290,320,730,330],['見つけて',430,440,640,610],['それを',575,560,220,610],['食べた',715,680,130,330]].map(k=>({k,n:el($('#tks'),`<div class="t" style="font-size:62px;font-weight:900;border-radius:24px;padding:6px 26px 14px;transform-origin:50% 50%">${k[0]}</div>`)}));
+ // ---- キャラ（右上の余白。年表・図・字幕に重ねない）
+ const Q=[[-1,'normal'],[X60,'surprise'],[B[1],'point'],[G.ppl,'surprise'],[B[2],'normal'],[G.win,'surprise'],[B[3],'think'],[NET,'point'],[B[4],'wave'],[CH,'point'],[G.p1,'surprise'],[B[5],'think'],[STK,'wave']];
+ window.CHR=Q.map((q,i)=>({a:q[0],b:Q[i+1]?.[0]??99,f:q[1]=='point'?-1:1,n:el($('#chars'),`<img class="ch" src="char/${q[1]}.png">`)}));
+ // ---- 字幕
+ window.SB=C.map((c,i)=>{const x=C[i+1],t=c.text.replace(/[、。]$/,'');return{a:c.start-.05,b:x&&x.sent==c.sent?x.start-.05:c.end+(c.sent==1?.1:.2),n:el($('#subs'),`<div class="sub" style="font-size:${Math.min(62,770/t.length)}px">${t}</div>`)}});
+ SB.push({a:ce(9)+.4,b:99,n:el($('#subs'),'<div class="sub" style="font-size:62px">AIネタラボ</div>')});
+ // ---- 背景: 切り抜き(x,y,幅)。写真内の画面や小物が目立たない範囲
+ const V=[['living-evening',0,0,910],['living-sepia',100,300,800],['morning-desk',60,0,700],['desk-evening',232,0,848],['morning-desk',300,60,700],['living-evening',0,0,910]];
+ window.BG=V.map((g,i)=>{const d=el($('#bgs'),`<div class="bg"><img src="bg/bg-${g[0]}.jpg"></div>`);return{g,a:B[i],b:Math.min(B[i+1],DUR),n:d,i:d.firstChild}});
+};
+const show=(n,on)=>{n.style.display=on?'':'none';return on};
+const cam=t=>{let c=CAM[0].slice(1,4);for(const k of CAM.slice(1)){const p=io(P(t,k[0],k[4]));if(p>0)c=[0,1,2].map(i=>i==1?c[1]*(k[2]/c[1])**p:mix(c[i],k[i+1],p))}return c};
+window.seek=t=>{
+ BG.forEach((b,i)=>{const o=i?P(t,b.a-.2,.5):1;if(!show(b.n,o>0&&(!BG[i+1]||t<BG[i+1].a+.35)))return;b.n.style.opacity=o;const[,x,y,w]=b.g,k=1080/w*1.08,q=cl((t-b.a)/(b.b-b.a));b.i.style.transform=`translate(${-x*k-80*q}px,${-y*k-20}px) scale(${k})`});
+ // 年表
+ const[cy,s,ax]=cam(t),sx=y=>ax+(y-cy)*s,full=s<40,B=G.B;
+ const pr=t<B[1]-.1?1966+56*io(P(t,G.X60+.1,1.5)):t>B[5]?1966+56*io(P(t,G.STK,1.5)):cy;
+ $$('#tk rect').forEach(r=>{const x=sx(+r.dataset.y);r.setAttribute('x',x-2);r.style.display=x>-10&&x<1090&&(!full||r.dataset.y%10==0)&&(!full||(r.dataset.y>1966&&r.dataset.y<2022))?'':'none'});
+ const a=Math.max(-20,sx(1966)),z=Math.min(1100,sx(full?2022:2045));$('#r0').setAttribute('x',a);$('#r0').setAttribute('width',Math.max(0,z-a));$('#r1').setAttribute('x',a);$('#r1').setAttribute('width',cl(sx(pr)-a,0,1200));
+ ND.forEach((n,i)=>{const x=sx(YR[i]),on=pr>=YR[i]-.4;n.style.left=x+'px';n.style.display=x>-40&&x<1120?'':'none';if(i==2)n.children[1].style.top=full?'-58px':'24px';n.children[0].style.background=on?'#FFE600':'#0B132B';n.children[1].style.opacity=P(x,55,45)*(1-P(x,830,50)*(full?0:1))*(on?1:.75)});
+ NOW.style.left=sx(pr)+'px';NOW.style.transform=`scale(${1+.15*Math.sin(t*6)})`;
+ const Y=$('#yr'),mid=t>=B[1]&&t<B[5],end=t>=B[5];show(Y,mid||end);Y.textContent=end?'1966→2022':Math.round(cy);Y.style.fontSize=end?'112px':'172px';Y.style.top=end?'350px':'300px';
+ for(const h of HD){if(!show(h.n,t>=h.a&&t<h.b))continue;const p=h.a<0?1:P(t,h.a,.26);h.n.style.opacity=cl(p*1.6);h.n.style.transform=`scale(${.85+.15*bk(p)})`}
+ for(const c of CHR){if(!show(c.n,t>=c.a&&t<c.b))continue;const p=c.a<0?1:P(t,c.a,.3),q=.9+.1*bk(p),hop=8*Math.sin(Math.PI*P(t,c.a+.05,.35)),sq=1+.012*Math.sin(t*Math.PI);c.n.style.top=249-hop*.5+'px';c.n.style.transform=`scale(${c.f*q/sq},${q*sq*.985})`}
+ for(const x of SB){if(!show(x.n,t>=x.a&&t<x.b))continue;const p=eo(P(t,x.a,.1));x.n.style.opacity=.3+.7*p;x.n.style.transform=`translate(-50%,-50%) translateY(${(1-p)*10}px)`}
+ // 場面: 右から入り、左へ抜ける（年表と同じ向き）
+ SN.forEach((x,i)=>{if(!show(x.n,t>=x.a-.001&&t<x.b))return;const p=x.a<0?1:eo(P(t,x.a,.4)),q=P(t,x.b-.18,.18);x.n.style.transform=`translateX(${(1-p)*260-q*q*200}px)`;x.n.style.opacity=Math.min(P(t,x.a,.25),1-q);
+  for(const e of x.p){if(!show(e.n,t>=e.a&&t<e.o))continue;const r=e.a<0?1:P(t,e.a,.28);e.n.style.opacity=cl(r*1.6);e.n.style.transform=`scale(${.86+.14*bk(r)})`}});
+ const on=i=>t>=B[i]&&t<B[i+1];
+ if(on(0))$('#n60').textContent=Math.round(60*eo(P(t,G.X60+.1,1.6)))+'年';
+ if(on(1)){const s1='＞ 母とけんかしました',s2=['お母さんと、','けんかしたのですね。'],ty=(s,a,d)=>s.slice(0,Math.round(s.length*P(t,a,d)));$('#l1').textContent=ty(s1,G.type[0],1.3);
+  const a=ty(s2[0],G.type[1]-.35,.5),b=ty(s2[1],G.type[1]+.15,.75),hl=t>G.type[1]+1;$('#l2').innerHTML=hl?'<mark>お母さん</mark>と、<br><mark>けんかした</mark>のですね。':a+'<br>'+b;
+  const y=mix(230,0,io(P(t,G.type[0]-.2,1.8)));$('#pap').style.top=y+'px';$('#pap').style.height=600-y+'px';const ac=t>G.type[0]&&t<G.type[1]+.9;$$('.key').forEach((k,i)=>k.style.translate=ac&&(Math.floor(t*11)*17)%42==i?'0 5px':'0 0')}
+ if(on(2)){let d='';for(let i=0;i<19;i++){const h=8+(t>G.cs(4,1)?1:.2)*56*Math.abs(Math.sin(t*7+i*.8))*Math.sin(Math.PI*(i+1)/20);d+=`<rect x="${20+i*12}" y="${75-h/2}" width="7" height="${h}" rx="3.5" fill="hsl(${190+i*8} 90% 65%)"/>`}$('#wav').innerHTML=d;
+  $('#qz').style.opacity=mix(.35,1,P(t,G.quiz,.3));const p=io(P(t,G.win-.3,.6));$$('.pod').forEach((n,i)=>{const h=i==1?mix(170,330,p):mix(170,140,p);n.querySelector('.std').style.height=h+'px';n.querySelector('.who').style.top=820-h-(i==1?116:114)+'px'})}
+ if(on(3)){const p=io(P(t,G.NET,.7)),k=Math.floor((t-B[3]-.4)/.42)%5,pos=TK.map(({k:q})=>[mix(q[1],q[3],p),mix(q[2],q[4],p)]),hot=P(t,G.LNK,.35);let d='';
+  if(p<.02)for(let i=0;i<k;i++)d+=`<path d="M${pos[i]}L${pos[i+1]}" stroke="#FFE600" stroke-width="8"/>`;
+  let n=0;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){const q=eo(P(t,G.NET+.5+.05*n++,.35)),A=pos[i],Z=pos[j],h=i==1&&j==3;if(q>0)d+=`<path d="M${A}L${mix(A[0],Z[0],q)} ${mix(A[1],Z[1],q)}" stroke="${h&&hot>0?'#FFE600':'#6FE3D2'}" stroke-width="${h?mix(5,18,hot):5}" opacity="${h?1:mix(.85,.4,hot)}" stroke-linecap="round"/>`}
+  $('#net').innerHTML=d;TK.forEach(({n},i)=>{const h=p<.02?k>=i&&k-i<1:hot>0&&(i==1||i==3);n.style.cssText+=`;left:${pos[i][0]}px;top:${pos[i][1]}px;background:${h?'#FFE600':'#fff'};transform:translate(-50%,-50%) scale(1)`})}
+ if(on(4)&&t>=G.CH){const x0=90,W=670,yb=680,Hh=460,x5=x0+W*5/62,x2=x0+W,y5=yb-Hh*.01,y2=yb-Hh,q=io(P(t,G.p5+.5,G.p1-G.p5+.3)),a=eo(P(t,G.p5,.3)),b=eo(P(t,G.p1+.7,.3));
+  $('#gr').innerHTML=`<path d="M${x0} ${yb-Hh}H${x2}" stroke="#e3e7f0" stroke-width="3"/><path d="M${x0} ${yb}H${x2+10}" stroke="#8b94a8" stroke-width="4"/>${q>0?`<path d="M${x5} ${y5}L${mix(x5,x2,q)} ${mix(y5,y2,q)}" stroke="#008F7A" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round"/>`:''}<circle cx="${x5}" cy="${y5}" r="${15*a}" fill="#008F7A"/><circle cx="${x2}" cy="${y2}" r="${19*b}" fill="#fff" stroke="#008F7A" stroke-width="${8*b}"/>`}
+ if(on(5)){$$('#crs path').forEach((c,i)=>{c.style.strokeDasharray='1 1';const p=eo(P(t,G.cross+.18*i,.2));c.style.strokeDashoffset=1-p;c.style.opacity=p>0?1:0});
+  $$('.blk').forEach((n,i)=>{const p=P(t,G.STK+.32*i,.4);show(n,p>0);n.style.opacity=cl(p*3);n.style.transform=`translateY(${-150*(1-io(p))}px)`})}
+};
+// 重なり・はみ出しの検査。場面の出入りと、出現アニメ中(0.45秒)は位置の判定から外す
+window.check=t=>{const o=[],R=e=>e.getBoundingClientRect(),vis=e=>e.offsetParent!==null||e.tagName=='IMG'&&e.style.display!='none',hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,B=G.B,still=B.every(b=>t<b-.2||t>b+.45);
+ const c=R($$('.ch').find(vis)),h=$$('.h').find(vis),s=$$('.sub').find(vis),sc=$$('.sc').find(vis),hr=R(h),name=e=>e.textContent.trim().slice(0,14);
+ if(c.top<240||c.right>925)o.push('キャラ セーフ');if(R($('#tag')).right>c.left)o.push('タグ×キャラ');if(hit(c,hr))o.push('キャラ×見出し '+name(h));if(vis($('#yr'))&&hit(c,R($('#yr'))))o.push('キャラ×年');if(hr.right>922)o.push('見出し幅 '+name(h));
+ if(c.bottom>470)o.push('キャラ×年表');
+ for(const n of ND){const b=n.children[1];if(n.style.display!='none'&&+b.style.opacity>.3){if(t>B[5]-.2&&t<B[5]+.9)continue;const r=document.createRange();r.selectNodeContents(b);const q=r.getBoundingClientRect();if(still&&(q.right>922||q.left<48))o.push('年ラベル セーフ '+name(b));if(still&&hit(q,hr)&&t>B[1])o.push('年ラベル×見出し '+name(h)+name(b));if(hit(q,c))o.push('年ラベル×キャラ')}}
+ if(s){const q=R(s);if(q.right>922||q.left<58||q.bottom>1670)o.push('字幕 セーフ '+name(s));if(hit(q,c))o.push('字幕×キャラ');if(still&&q.top<1520)o.push('字幕×図 '+name(s))}
+ if(still)for(const e of $$('.t,.bub,.pill,.tx,.blk',sc)){if(!vis(e))continue;const r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();if(!q.width)continue;if(q.right>922||q.left<52||q.bottom>1524)o.push('図の文字 はみ出し '+name(e))}
+ return o};
+</script>
