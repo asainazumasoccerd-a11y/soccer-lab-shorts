@@ -89,7 +89,7 @@ def save(z,p=f'{W}/mix.wav'):
     with wave.open(p,'wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes((np.clip(z,-1,1)*32767).astype('<i2').tobytes())
 g=1
 for _ in range(5):
-    z=y*g;k=.42;z=np.where(np.abs(z)>k,np.sign(z)*(k+(.62-k)*np.tanh((np.abs(z)-k)/(.62-k))),z);save(z);l,pk=lufs(f'{W}/mix.wav');g*=10**((-15-l)/20)
+    z=y*g;k=.38;z=np.where(np.abs(z)>k,np.sign(z)*(k+(.54-k)*np.tanh((np.abs(z)-k)/(.54-k))),z);save(z);l,pk=lufs(f'{W}/mix.wav');g*=10**((-15-l)/20)
 print('LUFS',l,'peak',pk)
 bg=(buf['sfx']*SG+buf['mus']*MG*duck)[:N].mean(1);vv=buf['voice'][:N].mean(1);db=lambda x:10*np.log10(np.mean(x**2)+1e-12)
 B1,V1=flt(bg,[300,4000],'band'),flt(vv,[300,4000],'band');sl=lambda k,t:slice(int(t*SR),int((t+V[k]['d'])*SR))

@@ -61,14 +61,14 @@ class Overlay:
             x += self.text(c, t, x, 0, size, {"": WHITE, "r": "#FF9A8B", "b": "#9CC4FF", "g": "#8FE0C4", "y": YEL}[cl], clamp(k))
         c.restore()
 
-    def tag(self, c, s, x, y, bg, k=1., size=44, fg=WHITE, tail=None):
+    def tag(self, c, s, x, y, bg, k=1., size=44, fg=WHITE, tail=None, tx=0):
         if k <= 0.01: return
         f = self.font(size); w = f.measureText(s) / 2 + 26; h = size * .82
         x = min(W - 40 - w, max(40 + w, x))
         c.save(); c.translate(x, y); c.scale(k, k)
         if tail:                                                     # 指し示す三角
             d = 1 if tail == "down" else -1
-            p = skia.Path(); p.moveTo(-18, d * (h - 3)); p.lineTo(18, d * (h - 3)); p.lineTo(0, d * (h + 24)); p.close(); c.drawPath(p, paint(bg))
+            p = skia.Path(); p.moveTo(tx - 18, d * (h - 3)); p.lineTo(tx + 18, d * (h - 3)); p.lineTo(tx, d * (h + 24)); p.close(); c.drawPath(p, paint(bg))
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w, -h, w, h), 18, 18), paint(bg))
         self.text(c, s, 0, 0, size, fg, align=.5); c.restore()
 
@@ -216,9 +216,9 @@ class Overlay:
                 self.tag(c, q, x + (0, -30, 60, 0)[i], y + r + 108, GRN if ok else RED, pop(t, t0 + .25), 46, tail="up"); self.mark(c, ok, x + r + 96, y - r - 30, pop(t, a), 62)
             for j, (q, b, a) in enumerate((("触れている", True, 2.5), ("真上", True, 5.3), ("後ろ", True, 7.3), ("両足とも前", False, 10.3))): self.chip(c, b, q, 296 + 488 * (j % 2), 1400 + 124 * (j // 2), pop(t, a))
         if n == "after":
-            self.top(c, s, pop(t, .3), Y=1330); self.flash(c, "蹴られた！", 680, 1480, t, film.TA)
-            if t < film.TA: x, y, r = self.feet(cam, s, "r"); self.pointer(c, x, y, r + 28, YEL, t, .5); self.tag(c, "片足は ラインに", x + 230, y + r + 110, YEL, pop(t, .75), 50, INK, tail="up")
-            if film.TA + .3 < t < 4.35: self.arrow(c, cam, [(-1.9, -3.1), (-1.9, -6.3)], YEL, smooth((t - film.TA - .35) / .6), 17)
+            self.top(c, s, pop(t, .3), Y=1330); self.flash(c, "蹴られた！", 680, 1600, t, film.TA)
+            if t < film.TA: x, y, r = self.feet(cam, s, "r"); self.pointer(c, x, y, r + 28, YEL, t, .5); self.tag(c, "片足は ラインに", x + 90, y + r + 110, YEL, pop(t, .75), 50, INK, tail="up", tx=-90)
+            if film.TA + .3 < t < 4.35: self.arrow(c, cam, [(-1.9, -3.9), (-1.9, -6.9)], YEL, smooth((t - film.TA - .35) / .6), 17)
             x, y, _ = head("gk", 0); self.tag(c, "前に出て OK", x + 40, y + 130, GRN, pop(t, 4.4), 62, tail="up"); self.mark(c, True, *head("gk", 3.7)[:2], pop(t, 5.6), 58)
         if n == "home":
             for q, s_, cl in (("coach", "コーチ", "#4A4E52"), ("parent", "保護者", "#8A6530")): x, y, _ = head(q, 0); self.tag(c, s_, x - (50 if q == "parent" else 0), y + 62, cl, pop(t, .4), 40)
