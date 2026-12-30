@@ -1,0 +1,152 @@
+<!doctype html><meta charset="utf-8">
+<!-- AIが予測した未来 #1 関東編 の全画面。seek(t) で任意の時刻の1コマになる。
+     背景・図解はすべて自作SVG（art.js）。外部の画像は media/mlit.png（国土交通省 公式ページの画面）だけ -->
+<style>
+@font-face{font-family:NJ;font-weight:500;src:url(fonts/NotoSansJP-Medium.otf)}
+@font-face{font-family:NJ;font-weight:700;src:url(fonts/NotoSansJP-Bold.otf)}
+@font-face{font-family:NJ;font-weight:900;src:url(fonts/NotoSansJP-Black.otf)}
+:root{--n:#0B132B;--y:#FFE600;--u:#00D1B2;--d:#FF6F73}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#0B132B,#16265A 70%,#1E3A73);font-family:NJ;font-weight:700;color:var(--n);position:relative}
+svg text{font-family:NJ}
+#bg{position:absolute;left:0;top:0}
+.tag{position:absolute;left:60px;font-size:26px;color:#fff;background:#0B132Bd9;border-radius:9px;padding:1px 14px 3px;line-height:34px;white-space:nowrap}
+.ol{-webkit-text-stroke:14px var(--n);paint-order:stroke fill;font-weight:900;white-space:nowrap;line-height:1.2}
+.k,.h{position:absolute;left:60px;transform-origin:0 50%}.k{top:338px;color:var(--y);font-size:100px;letter-spacing:-2px}.h{color:#fff;top:462px}
+.ch{position:absolute;left:706px;top:246px;height:211px;transform-origin:50% 95%}
+.sub{position:absolute;left:490px;top:1594px;white-space:nowrap;font-weight:900;color:#fff;line-height:1.3;background:#0B132Bee;border:3px solid #3A506B;border-radius:22px;padding:8px 32px 12px}
+.sc{position:absolute;left:60px;top:580px;width:860px;height:940px;border-radius:34px;background:#fff;box-shadow:0 14px 34px #0009;overflow:hidden}
+.sc>*{position:absolute}.sc>svg{left:0;top:0}
+.src{left:0;right:0;bottom:0;height:104px;background:var(--n);color:#fff;padding:11px 26px;font-size:29px;line-height:1.38;white-space:nowrap}.src small{font-size:27px;color:#C9D2E6;display:block}
+.t{white-space:nowrap;line-height:1.25;font-weight:900}
+.pill{border-radius:99px;padding:4px 28px 10px;font-weight:900;white-space:nowrap;line-height:1.3}
+.half{border-radius:26px;overflow:hidden}
+</style><body>
+<svg id="bg" width="1080" height="1920"></svg>
+<div class="tag" style="top:248px;background:var(--y);color:var(--n);font-weight:900">AIが予測した未来 #1</div>
+<div class="tag" id="tg" style="top:294px">画面はイメージ／数値は出典つき推計</div>
+<div id="heads"></div><div id="scs"></div><div id="chars"></div><div id="subs"></div>
+<script src="art.js"></script><script src="facts.js"></script><script>
+const $=q=>document.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,p)=>a+(b-a)*p;
+const el=(p,h)=>{p.insertAdjacentHTML('beforeend',h);return p.lastElementChild};
+const box=(x,y,w,h)=>`left:${x}px;top:${y}px;`+(w?`width:${w}px;`:'')+(h?`height:${h}px;`:'');
+const pop=(x,y,s,h)=>s<=0?'':gp(x,y,s,h);
+const fmt=(v,d=1)=>(v<0?'−':'+')+Math.abs(v).toFixed(d)+'%';
+const KU='千代田 中央 港 新宿 文京 台東 墨田 江東 品川 目黒 大田 世田谷 渋谷 中野 杉並 豊島 北 荒川 板橋 練馬 足立 葛飾 江戸川'.split(' ');
+let DUR,G;
+window.init=TL=>{
+ const C=TL.chunks,cs=(s,c=0)=>C.find(x=>x.sent==s&&x.chunk==c).start,ce=s=>C.filter(x=>x.sent==s).at(-1).end;DUR=TL.duration;
+ const B=[-1,cs(2)-.45,cs(5)-.45,cs(8)-.45,cs(11)-.45,cs(14)-.45,99];
+ const d=cs(4,5)-cs(4,4);
+ G={B,cs,ce,LR:cs(1,1)-.1,R3:[cs(2),cs(3)],BAR:cs(4)-.15,TK:cs(4,2)-.05,KN:[cs(4,4),cs(4,4)+d*.38,cs(4,4)+d*.66],NG:cs(6)-.1,N2:cs(6,2)-.05,TW:cs(7)-.1,GO:cs(7,1)-.1,
+  P1:cs(9,1)-.15,P2:cs(9,2)-.1,NO:cs(10)-.1,U1:cs(12)-.1,U2:cs(12,1)-.1,UA:cs(12,2)+.55,D1:cs(13)-.1,D2:cs(13,1)-.1,DA:cs(13,2)-.05,KU:cs(14,1)-.1,K3:cs(14,2)-.05,Q:cs(15)-.12};
+ // ---- 見出し [時刻, 上の行(黄), 下の行, 下の行の大きさ]
+ const H=[[-1,'AIが予測','10年後の関東不動産',92],[B[1],'理由は3つ','なぜ分かれる？',80],[G.R3[1]-.1,'①人口','国の推計を見ると…',80],[G.TK,'①人口','増えるのは東京だけ',88],[G.KN[0],'①人口','3県は1割近く減る',88],
+  [B[2],'②同じ県でも','差が開く',88],[G.NG,'②同じ県でも','流山は2割増える推計',80],[G.TW,'②同じ県でも','街の作り方で人は集まる',74],[B[3],'③価格','東京のマンション',88],[G.P2,'③価格','2010年の約2.5倍',88],[G.NO,'③価格','誰でも買える水準？',88],
+  [B[4],'AIの予測','上がる街、下がる街',88],[B[5],'次回から','東京23区を3区ずつ',88],[G.Q,'あなたの街','どっちだと思う？',96]];
+ window.HD=H.map((h,i)=>{const p=H[i-1],same=p&&p[1]==h[1];return{a:h[0],b:H[i+1]?.[0]??99,same,k:el($('#heads'),`<div class="k ol">${h[1]}</div>`),n:el($('#heads'),`<div class="h ol" style="font-size:${h[3]}px;line-height:110px;top:456px">${h[2]}</div>`)}});
+ const SC=[
+ // 0 国交省ページ → 上がる/下がる
+ `<div id="pg" style="${box(0,0,860,836)}overflow:hidden"><img src="media/mlit.png" style="position:absolute;left:0;top:0;transform-origin:0 0"></div><svg id="g0" width="860" height="836"></svg><div class="src">画面：国土交通省 公式サイト<small>「不動産価格指数」のページ（上がる・下がるはAIの予測）</small></div>`,
+ // 1 人口
+ `<svg id="g1" width="860" height="836"></svg><div class="src">出典：社人研「日本の地域別将来推計人口（令和5年推計）」<small>総人口の増減率　2020年 → 2050年（推計）</small></div>`,
+ // 2 流山
+ `<svg id="g2" width="860" height="836"></svg><div class="src">出典：社人研「日本の地域別将来推計人口（令和5年推計）」<small>総人口の増減率　2020年 → 2050年（推計）</small></div>`,
+ // 3 価格
+ `<svg id="g3" width="860" height="836"></svg><div class="src">出典：国土交通省「不動産価格指数」<small>${FACTS.priceNote}</small></div>`,
+ // 4 予測
+ `<svg id="g4" width="860" height="836"></svg><div class="src">AIの予測です。将来を保証するものではありません<small>投資の助言ではありません</small></div>`,
+ // 5 23区
+ `<svg id="g5" width="860" height="940"></svg>`];
+ window.SN=SC.map((h,i)=>({a:B[i],b:B[i+1],n:el($('#scs'),`<div class="sc">${h}</div>`)}));
+ const Q=[[-1,'normal'],[G.LR,'surprise'],[B[1],'think'],[G.TK,'point'],[G.KN[0],'surprise'],[B[2],'think'],[G.NG,'point'],[G.TW,'wave'],[B[3],'think'],[G.P2,'surprise'],[G.NO,'think'],[B[4],'point'],[G.D1,'think'],[B[5],'wave'],[G.Q,'point']];
+ window.CHR=Q.map((q,i)=>({a:q[0],b:Q[i+1]?.[0]??99,f:q[1]=='point'?-1:1,n:el($('#chars'),`<img class="ch" src="char/${q[1]}.png">`)}));
+ window.SB=C.map((c,i)=>{const x=C[i+1],t=c.text.replace(/[、。]$/,'');return{a:c.start-.05,b:x&&x.sent==c.sent?x.start-.05:c.end+.12,n:el($('#subs'),`<div class="sub" style="font-size:${Math.min(62,770/t.length)}px">${t}</div>`)}});
+ SB.push({a:ce(15)+.4,b:99,n:el($('#subs'),'<div class="sub" style="font-size:62px">AIネタラボ</div>')});
+ return{ding:[cs(1,2),G.TK+.3,G.N2+.3,G.P2+.6,G.UA,G.Q+.2],blip:[...B.slice(1,6),G.LR,...G.KN,G.TW,G.NO,G.U1,G.U2,G.D1,G.D2,G.K3,G.K3+.35,G.K3+.7]};
+};
+const show=(n,on)=>{n.style.display=on?'':'none';return on};
+const TX=(x,y,s,f,h,e='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" fill="${f}" ${e}>${h}</text>`,MID='text-anchor="middle"',END='text-anchor="end"';
+const U='#00D1B2',D='#FF6F73',N='#0B132B',Y='#FFE600';
+const A={
+ 0(t){ // 公式ページをゆっくり寄せ、下半分に上がる/下がるを重ねる
+  const v=FACTS.hook,z=io(P(t,0,6.5)),c=[0,1,2].map(i=>mix(v.from[i],v.to[i],z));$('#pg img').style.transform=`scale(${860/c[2]}) translate(${-c[0]}px,${-c[1]}px)`;
+  const p=eo(P(t,G.LR,.45)),q=bk(P(t,G.cs(1,1)+.45,.3)),L=G.cs(1,1),s=8*eo(P(t,G.cs(1,2),.4)),b=Math.sin(t*5)*8;let o='';
+  if(p>0)o=rc(422,474,16,362,'#fff',0,`opacity="${p}"`)+`<g transform="translate(${(p-1)*460} 0)">${rc(0,474,430-s,362,U)}${arrow(211,582+b*.6,1.35,1,'#fff')}${TX(211,782,98,N,'上がる街',MID+' stroke="#00D1B2" stroke-width="16" paint-order="stroke"')}</g><g transform="translate(${(1-p)*460} 0)">${rc(430+s,474,430-s,362,D)}${arrow(649,582-b*.6,1.35,0,'#fff')}${TX(649,782,98,N,'下がる街',MID)}</g>`;
+  $('#g0').innerHTML=o},
+ 1(t){ // 理由3つ → 増減率の棒（0%から左右へ）
+  let o='';const i=P(t,G.BAR,.35);
+  if(i<1){const L=[['①','人口'],['②','同じ県の中の差'],['③','価格']];o+=`<g opacity="${1-i}">`+L.map((l,k)=>{const p=bk(P(t,G.B[1]+.35+k*.22,.3)),on=k==0?P(t,G.R3[1],.25):0;return pop(430,190+k*232,.8+.2*p,`<g opacity="${cl(p*2)*(k?mix(1,.3,P(t,G.R3[1],.25)):1)}">${rc(-380,-96,760,192,on?Y:'#E9EEF8',30)}${TX(-340,34,96,N,l[0])}${TX(-200,30,k==1?72:92,N,l[1])}</g>`)}).join('')+'</g>'}
+  if(i>0){const x0=540,k=48,R=[['東京',2.5,G.TK],['神奈川',-7.7,G.KN[0]],['千葉',-9.5,G.KN[1]],['埼玉',-9.7,G.KN[2]]];
+   o+=`<g opacity="${i}">${TX(40,72,44,N,'2050年までの人口の増減')}${TX(x0,136,34,'#55607a','±0',MID)}${rc(x0-3,150,6,660,'#8b94a8')}${TX(x0-30,136,34,'#C2383D','◀ 減る',END)}${TX(x0+30,136,34,'#007F6C','増える ▶')}`;
+   R.forEach((r,j)=>{const y=172+j*160,p=eo(P(t,r[2],.55)),w=Math.abs(r[1])*k*p,up=r[1]>0;
+    o+=TX(up?x0-28:x0+28,y+82,66,N,r[0],up?END:'');
+    if(p>0){o+=rc(up?x0+3:x0-3-w,y,w,120,up?U:D,8);const a=P(t,r[2]+.45,.2);o+=`<g opacity="${a}">${up?TX(x0+w+14,y+80,56,'#007F6C',fmt(r[1])):TX(x0-w+20,y+84,68,N,fmt(r[1]))}</g>`}});o+='</g>'}
+  $('#g1').innerHTML=o},
+ 2(t){let o='';const q=P(t,G.TW,.4);
+  if(q<1){ // 10人=100% の人型。県は1人ぶん減り、流山は2人ぶん増える
+   const row=(y,name,v,a,on)=>{const p=P(t,a,.5),up=v>0,b=P(t,a-.35,.3);let s=`<g opacity="${on}">${rc(24,y,812,386,up?'#E3FAF5':'#FFEDED',26)}${TX(56,y+88,66,N,name)}<g opacity="${cl(p*2)}">${TX(804,y+92,82,up?'#007F6C':'#C2383D',fmt(v),END)}</g>${up?TX(780,y+92,82,'#007F6C','？',END+` opacity="${1-b}"`):''}`;
+    for(let j=0;j<10;j++){const gone=!up&&j==9?mix(1,.18,p):1;s+=`<g opacity="${gone}">${man(84+j*(up?63:63),y+266,.86,up?'#17917B':'#5A6CA8')}</g>`}
+    if(up)for(let j=0;j<2;j++){const e=bk(P(t,a+.15+j*.25,.35));if(e>0)s+=`<g transform="translate(${714+j*63} ${y+266})">${man(0,0,.86*e,'#F28B50')}</g>`}
+    if(!up)s+=`<g opacity="${p}"><path d="M${84+9*63-26} ${y+186}l52 62m0-62l-52 62" stroke="#E0383E" stroke-width="10" stroke-linecap="round"/></g>`;
+    return s+TX(56,y+346,36,'#4a5470',up?'10人 → 約12人になる計算':'10人 → 約9人になる計算',`opacity="${p}"`)+'</g>'};
+   o+=`<g opacity="${1-q}">${row(22,'千葉県 全体',-9.5,G.cs(5,2),1)}${row(428,'千葉県 流山市',20.9,G.N2,1)}</g>`}
+  if(q>0){ // 駅・住宅・公園に人が集まる（イメージ）
+   const gy=700,g=t-G.TW,pp=(x,a)=>pop(x,gy,bk(P(t,G.TW+a,.35)),'');let s=rc(0,0,860,836,'#DDF3FF')+`<circle cx="720" cy="130" r="58" fill="#FFD24D"/><path d="M0 520Q220 420 430 510T860 480V836H0Z" fill="#BFE6CF"/>`+rc(0,gy,860,136,'#8FCFA8')+rc(0,gy+40,860,60,'#D9DEE8');
+   const it=[[210,h=>station(210,gy,1.25*h),.1],[430,h=>tower(430,gy,130,400*h,'#4F7BE0'),.25],[570,h=>tower(570,gy,110,300*h,'#2D4A86'),.4],[710,h=>house(710,gy,1.05*h),.5],[806,h=>tree(806,gy,.95*h),.6],[40,h=>tree(40,gy,1.05*h),.6],[340,h=>tree(340,gy,.8*h),.7]];
+   for(const[,f,a]of it){const h=eo(P(t,G.TW+a,.45));if(h>0)s+=f(h)}
+   
+   for(let j=0;j<10;j++){const side=j%2?1:-1,end=[150,250,330,420,500,560,620,690,760,90][j],p=eo(P(t,G.GO-.5+j*.09,.9));if(p>0)s+=man(mix(side>0?930+j*20:-70-j*20,end,p),gy+92+Math.abs(Math.sin(p*14))*-10*(1-p),.8,['#F28B50','#4F7BE0','#17917B','#C2569A'][j%4])}
+   s+=rc(24,24,630,76,'#0B132Bdd',18)+TX(50,78,42,'#fff','駅・住まい・公園がそろう街');o+=`<g opacity="${q}">${s}</g>`}
+  $('#g2').innerHTML=o},
+ 3(t){ // 高さ = 指数。2010年=100 を床から同じ縮尺で
+  const gy=730,k=2.3,a=eo(P(t,G.P1,.5)),b=io(P(t,G.P2,.9)),v=mix(100,FACTS.price,b),no=P(t,G.NO,.3),i=eo(P(t,G.B[3]+.2,.4));let o=rc(0,0,860,836,'#EEF3FC')+rc(0,gy,860,106,'#CBD5E8');
+  o+=TX(40,70,40,N,'東京都のマンション価格指数')+TX(40,116,32,'#4a5470','2010年の平均を100とした値');
+  o+=`<g opacity="${.35+.65*Math.max(a,0)}">${tower(205,gy,190,100*k*i,'#5A6CA8')}</g>`+TX(205,gy+70,48,N,'2010年',MID);
+  if(a>0)o+=TX(205,gy-100*k-24,82,N,'100',MID+` opacity="${a}"`);
+  if(b>0){o+=`<path d="M300 ${gy-100*k}H800" stroke="#5A6CA8" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`+tower(600,gy,230,v*k,'#E0383E')+TX(600,gy+70,48,N,FACTS.priceLabel,MID);
+   o+=no<1||1?TX(440,gy-v*k+60,82,'#C2383D',v.toFixed(b<1?0:1),END+` opacity="${P(b,.35,.2)}"`):''}
+  const m=bk(P(t,G.P2+.75,.35));if(m>0)o+=pop(300,330,m*(1+.0*no),`${rc(-190,-62,380,124,Y,62)}${TX(0,28,78,N,'約2.5倍',MID)}`);
+  if(no>0){const h=Math.sin(t*4)*4;o+=`<g opacity="${no}">${man(395,gy+4,1.15,'#0B132B')}<g transform="translate(395 ${gy-190+h})">${rc(-74,-52,148,86,'#fff',30,'stroke="#0B132B" stroke-width="5"')}<path d="M-14 32 0 56 16 32Z" fill="#0B132B"/>${TX(0,11,50,'#C2383D','高い',MID)}</g></g>`}
+  $('#g3').innerHTML=o},
+ 4(t){ // 上がる(上段) / 下がりやすい(下段)
+  const u=P(t,G.U1,.3),u2=P(t,G.U2,.3),d=P(t,G.D1,.3),d2=P(t,G.D2,.3),ua=bk(P(t,G.UA,.35)),da=bk(P(t,G.DA,.35));let o='';
+  const cell=(x,y,p,f,h,l)=>`<g transform="translate(${x} ${y})"><clipPath id="c${x}${y}"><rect width="396" height="300" rx="22"/></clipPath><g clip-path="url(#c${x}${y})">${rc(0,0,396,300,f)}<g opacity="${cl(p*1.5)}" transform="translate(0 ${(1-eo(p))*60})">${h}</g></g><g opacity="${cl(p*1.5)}">${TX(198,286,46,N,l,MID+' stroke="#fff" stroke-width="12" paint-order="stroke"')}</g></g>`;
+  const g=226,gw=eo(P(t,G.U1+.1,1.4));
+  o+=rc(0,0,860,416,'#D6F7F0')+rc(0,420,860,416,'#FFE3E3')+TX(430,690,190,'#FFB3B5','？',MID+` opacity="${.9*(1-d)}"`);
+  const tx=mix(-140,230,eo(P(t,G.U2+.1,1.0)));
+  o+=cell(24,96,u,'#fff',rc(0,g,396,80,'#CBD5E8')+tower(60,g,78,150,'#2D4A86')+tower(150,g,84,60+140*gw,'#00A88F')+tower(345,g,76,100,'#4F7BE0')+crane(226,g,.8,Math.sin(t*1.3)*6),'再開発が進む都心');
+  o+=cell(440,96,u2,'#fff',rc(0,g,396,80,'#CBD5E8')+house(330,g,.8)+tower(262,g,64,150,'#4F7BE0')+station(104,g,.72)+train(tx,g+8,.62)+man(290,g+8,.66,'#F28B50')+man(326,g+8,.44,'#C2569A')+man(360,g+8,.66,'#17917B'),'子育て世代×駅チカ');
+  const cx=mix(-60,250,eo(P(t,G.D2+.1,1.0)));
+  if(d>0)o+=cell(24,516,d,'#fff',rc(0,g,396,80,'#CFE3C4')+station(70,g,.5)+house(338,g,.75,'#E6E2DA','#8b94a8')+`<path d="M136 ${g-20}H282" stroke="#E0383E" stroke-width="7" stroke-dasharray="${14} 12" stroke-dashoffset="${-t*30}"/>`+TX(210,g-44,52,'#C2383D','遠い',MID),'駅から遠い');
+  if(d2>0)o+=cell(440,516,d2,'#fff',rc(0,g,396,80,'#CFE3C4')+rc(0,g+4,396,34,'#8b94a8')+house(90,g,.75,'#E6E2DA','#8b94a8')+tree(330,g,.8)+car(cx,g+36,1.0),'車が前提のエリア');
+  o+=TX(32,72,60,'#007F6C','上がる',`opacity="${u}"`)+(ua>0?arrow(262,50+Math.sin(t*5)*4,.62*ua,1,'#00A88F'):'');
+  o+=TX(32,492,60,'#C2383D','下がりやすい',`opacity="${d}"`)+(da>0?arrow(442,470-Math.sin(t*5)*4,.62*da,0,'#E0383E'):'');
+  $('#g4').innerHTML=o},
+ 5(t){let o='';const q=P(t,G.Q,.35),k3=t>=G.K3?Math.floor((t-G.K3)/.35)%8:-1;
+  if(q<1){o+=`<g opacity="${1-q}">`;KU.forEach((n,i)=>{const p=bk(P(t,G.B[5]+.02+i*.02,.3)),on=k3>=0&&Math.floor(i/3)==k3,c=i%4,r=Math.floor(i/4);if(p>0)o+=pop(117+c*208.6,92+r*151,p,`${rc(-97,-67,194,134,on?Y:'#E3EAF8',22,on?'stroke="#0B132B" stroke-width="5"':'')}${TX(0,n.length>2?19:22,n.length>2?54:62,N,n,MID)}`)});
+   const p=bk(P(t,G.K3,.3));if(p>0)o+=pop(117+3*208.6,92+5*151,p,`${TX(0,-6,50,'#C2383D','3区ずつ',MID)}`);o+='</g>'}
+  if(q>0){const e=eo(q),b=Math.sin(t*5)*12;o+=`<g transform="translate(${(e-1)*460} 0)">${rc(0,0,426,940,U)}${arrow(213,300+b,2.6,1,'#fff')}${gp(213,900,1,tower(-120,40,110,250,'#0B7E70')+tower(120,40,110,310,'#0B7E70')+tower(0,40,110,190,'#0A6B60'))}${TX(213,620,108,N,'上がる',MID+' stroke="#00D1B2" stroke-width="18" paint-order="stroke"')}</g><g transform="translate(${(1-e)*460} 0)">${rc(434,0,426,940,D)}${arrow(647,300-b,2.6,0,'#fff')}${house(550,940,1.2,'#FFE3DC','#B8474B')}${house(740,940,1.2,'#FFE3DC','#B8474B')}${TX(647,620,108,N,'下がる',MID)}</g>`;
+   const m=bk(P(t,G.cs(15,1),.35));if(m>0)o+=pop(430,470,m*(1+.03*Math.sin(t*6)),`<circle r="86" fill="${Y}" stroke="${N}" stroke-width="10"/>${TX(0,42,118,N,'?',MID)}`)}
+  $('#g5').innerHTML=o}};
+let sky='';for(const[y,op,sp]of[[1500,.35,1],[1640,.55,2]]){let x=-60,i=0;sky+=`<g id="sk${sp}" opacity="${op}">`;while(x<1240){const w=70+(i*37*sp)%60,h=160+(i*83*sp)%260;sky+=rc(x,y-h,w,h+2,sp==1?'#2A4480':'#101D42');for(let r=0;r<Math.min(5,h/50);r++)if((i+r)%2)sky+=rc(x+14,y-h+20+r*42,12,16,'#FFE9A055')+rc(x+w-28,y-h+20+r*42,12,16,'#FFE9A033');x+=w+8;i++}sky+=rc(-60,y,1400,1920-y,sp==1?'#2A4480':'#101D42')+'</g>'}
+$('#bg').innerHTML=sky;
+window.seek=t=>{
+ for(const s of[1,2])$('#sk'+s).setAttribute('transform',`translate(${-t*s*.8} 0)`);
+ for(const h of HD){const on=t>=h.a&&t<h.b;show(h.k,on);if(!show(h.n,on))continue;const p=h.a<0?1:P(t,h.a,.26);for(const[n,q]of[[h.k,h.same?1:p],[h.n,p]]){n.style.opacity=cl(q*1.6);n.style.transform=`scale(${.85+.15*bk(q)})`}}
+ for(const c of CHR){if(!show(c.n,t>=c.a&&t<c.b))continue;const p=c.a<0?1:P(t,c.a,.3),q=.9+.1*bk(p),hop=8*Math.sin(Math.PI*P(t,c.a+.05,.35)),sq=1+.012*Math.sin(t*Math.PI);c.n.style.top=246-hop*.5+'px';c.n.style.transform=`scale(${c.f*q/sq},${q*sq*.985})`}
+ for(const x of SB){if(!show(x.n,t>=x.a&&t<x.b))continue;const p=eo(P(t,x.a,.1));x.n.style.opacity=.3+.7*p;x.n.style.transform=`translate(-50%,-50%) translateY(${(1-p)*10}px)`}
+ SN.forEach((x,i)=>{if(!show(x.n,t>=x.a-.001&&t<x.b))return;const p=x.a<0?1:eo(P(t,x.a,.4)),q=P(t,x.b-.18,.18);x.n.style.transform=`translateX(${(1-p)*260-(i<5?q*q*200:0)}px)`;x.n.style.opacity=i<5?Math.min(x.a<0?1:P(t,x.a,.25),1-q):P(t,x.a,.25);A[i](t)});
+};
+// 重なり・はみ出しの検査。場面の出入り(0.45秒)は位置の判定から外す
+window.check=t=>{const o=[],R=e=>e.getBoundingClientRect(),vis=e=>e.style.display!='none',hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,still=[...G.B,G.LR,G.Q].every(b=>t<b-.2||t>b+.45);
+ const nm=e=>e.textContent.trim().slice(0,14),c=R($$('.ch').find(vis)),h=$$('.h').find(vis),k=$$('.k').find(vis),s=$$('.sub').find(vis),sc=$$('.sc').find(vis),S=R(sc);
+ if(c.right>925||c.top<238)o.push('キャラ セーフ');if(hit(c,R(k)))o.push('キャラ×上の行 '+nm(k));if(R(h).right>922)o.push('見出し幅 '+nm(h));if(hit(c,{...R(h).toJSON(),top:R(h).top+12}))o.push('キャラ×見出し '+nm(h));
+ if($$('.tag').some(e=>!vis(e)||hit(R(e),c)))o.push('常駐テロップ');
+ if(s){const q=R(s);if(q.right>922||q.left<58||q.bottom>1670)o.push('字幕 セーフ '+nm(s));if(still&&q.top<1524)o.push('字幕×図 '+nm(s))}
+ const I=sc.querySelector('.src');if(still&&I){const r=document.createRange();r.selectNodeContents(I);if(r.getBoundingClientRect().right>S.right-14)o.push('出典 はみ出し '+nm(I))}
+ if(still){const L=$$('svg text',sc).filter(e=>+(e.getAttribute('opacity')??1)>.3&&e.textContent!='駅'&&+(e.parentNode.getAttribute('opacity')??1)>.3).map(e=>({e,r:R(e)}));
+  for(const{e,r}of L)if(r.right>S.right-8||r.left<S.left+8)o.push('図の文字 はみ出し '+nm(e));
+  if(t<G.TW||t>G.TW+.4)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i].r,b=L[j].r,f=r=>({left:r.left,right:r.right,top:r.top+r.height*.22,bottom:r.bottom-r.height*.2});if(hit(f(a),f(b))&&!(t>G.BAR&&t<G.BAR+.36))o.push('図の文字 重なり '+nm(L[i].e)+'×'+nm(L[j].e))}}
+ return o};
+</script>
