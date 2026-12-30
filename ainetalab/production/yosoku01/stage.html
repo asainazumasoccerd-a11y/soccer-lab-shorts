@@ -24,7 +24,8 @@ svg text{font-family:NJ}
 </style><body>
 <svg id="bg" width="1080" height="1920"></svg>
 <div class="tag" style="top:248px;background:var(--y);color:var(--n);font-weight:900">AIが予測した未来 #1</div>
-<div class="tag" id="tg" style="top:294px">画面はイメージ／数値は出典つき推計</div>
+<div class="tag" style="top:248px;left:356px">画面はイメージ</div>
+<div class="tag" id="tg" style="top:294px">出典：社人研の将来推計／国土交通省の統計</div>
 <div id="heads"></div><div id="scs"></div><div id="chars"></div><div id="subs"></div>
 <script src="art.js"></script><script src="facts.js"></script><script>
 const $=q=>document.querySelector(q),$$=(q,p=document)=>[...p.querySelectorAll(q)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,mix=(a,b,p)=>a+(b-a)*p;
@@ -42,7 +43,7 @@ window.init=TL=>{
   P1:cs(9,1)-.15,P2:cs(9,2)-.1,NO:cs(10)-.1,U1:cs(12)-.1,U2:cs(12,1)-.1,UA:cs(12,2)+.55,D1:cs(13)-.1,D2:cs(13,1)-.1,DA:cs(13,2)-.05,KU:cs(14,1)-.1,K3:cs(14,2)-.05,Q:cs(15)-.12};
  // ---- 見出し [時刻, 上の行(黄), 下の行, 下の行の大きさ]
  const H=[[-1,'AIが予測','10年後の関東不動産',92],[B[1],'理由は3つ','なぜ分かれる？',80],[G.R3[1]-.1,'①人口','国の推計を見ると…',80],[G.TK,'①人口','増えるのは東京だけ',88],[G.KN[0],'①人口','3県は1割近く減る',88],
-  [B[2],'②同じ県でも','差が開く',88],[G.NG,'②同じ県でも','流山は2割増える推計',80],[G.TW,'②同じ県でも','街の作り方で人は集まる',74],[B[3],'③価格','東京のマンション',88],[G.P2,'③価格','2010年の約2.5倍',88],[G.NO,'③価格','誰でも買える水準？',88],
+  [B[2],'②同じ県でも','差が開く',88],[G.NG,'②同じ県でも','流山は2割増える推計',80],[G.TW,'②同じ県でも','街の作り方で人は集まる',74],[B[3],'③価格','東京のマンション',88],[G.P2,'③価格','2010年の約2.4倍',88],[G.NO,'③価格','誰でも買える水準？',88],
   [B[4],'AIの予測','上がる街、下がる街',88],[B[5],'次回から','東京23区を3区ずつ',88],[G.Q,'あなたの街','どっちだと思う？',96]];
  window.HD=H.map((h,i)=>{const p=H[i-1],same=p&&p[1]==h[1];return{a:h[0],b:H[i+1]?.[0]??99,same,k:el($('#heads'),`<div class="k ol">${h[1]}</div>`),n:el($('#heads'),`<div class="h ol" style="font-size:${h[3]}px;line-height:110px;top:456px">${h[2]}</div>`)}});
  const SC=[
@@ -106,7 +107,7 @@ const A={
   if(a>0)o+=TX(205,gy-100*k-24,82,N,'100',MID+` opacity="${a}"`);
   if(b>0){o+=`<path d="M300 ${gy-100*k}H800" stroke="#5A6CA8" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`+tower(600,gy,230,v*k,'#E0383E')+TX(600,gy+70,48,N,FACTS.priceLabel,MID);
    o+=no<1||1?TX(440,gy-v*k+60,82,'#C2383D',v.toFixed(b<1?0:1),END+` opacity="${P(b,.35,.2)}"`):''}
-  const m=bk(P(t,G.P2+.75,.35));if(m>0)o+=pop(300,330,m*(1+.0*no),`${rc(-190,-62,380,124,Y,62)}${TX(0,28,78,N,'約2.5倍',MID)}`);
+  const m=bk(P(t,G.P2+.75,.35));if(m>0)o+=pop(300,330,m*(1+.0*no),`${rc(-190,-62,380,124,Y,62)}${TX(0,28,78,N,'約2.4倍',MID)}`);
   if(no>0){const h=Math.sin(t*4)*4;o+=`<g opacity="${no}">${man(395,gy+4,1.15,'#0B132B')}<g transform="translate(395 ${gy-190+h})">${rc(-74,-52,148,86,'#fff',30,'stroke="#0B132B" stroke-width="5"')}<path d="M-14 32 0 56 16 32Z" fill="#0B132B"/>${TX(0,11,50,'#C2383D','高い',MID)}</g></g>`}
   $('#g3').innerHTML=o},
  4(t){ // 上がる(上段) / 下がりやすい(下段)
